@@ -1,0 +1,21 @@
+# secrets
+.env
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# data, dumps and large outputs (never in Git: sensitive texts, database volumes)
+data/
+*.parquet
+*.dump
+*.archive
+*.bson
+bench/results/raw/
