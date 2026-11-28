@@ -1,0 +1,14 @@
+source_files                0.0 s  {'source_files': 57}
+pg_helpers                 39.3 s  {'raw_pairs': 3834385, 'mapped_pairs': 356421, 'values': 328549, 'document_types': 6180}
+documents                 208.2 s  {'documents': 1424673, 'doc_texts': 1424244, 'empty_texts': 511, 'multi_part_texts': 54}
+chunks                    168.8 s  {'chunks': 2193090}
+mentions                  317.4 s  {'mentions': 10629198, 'linked': 4276193, 'value_but_unresolved_doc': 41, 'no_value': 6352964}
+value_docs                256.9 s  {'value_docs': 4245296}
+values                     56.6 s  {'values': 328541}
+top_values                220.8 s  {'documents_with_values': 823631, 'documents_with_more_than_10': 63332}
+events                      0.7 s  {'events': 3038, 'participants': 5751, 'sources': 21910}
+transactions                4.2 s  {'transactions': 49770}
+communication_records       0.0 s  {'communication_records': 128}
+references                 64.4 s  {'persons': 1614, 'kg_entities': 467, 'kg_relationships': 2198, 'curated_docs': 5766, 'provenance_runs': 123, 'provenance_files': 1387775}
+indexes                   114.0 s
+done in 24.2 min

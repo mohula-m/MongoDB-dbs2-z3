@@ -1,0 +1,39 @@
+build: state=done, revision=133ef9f0a539…, schema=1.0.0, unicode=16.0.0
+
+1) layers                            source         Z1      MongoDB
+  OK  documents                       1,424,673     1,424,673     1,424,673
+  OK  chunks                          2,193,090     2,193,090     2,193,090
+  OK  entities                       10,629,198    10,629,198    10,629,198
+  OK  persons                             1,614         1,614         1,614
+  OK  kg_entities                           467           467           467
+  OK  kg_relationships                    2,198         2,198         2,198
+  OK  derived_events                      3,038         3,038         3,038
+  OK  event_participants                  5,751         5,751         5,751
+  OK  event_sources                      21,910        21,910        21,910
+  OK  financial_transactions             49,770        49,770        49,770
+  OK  communication_records                 128           128           128
+  OK  curated_docs                        5,766         5,766         5,766
+  OK  provenance/runs                       123           123           123
+  OK  provenance/files                1,387,775     1,387,775     1,387,775
+  OK  shards (source files)                  57            57            57
+  OK  quarantined rows in Z1                  0             0
+
+2) derived collections
+  OK  text parts                      1,424,244     1,424,244
+  OK  non-empty texts                 1,424,162     1,424,162
+  OK  value-document pairs            4,245,296     4,245,296
+  OK  linked mentions                 4,276,193     4,276,193
+  OK  values                            328,541       328,541
+
+3) document references (resolved ones must exist)
+  OK  doc_texts.doc_id missing                0             0
+  OK  chunks.doc_id missing                   0             0
+  OK  mentions.doc_id missing                 0             0
+  OK  value_docs.doc_id missing               0             0
+  OK  events.sources.doc_id missing            0             0
+  OK  transactions.doc_id missing             0             0
+  OK  communication_records.doc_id missing            0             0
+  OK  curated_docs.doc_id missing             0             0
+  OK  provenance_files.doc_id missing            0             0
+
+RESULT: all checks passed
