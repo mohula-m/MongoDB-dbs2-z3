@@ -1,0 +1,87 @@
+snapshot 133ef9f0a539fafc270cde8fa8638dc38d89968d, 85 cases, not in the source: ['K2 only unresolved sources', 'K2 no participants']
+OK  D2 many values (D2 preview + 4 200 in V1)                  ok        pages      1 items       1    0.8 s
+OK  D2 11 values: preview has_more                             ok        pages      1 items       1    0.0 s
+OK  D2 10 values: preview complete                             ok        pages      1 items       1    0.0 s
+OK  D2 no values                                               ok        pages      1 items       1    0.0 s
+OK  D2 many related events                                     ok        pages     18 items     353    0.3 s
+OK  D2 largest text                                            ok        pages      1 items       1    0.4 s
+OK  D2 empty text                                              ok        pages      1 items       1    0.0 s
+OK  D2 text of exactly 500 code points                         ok        pages      1 items       1    0.0 s
+OK  D2 date usable                                             ok        pages      1 items       1    0.0 s
+OK  D2 date missing                                            ok        pages      1 items       1    0.0 s
+OK  D2 date imprecise                                          ok        pages      1 items       1    0.0 s
+OK  D2 date unparseable                                        ok        pages      1 items       1    0.0 s
+OK  D2 date out_of_window                                      ok        pages      1 items       1    0.0 s
+OK  D2 unknown document                                        not_found pages      1 items       1    0.0 s
+OK  text of the largest document                               ok        pages      1 items       1    0.5 s
+OK  text of an empty document                                  ok        pages      1 items       1    0.0 s
+OK  D3 many chunks                                             ok        pages    250 items   2,499    3.4 s
+OK  D3 11 chunks                                               ok        pages      2 items      11    0.0 s
+OK  D3 no chunks                                               ok        pages      1 items       0    0.0 s
+OK  D3 unknown document                                        not_found pages      0 items       0    0.0 s
+OK  V1 continuation of the D2 preview                          ok        pages    210 items   4,190   12.8 s
+OK  V1 all values of the document                              ok        pages    210 items   4,200    7.6 s
+OK  V1 type filter                                             ok        pages    125 items   2,492    4.7 s
+OK  V1 equal mention counts                                    ok        pages      2 items      34    0.0 s
+OK  V1 no values                                               ok        pages      1 items       0    0.0 s
+OK  D1 dataset + document type                                 ok        pages     53 items   1,060   19.2 s
+OK  D1 + undated_only                                          ok        pages     17 items     328   75.4 s
+OK  D1 one day with many documents                             ok        pages      3 items      59    1.2 s
+OK  D1 no filter, first pages                                  ok        pages      3 items      60    9.3 s
+OK  D1 no filter, after 100 000 documents                      ok        pages      3 items      60    5.6 s
+OK  D1 no filter, undated part                                 ok        pages      3 items      60    2.9 s
+OK  D1 unknown dataset                                         ok        pages      1 items       0    0.0 s
+OK  D1 period before all documents                             ok        pages      1 items       0    0.6 s
+OK  V2 largest history, first pages                            ok        pages      3 items      60   11.5 s
+OK  V2 largest history after 10 000 documents                  ok        pages      3 items      60    7.8 s
+OK  V2 largest history after 200 000 documents                 ok        pages      3 items      60    6.4 s
+OK  V2 largest history, all pages                              ok        pages 15,589 items 311,773  108.9 s
+OK  V2 largest history, dataset + year                         ok        pages  2,149 items  42,975 6651.5 s
+OK  V2 largest history, undated_only                           ok        pages      5 items     100   13.3 s
+OK  V2 small history (1 document)                              ok        pages      1 items       1    0.4 s
+OK  V2 history of 41-59 documents                              ok        pages      3 items      49    1.2 s
+OK  V2 unknown value                                           not_found pages      0 items       0    0.0 s
+OK  V3 largest history                                         ok        pages      1 items     410    2.9 s
+OK  V3 small history                                           ok        pages      1 items       1    0.9 s
+OK  V3 most groups                                             ok        pages      1 items     410    3.2 s
+OK  V3 unknown value                                           not_found pages      1 items       1    0.0 s
+OK  K1 busiest 31 days                                         ok        pages      6 items     110    0.1 s
+OK  K1 busiest 31 days + type                                  ok        pages      4 items      66    0.0 s
+OK  K1 multi-day event, period ends at its start (excluded)    ok        pages      1 items       9    0.0 s
+OK  K1 multi-day event, period contains its first day          ok        pages      1 items      10    0.0 s
+OK  K1 multi-day event, period is its last day                 ok        pages      1 items       1    0.0 s
+OK  K1 multi-day event, period starts after its end (excluded) ok        pages      1 items      18    0.0 s
+OK  K1 one-day event, its day                                  ok        pages      1 items       1    0.0 s
+OK  K1 undated                                                 ok        pages      2 items      26    0.0 s
+OK  K1 invalid_interval                                        ok        pages      1 items       0    0.0 s
+OK  K1 empty period                                            ok        pages      1 items       0    0.0 s
+OK  K2 most participants                                       ok        pages      1 items      37    0.0 s
+OK  K2 most sources                                            ok        pages      2 items      31    0.0 s
+OK  K2 resolved and unresolved sources                         ok        pages      1 items       4    0.0 s
+OK  K2 unknown event                                           not_found pages      1 items       1    0.0 s
+OK  F1 all transactions                                        ok        pages  2,489 items  49,770  102.6 s
+OK  F1 one document                                            ok        pages     13 items     254    0.1 s
+OK  F1 currency + category                                     ok        pages     56 items   1,111    0.9 s
+OK  F1 currency not in the source                              ok        pages      1 items       0    0.1 s
+OK  F1 one year                                                ok        pages    206 items   4,108    4.1 s
+OK  F1 undated_only                                            ok        pages     14 items     269    0.1 s
+OK  F1 document without transactions                           ok        pages      1 items       0    0.0 s
+OK  F1 unknown document                                        not_found pages      0 items       0    0.0 s
+OK  F2 all                                                     ok        pages      1 items   2,239    0.2 s
+OK  F2 one currency                                            ok        pages      1 items   2,239    0.2 s
+OK  F2 one year                                                ok        pages      1 items     150    0.0 s
+OK  F2 undated_only                                            ok        pages      1 items      15    0.0 s
+OK  F2 currency + category                                     ok        pages      1 items     105    0.0 s
+OK  error: bad document id                                     error     pages      0 items       0    0.0 s
+OK  error: event id given as document                          error     pages      0 items       0    0.0 s
+OK  error: bad value id                                        error     pages      0 items       0    0.0 s
+OK  error: period from = to                                    error     pages      0 items       0    0.0 s
+OK  error: period not an exact day                             error     pages      0 items       0    0.0 s
+OK  error: only one bound                                      error     pages      0 items       0    0.0 s
+OK  error: period + undated_only                               error     pages      0 items       0    0.0 s
+OK  error: K1 range of 32 days                                 error     pages      0 items       0    0.0 s
+OK  error: K1 unknown mode                                     error     pages      0 items       0    0.0 s
+OK  error: K1 undated with a period                            error     pages      0 items       0    0.0 s
+OK  error: unsupported value type                              error     pages      0 items       0    0.0 s
+OK  error: cursor that is not a cursor                         error     pages      0 items       0    0.0 s
+RESULT: all cases agree
