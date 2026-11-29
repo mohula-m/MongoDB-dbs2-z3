@@ -1,0 +1,14 @@
+transaction txn:00000000000000000004, amount 1.19, F2 group ('DataSet10', '2019-06', 'USD', 'other'), change +12.34
+recovery before the fix: {'source_rows': 49770, 'modified': 0, 'inserted': 0, 'deleted': 0}
+OK  the copy equals the test source before the fix (nothing modified)
+recovery after the fix:  {'source_rows': 49770, 'modified': 1, 'inserted': 0, 'deleted': 0}
+OK  exactly one transaction modified, none inserted or deleted
+F2 group sum 61.10 -> 73.44, count 4 -> 4
+OK  F2: the group sum changed by exactly the difference
+OK  F2: the group count, known and missing amounts are the same
+OK  F2: no other group changed
+OK  F1: the same transactions, only this one amount differs by the difference
+recovery repeated:       {'source_rows': 49770, 'modified': 0, 'inserted': 0, 'deleted': 0}
+OK  repeated recovery changes nothing
+test copies dropped (z3test schema, z3_recovery_test database)
+RESULT: recovery proven

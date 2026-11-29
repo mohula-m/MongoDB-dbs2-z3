@@ -25,13 +25,15 @@ dbs2-z3/
 │   ├── results.py          page shape {items, has_more, next_cursor}, not_found, errors
 │   ├── schema.py           collections, $jsonSchema validators, indexes, SCHEMA_VERSION
 │   ├── build.py            batch, repeatable build PostgreSQL Z1 -> MongoDB (+ build_meta)
-│   └── ops.py              the ten operations D1–F2, command line
+│   ├── ops.py              the ten operations D1–F2, command line
+│   └── recover.py          recovery after a source fix (batch refresh of the transactions)
 ├── sql/
 │   └── z1_communication_record.sql  the 14th layer as a Z1 table
 ├── scripts/
 │   ├── check_connections.py         both databases answer?
 │   ├── add_communication_records.py adds communication_records (128 rows) to the Z1 database
-│   └── check_completeness.py        14 layers source = Z1 = MongoDB, derived counts, document references
+│   ├── check_completeness.py        14 layers source = Z1 = MongoDB, derived counts, document references
+│   └── recovery_test.py             proof of the recovery on test copies (one amount fixed)
 ├── checks/                 independent SQL checks against Z1, test IDs, comparison
 ├── bench/                  benchmark MongoDB vs PostgreSQL, plans, raw times
 ├── tests/                  unit tests of the shared rules (no database needed)
@@ -79,6 +81,13 @@ docker exec -i dbs2-postgres psql -U postgres -d dbs2_p1 < checks/sql/prepare_pg
 venv\Scripts\python.exe checks\select_test_ids.py    # test IDs -> checks\test_ids.json
 venv\Scripts\python.exe checks\compare.py            # MongoDB vs SQL over Z1 -> checks\compare_result.txt
 venv\Scripts\python.exe checks\synthetic_tests.py    # invented events / transactions
+
+venv\Scripts\python.exe bench\select_cases.py        # benchmark cases -> bench\cases.json
+venv\Scripts\python.exe bench\run_bench.py           # times -> bench\results\
+venv\Scripts\python.exe bench\explain.py             # plans -> bench\plans\
+
+venv\Scripts\python.exe scripts\recovery_test.py     # recovery proof on test copies -> checks\recovery_result.txt
+venv\Scripts\python.exe -m z3.recover transactions   # recovery of the real model after a fix in Z1
 ```
 
 ## Shared rules (used by MongoDB and by the SQL checks)
@@ -108,4 +117,5 @@ Measured on AMD Ryzen 7 5800H (16 threads), 15.4 GB RAM, NVMe SSD, Windows 11, D
 - [x] operations D1–F2 (+ `text` for the full original text), paging walked to the last page
 - [x] independent SQL checks: 85 cases MongoDB = SQL over Z1, 10 synthetic tests (`checks/`)
 - [x] benchmark D2 + V2 (`bench/`: hypothesis, 7 cases, 10 runs, plans, analysis)
-- [ ] final report (`docs/report.md`)
+- [x] recovery after a source fix, practical proof (`scripts/recovery_test.py`)
+- [x] final report (`docs/report.md`)

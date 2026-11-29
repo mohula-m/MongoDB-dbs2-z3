@@ -348,24 +348,27 @@ def build_events(pg, db):
             "participants": sum(map(len, participants.values())), "sources": sum(map(len, sources.values()))}
 
 
+def transaction_doc(t):
+    """One Z1 financial_transaction row -> one MongoDB transaction document (build and recovery)."""
+    day = iso_date(t["transaction_date"])
+    return {"_id": source_id("txn", t["id"]), "file_key": t["file_key"],
+            "doc_id": ref("doc", t["document_id"]), "doc_ref_status": t["document_ref_status"],
+            "dataset": t["dataset"], "date": day,
+            "month": day["value"].strftime("%Y-%m") if day["value"] else None,
+            "amount": to_decimal128(t["amount"]), "currency": t["currency"],
+            "merchant": t["merchant_name"], "merchant_raw": t["merchant_raw"],
+            "category": t["merchant_category"], "location": t["location"], "cardholder": t["cardholder"],
+            "description": t["description"], "card_type": t["card_type"],
+            "account_digits": t["account_digits"], "statement_date": to_bson(t["statement_date"]),
+            "flight_from": t["flight_from"], "flight_to": t["flight_to"],
+            "flight_carrier": t["flight_carrier"], "flight_departure": t["flight_departure"],
+            "flight_ticket": t["flight_ticket"], "flight_passenger": t["flight_passenger"],
+            "extraction_model": t["extraction_model"], "source_file_id": t["source_file_id"]}
+
+
 def build_transactions(pg, db):
-    def docs():
-        for t in read(pg, "SELECT * FROM z1.financial_transaction"):
-            day = iso_date(t["transaction_date"])
-            yield {"_id": source_id("txn", t["id"]), "file_key": t["file_key"],
-                   "doc_id": ref("doc", t["document_id"]), "doc_ref_status": t["document_ref_status"],
-                   "dataset": t["dataset"], "date": day,
-                   "month": day["value"].strftime("%Y-%m") if day["value"] else None,
-                   "amount": to_decimal128(t["amount"]), "currency": t["currency"],
-                   "merchant": t["merchant_name"], "merchant_raw": t["merchant_raw"],
-                   "category": t["merchant_category"], "location": t["location"], "cardholder": t["cardholder"],
-                   "description": t["description"], "card_type": t["card_type"],
-                   "account_digits": t["account_digits"], "statement_date": to_bson(t["statement_date"]),
-                   "flight_from": t["flight_from"], "flight_to": t["flight_to"],
-                   "flight_carrier": t["flight_carrier"], "flight_departure": t["flight_departure"],
-                   "flight_ticket": t["flight_ticket"], "flight_passenger": t["flight_passenger"],
-                   "extraction_model": t["extraction_model"], "source_file_id": t["source_file_id"]}
-    return {"transactions": insert(db.transactions, docs())}
+    rows = read(pg, "SELECT * FROM z1.financial_transaction")
+    return {"transactions": insert(db.transactions, (transaction_doc(t) for t in rows))}
 
 
 def build_communication_records(pg, db):
