@@ -25,8 +25,10 @@ FROM z1.entity_mention m
 JOIN z3ref.value_map vm ON vm.entity_type = m.entity_type AND vm.value = m.value
 WHERE m.document_id IS NOT NULL;
 ALTER TABLE z3ref.mention_value ADD PRIMARY KEY (mention_id);
-CREATE INDEX mention_value_value_doc ON z3ref.mention_value (value_id COLLATE "C", document_id);   -- V2, V3
-CREATE INDEX mention_value_doc_value ON z3ref.mention_value (document_id, value_id COLLATE "C");   -- D2, V1
+CREATE INDEX mention_value_value_doc ON z3ref.mention_value (value_id, document_id);   -- V2, V3
+CREATE INDEX mention_value_doc_value ON z3ref.mention_value (document_id, value_id);   -- D2, V1
+-- (no COLLATE "C" on these two: the filters compare value_id with the default collation, and an index
+--  with another collation is not used for them; equality is the same, the order is set in each query)
 
 -- indexes on Z1 for the reference operations (Z1 itself had only primary and unique keys)
 CREATE INDEX IF NOT EXISTS event_source_document ON z1.event_source (document_id, event_id);       -- D2 events
