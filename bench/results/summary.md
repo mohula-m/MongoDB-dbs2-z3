@@ -1,6 +1,8 @@
 # Benchmark results
 
-Measured 2026-11-29T00:00:41+00:00, snapshot `133ef9f0a539`, schema 1.0.0. MongoDB 8.0.4 (4 CPU, 3 GB), PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) (4 CPU, 3 GB). Client time in ms, 10 measured runs after a separate first run.
+Measured 2026-11-29T00:00:41+00:00, snapshot `133ef9f0a539`, schema 1.0.0.
+MongoDB 8.0.4 (4 CPU, 3 GB), PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) (4 CPU, 3 GB).
+Client time in ms; the first run is apart, then the measured runs.
 
 | Case | Cardinality | System | first | median | min | max | ok / failed | DB commands | answer bytes |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|

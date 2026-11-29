@@ -89,7 +89,16 @@ def _after_date_desc(date_field, id_field, position):
 
 def _list(collection, op, params, snapshot, cursor, query, after, sort, limit, position_of, item,
           projection=None):
-    """One keyset page: query AND 'after the cursor position', sorted, limit + 1 rows."""
+    """One keyset page, shared by all list operations (D1, D3, V1, V2, K1, F1, the D2 / K2 sub-lists).
+
+    collection, query, sort, projection - what to read and in which order (the order of an index)
+    op, params, snapshot               - what the cursor belongs to; a cursor of another one is refused
+    cursor                             - None for the first page, else the token of the previous page
+    after(position)      -> filter "strictly after this position" (keyset condition)
+    position_of(row)     -> the position of a row, e.g. (date, doc_id); stored in the next cursor
+    item(row)            -> the row as the answer shows it
+    limit                - page size; limit + 1 rows are read, the extra one only says has_more
+    """
     position = cursors.decode(cursor, op, params, snapshot)
     if position is not None:
         query = {"$and": [query, after(position)]} if query else after(position)

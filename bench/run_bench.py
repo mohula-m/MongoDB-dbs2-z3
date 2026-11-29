@@ -148,22 +148,28 @@ def main():
 
 
 def write_markdown(env, results):
+    """results/summary.md: one table row per case and system, then the ratio of the medians."""
+    mongo, pg = env["mongo"], env["postgres"]
     lines = ["# Benchmark results", "",
-             f"Measured {env['measured_at']}, snapshot `{env['source_revision'][:12]}`, schema {env['schema_version']}. "
-             f"MongoDB {env['mongo']['version']} ({env['mongo']['cpus']:g} CPU, {env['mongo']['mem_gb']:g} GB), "
-             f"PostgreSQL {env['postgres']['server_version']} ({env['postgres']['cpus']:g} CPU, "
-             f"{env['postgres']['mem_gb']:g} GB). Client time in ms, {len(next(iter(results.values()))['runs']['mongo'])} "
-             "measured runs after a separate first run.", "",
+             f"Measured {env['measured_at']}, snapshot `{env['source_revision'][:12]}`, "
+             f"schema {env['schema_version']}.",
+             f"MongoDB {mongo['version']} ({mongo['cpus']:g} CPU, {mongo['mem_gb']:g} GB), "
+             f"PostgreSQL {pg['server_version']} ({pg['cpus']:g} CPU, {pg['mem_gb']:g} GB).",
+             "Client time in ms; the first run is apart, then the measured runs.", "",
              "| Case | Cardinality | System | first | median | min | max | ok / failed | DB commands | answer bytes |",
              "|---|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     for name, r in results.items():
         for system in ("mongo", "postgres"):
             s = r["summary"][system]
-            lines.append(f"| {name if system == 'mongo' else ''} | {r['case'].get('cardinality', '') if system == 'mongo' else ''} "
-                         f"| {system} | {r['first'][system]['ms']} | {s['median_ms']} | {s['min_ms']} | {s['max_ms']} "
-                         f"| {s['ok']} / {s['failed']} | {r['commands'][system]} | {r['bytes'][system]} |")
+            # the case name and cardinality only in the first of its two rows
+            case_name = name if system == "mongo" else ""
+            cardinality = r["case"].get("cardinality", "") if system == "mongo" else ""
+            lines.append(f"| {case_name} | {cardinality} | {system} | {r['first'][system]['ms']} "
+                         f"| {s['median_ms']} | {s['min_ms']} | {s['max_ms']} | {s['ok']} / {s['failed']} "
+                         f"| {r['commands'][system]} | {r['bytes'][system]} |")
     lines += ["", "| Case | PostgreSQL median / MongoDB median |", "|---|---:|"]
-    lines += [f"| {name} | {r['postgres_over_mongo']}× |" for name, r in results.items()]
+    for name, r in results.items():
+        lines.append(f"| {name} | {r['postgres_over_mongo']}× |")
     (OUT / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

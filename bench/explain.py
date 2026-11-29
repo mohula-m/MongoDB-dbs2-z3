@@ -46,12 +46,15 @@ def stages(plan):
 
 
 def mongo_line(command, explain):
+    """'`find` value_docs: LIMIT > … > IXSCAN v2; keys examined 21, …' for one command."""
     if "executionStats" not in explain:                 # aggregate: the plan sits in the first stage
         explain = explain["stages"][0]["$cursor"]
+    name = next(iter(command))                          # the first key is the command: find / aggregate
+    collection = command[name]
+    plan = stages(explain["queryPlanner"]["winningPlan"])
     s = explain["executionStats"]
-    return (f"`{next(iter(command))}` {command[next(iter(command))]}: {stages(explain['queryPlanner']['winningPlan'])}; "
-            f"keys examined {s['totalKeysExamined']}, documents examined {s['totalDocsExamined']}, "
-            f"returned {s['nReturned']}, {s['executionTimeMillis']} ms")
+    return (f"`{name}` {collection}: {plan}; keys examined {s['totalKeysExamined']}, "
+            f"documents examined {s['totalDocsExamined']}, returned {s['nReturned']}, {s['executionTimeMillis']} ms")
 
 
 # ------------------------------------------------------------------ PostgreSQL
