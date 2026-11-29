@@ -1,0 +1,104 @@
+-- statement 1
+SELECT 'doc:' || lpad(d.id::text, 20, '0') AS doc_id, d.file_key, d.dataset,
+           d.document_type AS doc_type_raw, t.doc_type_norm AS doc_type,
+           CASE WHEN d.date_status = 'parsed' AND d.date_precision = 'day' AND d.date_from = d.date_to AND d.date_from BETWEEN '1900-01-01'::date AND '2026-12-31'::date THEN d.date_from END AS day, CASE WHEN d.date_raw IS NULL OR d.date_status = 'missing' THEN 'missing'
+                      WHEN d.date_status <> 'parsed' THEN 'unparseable'
+                      WHEN d.date_precision <> 'day' OR d.date_from <> d.date_to THEN 'imprecise'
+                      WHEN d.date_from NOT BETWEEN '1900-01-01'::date AND '2026-12-31'::date THEN 'out_of_window'
+                      ELSE 'usable' END AS date_status, d.date_raw, left(d.full_text, 500) AS preview,
+                                length(d.full_text) > 500 AS has_more_text, length(d.full_text) AS text_chars
+                         FROM z1.document d LEFT JOIN z3ref.doc_type_map t ON t.document_type = d.document_type WHERE d.id = %(id)s
+-- parameters {'id': 1433609}
+
+Nested Loop Left Join  (cost=0.71..16.80 rows=1 width=172) (actual time=1.481..1.483 rows=1 loops=1)
+  Buffers: shared hit=45
+  ->  Index Scan using document_pkey on document d  (cost=0.43..8.45 rows=1 width=789) (actual time=0.024..0.025 rows=1 loops=1)
+        Index Cond: (id = 1433609)
+        Buffers: shared hit=4
+  ->  Index Scan using doc_type_map_pkey on doc_type_map t  (cost=0.28..8.30 rows=1 width=46) (actual time=0.012..0.012 rows=1 loops=1)
+        Index Cond: (document_type = d.document_type)
+        Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=6
+Planning Time: 0.543 ms
+Execution Time: 1.542 ms
+
+-- statement 2
+SELECT 1 FROM z1.document WHERE id = %(id)s
+-- parameters {'id': 1433609}
+
+Index Only Scan using document_pkey on document  (cost=0.43..8.45 rows=1 width=4) (actual time=0.025..0.026 rows=1 loops=1)
+  Index Cond: (id = 1433609)
+  Heap Fetches: 0
+  Buffers: shared hit=4
+Planning Time: 0.080 ms
+Execution Time: 0.038 ms
+
+-- statement 3
+SELECT * FROM (SELECT mv.value_id, v.value_type AS type, v.value_norm AS text, count(*) AS mentions
+                             FROM z3ref.mention_value mv JOIN z3ref.value v ON v.value_id = mv.value_id
+                             WHERE mv.document_id = %(id)s AND TRUE
+                             GROUP BY 1, 2, 3) g
+              WHERE TRUE
+              ORDER BY g.mentions DESC, g.value_id COLLATE "C" LIMIT 11
+-- parameters {'id': 1433609}
+
+Limit  (cost=10937.15..10937.18 rows=11 width=86) (actual time=138.263..138.269 rows=11 loops=1)
+  Buffers: shared hit=3230
+  ->  Sort  (cost=10937.15..10946.77 rows=3849 width=86) (actual time=138.262..138.266 rows=11 loops=1)
+        Sort Key: g.mentions DESC, g.value_id COLLATE "C"
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=3230
+        ->  Subquery Scan on g  (cost=10812.84..10851.33 rows=3849 width=86) (actual time=136.327..137.587 rows=4200 loops=1)
+              Buffers: shared hit=3230
+              ->  HashAggregate  (cost=10812.84..10851.33 rows=3849 width=54) (actual time=136.326..137.152 rows=4200 loops=1)
+                    Group Key: mv.value_id, v.value_type, v.value_norm
+                    Batches: 1  Memory Usage: 721kB
+                    Buffers: shared hit=3230
+                    ->  Hash Join  (cost=10592.91..10774.35 rows=3849 width=46) (actual time=132.099..134.718 rows=4200 loops=1)
+                          Hash Cond: (mv.value_id = v.value_id)
+                          Buffers: shared hit=3230
+                          ->  Index Only Scan using mention_value_doc_value on mention_value mv  (cost=0.56..171.89 rows=3849 width=21) (actual time=0.015..0.434 rows=4200 loops=1)
+                                Index Cond: (document_id = 1433609)
+                                Heap Fetches: 0
+                                Buffers: shared hit=30
+                          ->  Hash  (cost=6485.49..6485.49 rows=328549 width=46) (actual time=130.961..130.962 rows=328549 loops=1)
+                                Buckets: 524288  Batches: 1  Memory Usage: 29612kB
+                                Buffers: shared hit=3200
+                                ->  Seq Scan on value v  (cost=0.00..6485.49 rows=328549 width=46) (actual time=0.016..34.946 rows=328549 loops=1)
+                                      Buffers: shared hit=3200
+Planning:
+  Buffers: shared hit=21
+Planning Time: 0.287 ms
+Execution Time: 138.367 ms
+
+-- statement 4
+SELECT 'event:' || lpad(e.id::text, 20, '0') AS event_id, e.headline
+              FROM z1.event e
+              WHERE e.id IN (SELECT s.event_id FROM z1.event_source s WHERE s.document_id = %(id)s)
+                AND e.id > %(a)s
+              ORDER BY e.id LIMIT 21
+-- parameters {'id': 1433609, 'a': -1}
+
+Limit  (cost=12.64..12.65 rows=1 width=80) (actual time=0.019..0.020 rows=0 loops=1)
+  Buffers: shared hit=2
+  ->  Sort  (cost=12.64..12.65 rows=1 width=80) (actual time=0.018..0.019 rows=0 loops=1)
+        Sort Key: e.id
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=2
+        ->  Nested Loop  (cost=4.59..12.63 rows=1 width=80) (actual time=0.012..0.014 rows=0 loops=1)
+              Buffers: shared hit=2
+              ->  HashAggregate  (cost=4.31..4.32 rows=1 width=8) (actual time=0.012..0.013 rows=0 loops=1)
+                    Group Key: s.event_id
+                    Batches: 1  Memory Usage: 24kB
+                    Buffers: shared hit=2
+                    ->  Index Only Scan using event_source_document on event_source s  (cost=0.29..4.30 rows=1 width=8) (actual time=0.010..0.011 rows=0 loops=1)
+                          Index Cond: (document_id = 1433609)
+                          Heap Fetches: 0
+                          Buffers: shared hit=2
+              ->  Index Scan using event_pkey on event e  (cost=0.28..8.30 rows=1 width=48) (never executed)
+                    Index Cond: ((id = s.event_id) AND (id > '-1'::integer))
+Planning:
+  Buffers: shared hit=15
+Planning Time: 0.299 ms
+Execution Time: 0.055 ms

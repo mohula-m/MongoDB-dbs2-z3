@@ -1,0 +1,199 @@
+case,system,run,kind,seconds,status,db_commands,answer_bytes
+D2 typical document,postgres,0,first,0.003903,ok,4,724
+D2 typical document,mongo,0,first,0.007311,ok,3,724
+D2 typical document,mongo,1,measured,0.005313,ok,3,724
+D2 typical document,postgres,1,measured,0.004122,ok,4,724
+D2 typical document,mongo,2,measured,0.005185,ok,3,724
+D2 typical document,postgres,2,measured,0.003714,ok,4,724
+D2 typical document,postgres,3,measured,0.003106,ok,4,724
+D2 typical document,mongo,3,measured,0.005063,ok,3,724
+D2 typical document,postgres,4,measured,0.005277,ok,4,724
+D2 typical document,mongo,4,measured,0.004646,ok,3,724
+D2 typical document,mongo,5,measured,0.004625,ok,3,724
+D2 typical document,postgres,5,measured,0.003252,ok,4,724
+D2 typical document,mongo,6,measured,0.004679,ok,3,724
+D2 typical document,postgres,6,measured,0.002950,ok,4,724
+D2 typical document,postgres,7,measured,0.002748,ok,4,724
+D2 typical document,mongo,7,measured,0.004021,ok,3,724
+D2 typical document,postgres,8,measured,0.003329,ok,4,724
+D2 typical document,mongo,8,measured,0.004806,ok,3,724
+D2 typical document,postgres,9,measured,0.003958,ok,4,724
+D2 typical document,mongo,9,measured,0.004761,ok,3,724
+D2 typical document,postgres,10,measured,0.002867,ok,4,724
+D2 typical document,mongo,10,measured,0.003916,ok,3,724
+D2 most values,mongo,0,first,0.004233,ok,3,1947
+D2 most values,postgres,0,first,0.155538,ok,4,1947
+D2 most values,postgres,1,measured,0.214999,ok,4,1947
+D2 most values,mongo,1,measured,0.008311,ok,3,1947
+D2 most values,postgres,2,measured,0.159433,ok,4,1947
+D2 most values,mongo,2,measured,0.006255,ok,3,1947
+D2 most values,postgres,3,measured,0.163235,ok,4,1947
+D2 most values,mongo,3,measured,0.007107,ok,3,1947
+D2 most values,mongo,4,measured,0.006629,ok,3,1947
+D2 most values,postgres,4,measured,0.129098,ok,4,1947
+D2 most values,postgres,5,measured,0.112764,ok,4,1947
+D2 most values,mongo,5,measured,0.004788,ok,3,1947
+D2 most values,mongo,6,measured,0.003852,ok,3,1947
+D2 most values,postgres,6,measured,0.106652,ok,4,1947
+D2 most values,postgres,7,measured,0.100100,ok,4,1947
+D2 most values,mongo,7,measured,0.004377,ok,3,1947
+D2 most values,postgres,8,measured,0.097123,ok,4,1947
+D2 most values,mongo,8,measured,0.003863,ok,3,1947
+D2 most values,postgres,9,measured,0.096367,ok,4,1947
+D2 most values,mongo,9,measured,0.003977,ok,3,1947
+D2 most values,mongo,10,measured,0.003002,ok,3,1947
+D2 most values,postgres,10,measured,0.026703,ok,4,1947
+D2 most events,postgres,0,first,0.002197,ok,4,2999
+D2 most events,mongo,0,first,0.003860,ok,3,2999
+D2 most events,postgres,1,measured,0.002448,ok,4,2999
+D2 most events,mongo,1,measured,0.003567,ok,3,2999
+D2 most events,mongo,2,measured,0.003200,ok,3,2999
+D2 most events,postgres,2,measured,0.002623,ok,4,2999
+D2 most events,mongo,3,measured,0.003542,ok,3,2999
+D2 most events,postgres,3,measured,0.002655,ok,4,2999
+D2 most events,postgres,4,measured,0.002279,ok,4,2999
+D2 most events,mongo,4,measured,0.003637,ok,3,2999
+D2 most events,postgres,5,measured,0.002437,ok,4,2999
+D2 most events,mongo,5,measured,0.003351,ok,3,2999
+D2 most events,mongo,6,measured,0.002888,ok,3,2999
+D2 most events,postgres,6,measured,0.002599,ok,4,2999
+D2 most events,postgres,7,measured,0.002279,ok,4,2999
+D2 most events,mongo,7,measured,0.003610,ok,3,2999
+D2 most events,mongo,8,measured,0.003161,ok,3,2999
+D2 most events,postgres,8,measured,0.002549,ok,4,2999
+D2 most events,mongo,9,measured,0.003290,ok,3,2999
+D2 most events,postgres,9,measured,0.002499,ok,4,2999
+D2 most events,postgres,10,measured,0.002137,ok,4,2999
+D2 most events,mongo,10,measured,0.003393,ok,3,2999
+"V2 typical history, first page",postgres,0,first,0.001888,ok,2,4564
+"V2 typical history, first page",mongo,0,first,0.003785,ok,3,4564
+"V2 typical history, first page",postgres,1,measured,0.002063,ok,2,4564
+"V2 typical history, first page",mongo,1,measured,0.004254,ok,3,4564
+"V2 typical history, first page",mongo,2,measured,0.003368,ok,3,4564
+"V2 typical history, first page",postgres,2,measured,0.002406,ok,2,4564
+"V2 typical history, first page",mongo,3,measured,0.003498,ok,3,4564
+"V2 typical history, first page",postgres,3,measured,0.002398,ok,2,4564
+"V2 typical history, first page",mongo,4,measured,0.004551,ok,3,4564
+"V2 typical history, first page",postgres,4,measured,0.003492,ok,2,4564
+"V2 typical history, first page",postgres,5,measured,0.001663,ok,2,4564
+"V2 typical history, first page",mongo,5,measured,0.004098,ok,3,4564
+"V2 typical history, first page",postgres,6,measured,0.002016,ok,2,4564
+"V2 typical history, first page",mongo,6,measured,0.003556,ok,3,4564
+"V2 typical history, first page",postgres,7,measured,0.001988,ok,2,4564
+"V2 typical history, first page",mongo,7,measured,0.003501,ok,3,4564
+"V2 typical history, first page",postgres,8,measured,0.002075,ok,2,4564
+"V2 typical history, first page",mongo,8,measured,0.003588,ok,3,4564
+"V2 typical history, first page",mongo,9,measured,0.003372,ok,3,4564
+"V2 typical history, first page",postgres,9,measured,0.002164,ok,2,4564
+"V2 typical history, first page",mongo,10,measured,0.003349,ok,3,4564
+"V2 typical history, first page",postgres,10,measured,0.001790,ok,2,4564
+"V2 most frequent value, first page",postgres,0,first,4.697588,ok,2,4391
+"V2 most frequent value, first page",mongo,0,first,0.005434,ok,3,4391
+"V2 most frequent value, first page",mongo,1,measured,0.005549,ok,3,4391
+"V2 most frequent value, first page",postgres,1,measured,1.510346,ok,2,4391
+"V2 most frequent value, first page",mongo,2,measured,0.004574,ok,3,4391
+"V2 most frequent value, first page",postgres,2,measured,1.652845,ok,2,4391
+"V2 most frequent value, first page",mongo,3,measured,0.004907,ok,3,4391
+"V2 most frequent value, first page",postgres,3,measured,1.871738,ok,2,4391
+"V2 most frequent value, first page",mongo,4,measured,0.005121,ok,3,4391
+"V2 most frequent value, first page",postgres,4,measured,1.720269,ok,2,4391
+"V2 most frequent value, first page",postgres,5,measured,1.615373,ok,2,4391
+"V2 most frequent value, first page",mongo,5,measured,0.006974,ok,3,4391
+"V2 most frequent value, first page",postgres,6,measured,1.779013,ok,2,4391
+"V2 most frequent value, first page",mongo,6,measured,0.005156,ok,3,4391
+"V2 most frequent value, first page",mongo,7,measured,0.004560,ok,3,4391
+"V2 most frequent value, first page",postgres,7,measured,1.690213,ok,2,4391
+"V2 most frequent value, first page",mongo,8,measured,0.005380,ok,3,4391
+"V2 most frequent value, first page",postgres,8,measured,2.314980,ok,2,4391
+"V2 most frequent value, first page",postgres,9,measured,2.702813,ok,2,4391
+"V2 most frequent value, first page",mongo,9,measured,0.010783,ok,3,4391
+"V2 most frequent value, first page",postgres,10,measured,2.100310,ok,2,4391
+"V2 most frequent value, first page",mongo,10,measured,0.005360,ok,3,4391
+"V2 most frequent value, after 10 000",postgres,0,first,2.877076,ok,2,4186
+"V2 most frequent value, after 10 000",mongo,0,first,0.008543,ok,3,4186
+"V2 most frequent value, after 10 000",mongo,1,measured,0.006116,ok,3,4186
+"V2 most frequent value, after 10 000",postgres,1,measured,1.713893,ok,2,4186
+"V2 most frequent value, after 10 000",mongo,2,measured,0.008943,ok,3,4186
+"V2 most frequent value, after 10 000",postgres,2,measured,1.457358,ok,2,4186
+"V2 most frequent value, after 10 000",mongo,3,measured,0.005055,ok,3,4186
+"V2 most frequent value, after 10 000",postgres,3,measured,1.312115,ok,2,4186
+"V2 most frequent value, after 10 000",postgres,4,measured,1.917649,ok,2,4186
+"V2 most frequent value, after 10 000",mongo,4,measured,0.005747,ok,3,4186
+"V2 most frequent value, after 10 000",mongo,5,measured,0.004419,ok,3,4186
+"V2 most frequent value, after 10 000",postgres,5,measured,1.799220,ok,2,4186
+"V2 most frequent value, after 10 000",postgres,6,measured,1.365344,ok,2,4186
+"V2 most frequent value, after 10 000",mongo,6,measured,0.005555,ok,3,4186
+"V2 most frequent value, after 10 000",mongo,7,measured,0.004532,ok,3,4186
+"V2 most frequent value, after 10 000",postgres,7,measured,1.491456,ok,2,4186
+"V2 most frequent value, after 10 000",postgres,8,measured,1.354379,ok,2,4186
+"V2 most frequent value, after 10 000",mongo,8,measured,0.006416,ok,3,4186
+"V2 most frequent value, after 10 000",postgres,9,measured,1.564075,ok,2,4186
+"V2 most frequent value, after 10 000",mongo,9,measured,0.004868,ok,3,4186
+"V2 most frequent value, after 10 000",mongo,10,measured,0.003602,ok,3,4186
+"V2 most frequent value, after 10 000",postgres,10,measured,1.632567,ok,2,4186
+"V2 most frequent value, after 200 000",postgres,0,first,1.626462,ok,2,4168
+"V2 most frequent value, after 200 000",mongo,0,first,0.007485,ok,3,4168
+"V2 most frequent value, after 200 000",mongo,1,measured,0.006128,ok,3,4168
+"V2 most frequent value, after 200 000",postgres,1,measured,1.048010,ok,2,4168
+"V2 most frequent value, after 200 000",mongo,2,measured,0.004774,ok,3,4168
+"V2 most frequent value, after 200 000",postgres,2,measured,0.963145,ok,2,4168
+"V2 most frequent value, after 200 000",postgres,3,measured,0.972979,ok,2,4168
+"V2 most frequent value, after 200 000",mongo,3,measured,0.005004,ok,3,4168
+"V2 most frequent value, after 200 000",postgres,4,measured,0.974581,ok,2,4168
+"V2 most frequent value, after 200 000",mongo,4,measured,0.004855,ok,3,4168
+"V2 most frequent value, after 200 000",postgres,5,measured,0.979625,ok,2,4168
+"V2 most frequent value, after 200 000",mongo,5,measured,0.004897,ok,3,4168
+"V2 most frequent value, after 200 000",mongo,6,measured,0.003752,ok,3,4168
+"V2 most frequent value, after 200 000",postgres,6,measured,0.945216,ok,2,4168
+"V2 most frequent value, after 200 000",postgres,7,measured,1.132960,ok,2,4168
+"V2 most frequent value, after 200 000",mongo,7,measured,0.009376,ok,3,4168
+"V2 most frequent value, after 200 000",postgres,8,measured,1.393144,ok,2,4168
+"V2 most frequent value, after 200 000",mongo,8,measured,0.008640,ok,3,4168
+"V2 most frequent value, after 200 000",postgres,9,measured,1.817266,ok,2,4168
+"V2 most frequent value, after 200 000",mongo,9,measured,0.004731,ok,3,4168
+"V2 most frequent value, after 200 000",mongo,10,measured,0.003490,ok,3,4168
+"V2 most frequent value, after 200 000",postgres,10,measured,0.980981,ok,2,4168
+prepare cursor: after 10 000,mongo,0,first,0.008083,ok,2,56
+prepare cursor: after 10 000,postgres,0,first,0.977792,ok,1,56
+prepare cursor: after 10 000,mongo,1,measured,0.007079,ok,2,56
+prepare cursor: after 10 000,postgres,1,measured,0.998682,ok,1,56
+prepare cursor: after 10 000,postgres,2,measured,1.145878,ok,1,56
+prepare cursor: after 10 000,mongo,2,measured,0.008171,ok,2,56
+prepare cursor: after 10 000,mongo,3,measured,0.006202,ok,2,56
+prepare cursor: after 10 000,postgres,3,measured,0.967192,ok,1,56
+prepare cursor: after 10 000,postgres,4,measured,1.561028,ok,1,56
+prepare cursor: after 10 000,mongo,4,measured,0.007814,ok,2,56
+prepare cursor: after 10 000,mongo,5,measured,0.006337,ok,2,56
+prepare cursor: after 10 000,postgres,5,measured,1.349354,ok,1,56
+prepare cursor: after 10 000,mongo,6,measured,0.009905,ok,2,56
+prepare cursor: after 10 000,postgres,6,measured,1.244626,ok,1,56
+prepare cursor: after 10 000,mongo,7,measured,0.008004,ok,2,56
+prepare cursor: after 10 000,postgres,7,measured,1.177406,ok,1,56
+prepare cursor: after 10 000,mongo,8,measured,0.009242,ok,2,56
+prepare cursor: after 10 000,postgres,8,measured,1.038613,ok,1,56
+prepare cursor: after 10 000,postgres,9,measured,0.695362,ok,1,56
+prepare cursor: after 10 000,mongo,9,measured,0.008014,ok,2,56
+prepare cursor: after 10 000,postgres,10,measured,0.772512,ok,1,56
+prepare cursor: after 10 000,mongo,10,measured,0.008782,ok,2,56
+prepare cursor: after 200 000,mongo,0,first,0.632668,ok,2,56
+prepare cursor: after 200 000,postgres,0,first,1.701655,ok,1,56
+prepare cursor: after 200 000,mongo,1,measured,0.588377,ok,2,56
+prepare cursor: after 200 000,postgres,1,measured,1.135551,ok,1,56
+prepare cursor: after 200 000,mongo,2,measured,0.500656,ok,2,56
+prepare cursor: after 200 000,postgres,2,measured,1.165704,ok,1,56
+prepare cursor: after 200 000,postgres,3,measured,1.250518,ok,1,56
+prepare cursor: after 200 000,mongo,3,measured,0.496150,ok,2,56
+prepare cursor: after 200 000,postgres,4,measured,1.045602,ok,1,56
+prepare cursor: after 200 000,mongo,4,measured,0.477419,ok,2,56
+prepare cursor: after 200 000,mongo,5,measured,0.087306,ok,2,56
+prepare cursor: after 200 000,postgres,5,measured,1.416003,ok,1,56
+prepare cursor: after 200 000,mongo,6,measured,0.096042,ok,2,56
+prepare cursor: after 200 000,postgres,6,measured,1.229062,ok,1,56
+prepare cursor: after 200 000,postgres,7,measured,1.646319,ok,1,56
+prepare cursor: after 200 000,mongo,7,measured,0.090687,ok,2,56
+prepare cursor: after 200 000,mongo,8,measured,0.087291,ok,2,56
+prepare cursor: after 200 000,postgres,8,measured,1.080983,ok,1,56
+prepare cursor: after 200 000,mongo,9,measured,0.087801,ok,2,56
+prepare cursor: after 200 000,postgres,9,measured,0.781480,ok,1,56
+prepare cursor: after 200 000,mongo,10,measured,0.088701,ok,2,56
+prepare cursor: after 200 000,postgres,10,measured,0.783847,ok,1,56

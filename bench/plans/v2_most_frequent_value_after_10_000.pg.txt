@@ -1,0 +1,77 @@
+-- statement 1
+SELECT v.value_id, v.value_type AS type, v.value_norm AS text FROM z3ref.value v
+                        WHERE v.value_id = %(v)s
+                          AND EXISTS (SELECT 1 FROM z3ref.mention_value mv WHERE mv.value_id = v.value_id)
+-- parameters {'v': 'val:1b2ba7f06d9b7316'}
+
+Nested Loop Semi Join  (cost=0.98..13010.88 rows=1 width=46) (actual time=0.091..0.093 rows=1 loops=1)
+  Buffers: shared hit=9
+  ->  Index Scan using value_pkey on value v  (cost=0.42..8.44 rows=1 width=46) (actual time=0.062..0.064 rows=1 loops=1)
+        Index Cond: (value_id = 'val:1b2ba7f06d9b7316'::text)
+        Buffers: shared hit=4
+  ->  Index Only Scan using mention_value_value_doc on mention_value mv  (cost=0.56..13002.42 rows=310737 width=21) (actual time=0.025..0.025 rows=1 loops=1)
+        Index Cond: (value_id = 'val:1b2ba7f06d9b7316'::text)
+        Heap Fetches: 0
+        Buffers: shared hit=5
+Planning Time: 0.204 ms
+Execution Time: 0.117 ms
+
+-- statement 2
+SELECT * FROM (SELECT d.id AS sid, 'doc:' || lpad(d.id::text, 20, '0') AS doc_id, d.file_key, d.dataset,
+           d.document_type AS doc_type_raw, t.doc_type_norm AS doc_type,
+           CASE WHEN d.date_status = 'parsed' AND d.date_precision = 'day' AND d.date_from = d.date_to AND d.date_from BETWEEN '1900-01-01'::date AND '2026-12-31'::date THEN d.date_from END AS day, CASE WHEN d.date_raw IS NULL OR d.date_status = 'missing' THEN 'missing'
+                      WHEN d.date_status <> 'parsed' THEN 'unparseable'
+                      WHEN d.date_precision <> 'day' OR d.date_from <> d.date_to THEN 'imprecise'
+                      WHEN d.date_from NOT BETWEEN '1900-01-01'::date AND '2026-12-31'::date THEN 'out_of_window'
+                      ELSE 'usable' END AS date_status, h.mentions
+                             FROM (SELECT mv.document_id, count(*) AS mentions FROM z3ref.mention_value mv
+                                   WHERE mv.value_id = %(v)s GROUP BY 1) h
+                             JOIN z1.document d ON d.id = h.document_id LEFT JOIN z3ref.doc_type_map t ON t.document_type = d.document_type
+                             WHERE TRUE) s
+              WHERE TRUE AND (s.day < %(a_day)s OR (s.day = %(a_day)s AND s.sid > %(a_id)s) OR s.day IS NULL)
+              ORDER BY s.day DESC NULLS LAST, s.sid LIMIT 21
+-- parameters {'v': 'val:1b2ba7f06d9b7316', 'a_id': 768303, 'a_day': datetime.date(2018, 10, 7)}
+
+Limit  (cost=281461.13..281461.18 rows=21 width=137) (actual time=1585.909..1585.915 rows=21 loops=1)
+  Buffers: shared hit=97343 read=86429
+  ->  Sort  (cost=281461.13..281607.76 rows=58651 width=137) (actual time=1561.082..1561.087 rows=21 loops=1)
+        Sort Key: (CASE WHEN ((d.date_status = 'parsed'::text) AND (d.date_precision = 'day'::text) AND (d.date_from = d.date_to) AND (d.date_from >= '1900-01-01'::date) AND (d.date_from <= '2026-12-31'::date)) THEN d.date_from ELSE NULL::date END) DESC NULLS LAST, d.id
+        Sort Method: top-N heapsort  Memory: 30kB
+        Buffers: shared hit=97343 read=86429
+        ->  Nested Loop Left Join  (cost=20189.85..279879.81 rows=58651 width=137) (actual time=270.079..1499.974 rows=301773 loops=1)
+              Buffers: shared hit=97343 read=86429
+              ->  Hash Join  (cost=20189.56..276010.25 rows=58651 width=79) (actual time=270.025..1282.195 rows=301773 loops=1)
+                    Hash Cond: (d.id = h.document_id)
+                    Buffers: shared hit=94121 read=86429
+                    ->  Seq Scan on document d  (cost=0.00..254559.14 rows=480593 width=71) (actual time=0.270..652.232 rows=1350005 loops=1)
+                          Filter: ((CASE WHEN ((date_status = 'parsed'::text) AND (date_precision = 'day'::text) AND (date_from = date_to) AND (date_from >= '1900-01-01'::date) AND (date_from <= '2026-12-31'::date)) THEN date_from ELSE NULL::date END < '2018-10-07'::date) OR ((CASE WHEN ((date_status = 'parsed'::text) AND (date_precision = 'day'::text) AND (date_from = date_to) AND (date_from >= '1900-01-01'::date) AND (date_from <= '2026-12-31'::date)) THEN date_from ELSE NULL::date END = '2018-10-07'::date) AND (id > 768303)) OR (CASE WHEN ((date_status = 'parsed'::text) AND (date_precision = 'day'::text) AND (date_from = date_to) AND (date_from >= '1900-01-01'::date) AND (date_from <= '2026-12-31'::date)) THEN date_from ELSE NULL::date END IS NULL))
+                          Rows Removed by Filter: 74668
+                          Buffers: shared hit=90011 read=86429
+                    ->  Hash  (cost=18022.85..18022.85 rows=173337 width=16) (actual time=266.766..266.768 rows=311773 loops=1)
+                          Buckets: 524288 (originally 262144)  Batches: 1 (originally 1)  Memory Usage: 18711kB
+                          Buffers: shared hit=4110
+                          ->  Subquery Scan on h  (cost=0.56..18022.85 rows=173337 width=16) (actual time=0.098..163.862 rows=311773 loops=1)
+                                Buffers: shared hit=4110
+                                ->  GroupAggregate  (cost=0.56..16289.48 rows=173337 width=16) (actual time=0.095..135.347 rows=311773 loops=1)
+                                      Group Key: mv.document_id
+                                      Buffers: shared hit=4110
+                                      ->  Index Only Scan using mention_value_value_doc on mention_value mv  (cost=0.56..13002.42 rows=310737 width=8) (actual time=0.070..42.745 rows=314168 loops=1)
+                                            Index Cond: (value_id = 'val:1b2ba7f06d9b7316'::text)
+                                            Heap Fetches: 1
+                                            Buffers: shared hit=4110
+              ->  Memoize  (cost=0.29..0.31 rows=1 width=46) (actual time=0.000..0.000 rows=1 loops=301773)
+                    Cache Key: d.document_type
+                    Cache Mode: logical
+                    Hits: 300698  Misses: 1075  Evictions: 0  Overflows: 0  Memory Usage: 170kB
+                    Buffers: shared hit=3222
+                    ->  Index Scan using doc_type_map_pkey on doc_type_map t  (cost=0.28..0.30 rows=1 width=46) (actual time=0.005..0.005 rows=1 loops=1075)
+                          Index Cond: (document_type = d.document_type)
+                          Buffers: shared hit=3222
+Planning:
+  Buffers: shared hit=6
+Planning Time: 0.714 ms
+JIT:
+  Functions: 27
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 2.120 ms, Inlining 0.000 ms, Optimization 0.937 ms, Emission 23.981 ms, Total 27.038 ms
+Execution Time: 1589.680 ms

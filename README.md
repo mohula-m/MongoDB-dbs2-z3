@@ -95,8 +95,9 @@ venv\Scripts\python.exe checks\synthetic_tests.py    # invented events / transac
 ## Benchmark environment
 
 Both systems run on the same notebook, one at a time, with the same limits. MongoDB gets them from
-`.env` (`MONGO_CPUS`, `MONGO_MEM`, `MONGO_WT_CACHE_GB`). For the benchmark give the Z1 PostgreSQL
-container the same `cpus` / `mem_limit` and record versions, CPU, RAM, disk, OS and Docker limits in `docs/report.md`.
+`.env` (`MONGO_CPUS`, `MONGO_MEM`, `MONGO_WT_CACHE_GB`). The Z1 PostgreSQL
+container gets the same 4 CPU / 3 GB and memory settings for that size (commands in `bench/README.md`).
+Measured on AMD Ryzen 7 5800H (16 threads), 15.4 GB RAM, NVMe SSD, Windows 11, Docker Desktop 28.4 (WSL 2).
 
 ## Status
 
@@ -106,4 +107,5 @@ container the same `cpus` / `mem_limit` and record versions, CPU, RAM, disk, OS 
 - [x] build of all 14 layers, validators, indexes, completeness and reference checks (24 min)
 - [x] operations D1–F2 (+ `text` for the full original text), paging walked to the last page
 - [x] independent SQL checks: 85 cases MongoDB = SQL over Z1, 10 synthetic tests (`checks/`)
-- [ ] benchmark and report
+- [x] benchmark D2 + V2 (`bench/`: hypothesis, 7 cases, 10 runs, plans, analysis)
+- [ ] final report (`docs/report.md`)
