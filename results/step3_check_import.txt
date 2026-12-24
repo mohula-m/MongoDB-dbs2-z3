@@ -1,11 +1,11 @@
 snapshot: 133ef9f0a539fafc270cde8fa8638dc38d89968d  schema version: 2.0
    events: done in 1 s
-   transactions: done in 2 s
+   transactions: done in 3 s
    communication_records: done in 0 s
-   documents: done in 973 s
-   mentions: done in 618 s
-   chunks: done in 609 s
-   other: done in 76 s
+   documents: done in 747 s
+   mentions: done in 188 s
+   chunks: done in 240 s
+   other: done in 56 s
 
 1) every layer has the same number of rows as the assignment says
 OK    documents in PostgreSQL (1424673)
@@ -74,25 +74,25 @@ OK    phone records with a date without a year (2)
 OK    curated docs without a document (0)
 OK    provenance files without a run (63676)
 
-5) size in MB
-collection                 documents      data   on disk   indexes
-chunks                       2193090    4602.9    1605.7     130.6
-communication_records            128       0.1       0.0       0.0
-curated_docs                    5766       7.1       3.2       0.1
-documents                    1424673    1654.3     610.7     138.7
-events                          3038       4.8       1.0       0.3
-import_info                        1       0.0       0.0       0.0
-kg_entities                      467       0.1       0.0       0.0
-kg_relationships                2198       0.8       0.1       0.0
-mentions                    10629198    2355.0     404.1     147.3
-persons                         1614       0.4       0.1       0.0
-provenance_files             1387775    1063.3     291.0      18.8
-provenance_runs                  123       0.1       0.0       0.0
-texts                        1424673    3293.3    1417.7      36.3
-transactions                   49770      32.0       4.5       2.8
-value_docs                   4245296    1388.4     245.2     665.9
-values                        328541      75.7      27.5       8.2
-MongoDB together                       14478.3    4611.2    1149.1
+5) size in MB, and seconds that MongoDB needed to write it (inserts and indexes, since its last start)
+collection                 documents      data   on disk   indexes   seconds
+chunks                       2193090    4602.9    1589.9     130.3      75.7
+communication_records            128       0.1       0.0       0.0       0.0
+curated_docs                    5766       7.1       3.0       0.1       0.1
+documents                    1424673    1654.3     620.5     136.9      55.1
+events                          3038       4.8       1.0       0.3       0.3
+import_info                        1       0.0       0.0       0.0       0.2
+kg_entities                      467       0.1       0.0       0.0       0.0
+kg_relationships                2198       0.8       0.1       0.0       0.0
+mentions                    10629198    2355.0     404.8     146.4      36.4
+persons                         1614       0.4       0.1       0.0       0.0
+provenance_files             1387775    1063.3     290.5      19.1       6.8
+provenance_runs                  123       0.1       0.0       0.0       0.1
+texts                        1424673    3293.3    1420.9      34.8      50.6
+transactions                   49770      32.0       4.5       2.8       0.5
+value_docs                   4245296    1388.4     245.0     665.1      99.9
+values                        328541      75.7      27.3       9.0       0.0
+MongoDB together                       14478.3    4607.8    1144.9     325.8
 PostgreSQL z1, tables from Z1                     7472.8     578.0
 PostgreSQL z3, helper tables for SQL               357.0     436.5
 

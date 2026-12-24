@@ -1,0 +1,7 @@
+documents: 747 s
+chunks: 240 s
+mentions: 188 s
+events: 1 s
+transactions: 3 s
+communication_records: 0 s
+other: 56 s
