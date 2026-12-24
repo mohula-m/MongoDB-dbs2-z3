@@ -1,7 +1,8 @@
 # How I made it, step by step
 
 This document goes through the project in the order in which I worked. For every step it says
-what I did, why, and where it is in the code.
+what I did, why, and where it is in the code. The same order is in Git, every step has its own commit:
+`git log --oneline --reverse`.
 
 ```
 PostgreSQL (assignment 1)  --step 1-->  helper tables for SQL
@@ -76,7 +77,8 @@ value_docs   one document for every value: "alice smith|document 12" and "new yo
 When all pairs are in `value_docs`, MongoDB itself computes the summary of every value (function `import_values`):
 first it counts documents for every value + dataset + year, then it puts these groups into one document.
 
-At the end the indexes are created. It is faster than to update them after every saved document.
+The indexes are created at the end, when all documents of the collection are saved. MongoDB then reads the collection
+once and makes all its indexes together. It is faster than to update them after every saved document.
 
 The collection `import_info` remembers which snapshot is imported and which part is done.
 
@@ -148,4 +150,5 @@ Only D2 and V2. I wrote the hypothesis first (`docs/benchmark.md`), then I measu
 | amounts must be exact | `Decimal128`, never a float |
 | mentions of a document that does not exist | they stay in `mentions` with `doc_id: null` and are not counted in `value_docs` |
 | after a new import an old cursor could point to a wrong place | every import has a new `import_id`, it is a part of the cursor |
+| every index was created separately, so MongoDB read the whole collection again for each of them | one command creates all indexes of a collection |
 | my first benchmark was not fair to PostgreSQL (no index on the date) | index `document_day` and a better query |

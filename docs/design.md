@@ -124,6 +124,8 @@ The limit of one MongoDB document is 16 MiB = 16 777 216 bytes.
 - A value has no ID in the source. I make it from its type and text: `val:` + the first 16 characters of
   SHA-256. The same value in 16 documents has the same ID, because it is made from the same type and text.
   Step 1 stops with an error if two different values had the same ID (it did not happen).
+- 8 values are only in mentions whose document does not exist. No document has them, so they are not in `values`
+  and V2 and V3 answer `not_found`. Their mentions stay in `mentions`.
 
 ### Normalization of texts
 
