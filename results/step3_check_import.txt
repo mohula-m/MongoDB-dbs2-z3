@@ -76,7 +76,7 @@ OK    provenance files without a run (63676)
 
 5) size in MB, and seconds that MongoDB needed to write it (inserts and indexes, since its last start)
 collection                 documents      data   on disk   indexes   seconds
-chunks                       2193090    4602.9    1589.9     130.3      75.7
+chunks                       2193090    4602.9    1589.9     130.3      75.8
 communication_records            128       0.1       0.0       0.0       0.0
 curated_docs                    5766       7.1       3.0       0.1       0.1
 documents                    1424673    1654.3     620.5     136.9      55.1
@@ -86,13 +86,13 @@ kg_entities                      467       0.1       0.0       0.0       0.0
 kg_relationships                2198       0.8       0.1       0.0       0.0
 mentions                    10629198    2355.0     404.8     146.4      36.4
 persons                         1614       0.4       0.1       0.0       0.0
-provenance_files             1387775    1063.3     290.5      19.1       6.8
+provenance_files             1387775    1063.3     290.4      19.1       6.8
 provenance_runs                  123       0.1       0.0       0.0       0.1
 texts                        1424673    3293.3    1420.9      34.8      50.6
-transactions                   49770      32.0       4.5       2.8       0.5
-value_docs                   4245296    1388.4     245.0     665.1      99.9
-values                        328541      75.7      27.3       9.0       0.0
-MongoDB together                       14478.3    4607.8    1144.9     325.8
+transactions                   49770      32.0       4.5       2.8       0.6
+value_docs                   4245296    1388.4     245.0     665.1     103.1
+values                        328541      75.7      27.3       9.0       0.1
+MongoDB together                       14478.3    4607.8    1144.9     329.1
 PostgreSQL z1, tables from Z1                     7472.8     578.0
 PostgreSQL z3, helper tables for SQL               357.0     436.5
 

@@ -1,6 +1,6 @@
 """Step 3: is the import complete and do all links work?
 
-Run:  python step3_check_import.py        (about 1 minute)
+Run:  python step3_check_import.py        (about 5 minutes)
 """
 from app.check import check, errors, finish
 from app.common import connect_mongo, connect_postgres
@@ -64,6 +64,11 @@ def count_sql(pg, table):
     return pg.execute(f"SELECT count(*) AS n FROM {table}").fetchone()["n"]
 
 
+def count_mongo(db, collection):
+    """Counts the items of the index on _id. It is much smaller than the documents."""
+    return db[collection].count_documents({}, hint="_id_")
+
+
 def sum_of(db, collection, expression):
     """Sum over the whole collection."""
     row = db[collection].aggregate([{"$group": {"_id": None, "n": {"$sum": expression}}}]).next()
@@ -78,7 +83,7 @@ def check_layers(db, pg):
         elif collection == "events.sources":
             in_mongo = sum_of(db, "events", {"$size": "$sources"})
         else:
-            in_mongo = db[collection].count_documents({})
+            in_mongo = count_mongo(db, collection)
         check(f"{layer} in PostgreSQL", count_sql(pg, table), rows)
         check(f"{layer} in MongoDB", in_mongo, rows)
 
@@ -88,10 +93,10 @@ def check_copies(db, pg):
     pairs = count_sql(pg, "(SELECT DISTINCT document_id, value_id FROM z3.mention_value) p")
     mentions = count_sql(pg, "z3.mention_value")
     values = count_sql(pg, "(SELECT DISTINCT value_id FROM z3.mention_value) v")
-    check("texts of documents", db.texts.count_documents({}), 1424673)
-    check("value_docs: pairs value + document", db.value_docs.count_documents({}), pairs)
+    check("texts of documents", count_mongo(db, "texts"), 1424673)
+    check("value_docs: pairs value + document", count_mongo(db, "value_docs"), pairs)
     check("value_docs: sum of mentions", sum_of(db, "value_docs", "$mentions"), mentions)
-    check("values: number of values", db.values.count_documents({}), values)
+    check("values: number of values", count_mongo(db, "values"), values)
     check("values: sum of documents", sum_of(db, "values", "$doc_count"), pairs)
     check("values: sum of mentions", sum_of(db, "values", "$mention_count"), mentions)
 
