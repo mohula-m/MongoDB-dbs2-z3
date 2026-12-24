@@ -1,6 +1,6 @@
 NOTICE:  database "z3_test" does not exist, skipping
 values: 38  document types: 3
-documents: 3 s
+documents: 1 s
 chunks: 0 s
 mentions: 0 s
 events: 0 s
@@ -49,7 +49,7 @@ OK    fix of a document, first import: D2 (2 rows)
 OK    fix of a document, first import: V2 (2 rows)
 OK    fix of a document, first import: V3 counts (2 rows)
 OK    fix of a document, first import: V3 groups (3 rows)
-documents: 0 s
+documents: 1 s
 OK    fix of a document, second import: D2 (2 rows)
 OK    fix of a document, second import: V2 (2 rows)
 OK    fix of a document, second import: V3 counts (2 rows)
