@@ -29,7 +29,8 @@ def d1(db, dataset=None, doc_type=None, date_from=None, date_to=None, undated_on
         last = read_cursor(db, "d1", query, cursor)
         after = after_date(last["date"], "_id", last["doc_id"])
 
-    rows = db.documents.find({"$and": [query, after]}).sort([("date", -1), ("_id", 1)]).limit(PAGE + 1)
+    not_shown = {"preview": 0, "top_values": 0}            # they are only in the detail (D2)
+    rows = db.documents.find({"$and": [query, after]}, not_shown).sort([("date", -1), ("_id", 1)]).limit(PAGE + 1)
     items = [make_card(row, row["_id"]) for row in rows]
     return make_page(db, "d1", query, items, PAGE, ["date", "doc_id"])
 
@@ -54,7 +55,7 @@ def d2(db, doc_id, events_cursor=None):
     if events_cursor:
         last = read_cursor(db, "d2", query, events_cursor)
         after = {"_id": {"$gt": last["event_id"]}}
-    rows = db.events.find({"$and": [query, after]}).sort("_id", 1).limit(PAGE + 1)
+    rows = db.events.find({"$and": [query, after]}, {"headline": 1}).sort("_id", 1).limit(PAGE + 1)
     events = [{"event_id": row["_id"], "headline": row["headline"]} for row in rows]
 
     return {

@@ -99,7 +99,8 @@ if cursor:
     last = read_cursor(db, "d1", query, cursor)
     after = after_date(last["date"], "_id", last["doc_id"])
 
-rows = db.documents.find({"$and": [query, after]}).sort([("date", -1), ("_id", 1)]).limit(PAGE + 1)   # 3. read 21
+not_shown = {"preview": 0, "top_values": 0}
+rows = db.documents.find({"$and": [query, after]}, not_shown).sort([("date", -1), ("_id", 1)]).limit(PAGE + 1)   # 3. read 21
 
 items = [make_card(row, row["_id"]) for row in rows]              # 4. make the answer
 return make_page(db, "d1", query, items, PAGE, ["date", "doc_id"])   # 5. first 20 items, has_more, next_cursor

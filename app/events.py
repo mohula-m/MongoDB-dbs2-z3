@@ -48,7 +48,8 @@ def k1(db, mode, event_type=None, date_from=None, date_to=None, cursor=None):
             last_start = text_to_day(last["start"])
             after = {"$or": [{"start": {"$gt": last_start}}, {"start": last_start, **after}]}
 
-    rows = db.events.find({"$and": [query, after]}).sort(order).limit(PAGE + 1)
+    not_shown = {"narrative": 0, "participants": 0, "sources": 0}         # they are only in the detail (K2)
+    rows = db.events.find({"$and": [query, after]}, not_shown).sort(order).limit(PAGE + 1)
     items = [make_event_card(row) for row in rows]
     return make_page(db, "k1", query, items, PAGE, sort_fields)
 

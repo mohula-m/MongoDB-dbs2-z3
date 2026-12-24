@@ -43,7 +43,8 @@ venv\Scripts\python.exe run.py d1 --from 2002-05-31 --to 2002-06-01
 ```
 
 ```js
-db.documents.find({dataset: "DataSet10", doc_type: "imessage"}).sort({date: -1, _id: 1}).limit(21)
+db.documents.find({dataset: "DataSet10", doc_type: "imessage"}, {preview: 0, top_values: 0})
+            .sort({date: -1, _id: 1}).limit(21)
 ```
 
 The next page adds this condition (function `after_date`). It has three parts, because after the last document
@@ -64,7 +65,7 @@ venv\Scripts\python.exe run.py d2 --doc doc:00000000000000001928
 
 ```js
 db.documents.findOne({_id: "doc:…"})                                        // card, preview and top_values
-db.events.find({"sources.doc_id": "doc:…"}).sort({_id: 1}).limit(21)        // events
+db.events.find({"sources.doc_id": "doc:…"}, {headline: 1}).sort({_id: 1}).limit(21)    // events
 ```
 
 There are two cursors in the answer. `values.next_cursor` belongs to V1, `events.next_cursor` belongs to D2:
@@ -163,7 +164,8 @@ The end of an event is its last day. The import therefore stores also `end_exclu
 the period and `end_exclusive` is after the beginning of the period:
 
 ```js
-db.events.find({interval_state: "valid", start: {$lt: to}, end_exclusive: {$gt: from}}).sort({start: 1, _id: 1}).limit(21)
+db.events.find({interval_state: "valid", start: {$lt: to}, end_exclusive: {$gt: from}},
+               {narrative: 0, participants: 0, sources: 0}).sort({start: 1, _id: 1}).limit(21)
 ```
 
 ## K2: detail of an event
