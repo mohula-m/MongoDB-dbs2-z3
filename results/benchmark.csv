@@ -1,27 +1,27 @@
 case,system,first ms,median ms,max ms,successful,commands,bytes
-D2 common document,MongoDB,20.15,5.4,7.94,10/10,2,732
-D2 common document,PostgreSQL,24.22,8.15,11.68,10/10,3,732
-D2 document with most values,MongoDB,9.04,8.25,11.12,10/10,3,2125
-D2 document with most values,PostgreSQL,20.57,11.72,21.67,10/10,3,1998
-D2 document with most events,MongoDB,10.21,7.41,10.6,10/10,3,3179
-D2 document with most events,PostgreSQL,8.16,6.88,10.03,10/10,3,3043
-V2 common value,MongoDB,25.51,8.42,14.26,10/10,3,4751
-V2 common value,PostgreSQL,21.17,7.12,8.94,10/10,2,4625
-"V2 common value, simple SQL",MongoDB,6.91,9.27,13.99,10/10,3,4751
-"V2 common value, simple SQL",PostgreSQL,5.52,5.83,9.03,10/10,2,4625
-V2 value mostly without dates,MongoDB,17.43,9.46,12.33,10/10,3,4530
-V2 value mostly without dates,PostgreSQL,10792.17,3192.7,3531.83,10/10,2,4404
-"V2 value mostly without dates, simple SQL",MongoDB,8.99,8.86,15.73,10/10,3,4530
-"V2 value mostly without dates, simple SQL",PostgreSQL,162.67,32.84,50.5,10/10,2,4404
-V2 most frequent value,MongoDB,21.49,7.78,9.64,10/10,3,4578
-V2 most frequent value,PostgreSQL,7.89,9.07,13.36,10/10,2,4452
-"V2 most frequent value, simple SQL",MongoDB,9.33,9.38,12.75,10/10,3,4578
-"V2 most frequent value, simple SQL",PostgreSQL,2284.45,2217.05,2782.73,10/10,2,4452
-finding the place after 10000,MongoDB,48.84,60.72,89.48,10/10,1,60
-finding the place after 10000,PostgreSQL,1519.38,2280.03,3288.64,10/10,1,60
-"V2 most frequent value, after 10000",MongoDB,46.05,10.22,16.6,10/10,4,4373
-"V2 most frequent value, after 10000",PostgreSQL,17.69,9.56,13.72,10/10,2,4247
-finding the place after 200000,MongoDB,735.75,965.98,1495.15,10/10,1,60
-finding the place after 200000,PostgreSQL,2828.23,2811.56,3909.37,10/10,1,60
-"V2 most frequent value, after 200000",MongoDB,23.54,11.49,17.27,10/10,4,4355
-"V2 most frequent value, after 200000",PostgreSQL,14.96,7.46,9.43,10/10,2,4229
+D2 common document,MongoDB,7.16,3.22,3.6,10/10,2,732
+D2 common document,PostgreSQL,18.45,4.55,5.8,10/10,3,732
+D2 document with most values,MongoDB,5.34,4.92,6.7,10/10,3,2125
+D2 document with most values,PostgreSQL,14.06,7.08,9.25,10/10,3,1998
+D2 document with most events,MongoDB,6.2,4.68,6.96,10/10,3,3179
+D2 document with most events,PostgreSQL,6.62,4.51,8.78,10/10,3,3043
+V2 common value,MongoDB,10.36,4.87,7.49,10/10,3,4751
+V2 common value,PostgreSQL,7.38,4.71,6.77,10/10,2,4625
+"V2 common value, simple SQL",MongoDB,7.18,5.23,10.2,10/10,3,4751
+"V2 common value, simple SQL",PostgreSQL,4.53,3.7,4.92,10/10,2,4625
+V2 value mostly without dates,MongoDB,8.92,4.66,6.6,10/10,3,4530
+V2 value mostly without dates,PostgreSQL,2593.85,1312.97,1566.35,10/10,2,4404
+"V2 value mostly without dates, simple SQL",MongoDB,6.18,5.71,6.98,10/10,3,4530
+"V2 value mostly without dates, simple SQL",PostgreSQL,30.13,21.46,27.29,10/10,2,4404
+V2 most frequent value,MongoDB,12.29,4.99,6.58,10/10,3,4578
+V2 most frequent value,PostgreSQL,7.49,5.05,7.0,10/10,2,4452
+"V2 most frequent value, simple SQL",MongoDB,8.52,5.04,6.51,10/10,3,4578
+"V2 most frequent value, simple SQL",PostgreSQL,1295.4,1272.62,2344.38,10/10,2,4452
+finding the place after 10000,MongoDB,31.62,26.61,38.29,10/10,1,60
+finding the place after 10000,PostgreSQL,1198.45,1287.06,2271.66,10/10,1,60
+"V2 most frequent value, after 10000",MongoDB,19.11,6.11,8.52,10/10,4,4373
+"V2 most frequent value, after 10000",PostgreSQL,6.57,5.67,9.79,10/10,2,4247
+finding the place after 200000,MongoDB,540.33,554.72,646.15,10/10,1,60
+finding the place after 200000,PostgreSQL,1647.69,1582.4,1887.64,10/10,1,60
+"V2 most frequent value, after 200000",MongoDB,9.2,6.68,9.36,10/10,4,4355
+"V2 most frequent value, after 200000",PostgreSQL,6.06,5.54,10.89,10/10,2,4229

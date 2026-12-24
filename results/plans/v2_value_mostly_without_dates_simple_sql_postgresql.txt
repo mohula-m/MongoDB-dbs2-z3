@@ -1,39 +1,39 @@
 ---------- sql/v2_value.sql
-Index Scan using value_pkey on value  (cost=0.42..8.44 rows=1 width=46) (actual time=0.044..0.046 rows=1 loops=1)
+Index Scan using value_pkey on value  (cost=0.42..8.44 rows=1 width=46) (actual time=0.027..0.029 rows=1 loops=1)
   Index Cond: (value_id = 'val:2acded6aacba7e90'::text)
   Buffers: shared hit=4
-Planning Time: 0.104 ms
-Execution Time: 0.069 ms
+Planning Time: 0.058 ms
+Execution Time: 0.042 ms
 ---------- sql/v2.sql
-Limit  (cost=41435.68..41435.73 rows=21 width=169) (actual time=46.106..46.113 rows=21 loops=1)
+Limit  (cost=41435.68..41435.73 rows=21 width=169) (actual time=19.378..19.382 rows=21 loops=1)
   Buffers: shared hit=21704
-  ->  Sort  (cost=41435.68..41450.83 rows=6060 width=169) (actual time=46.105..46.109 rows=21 loops=1)
+  ->  Sort  (cost=41435.68..41450.83 rows=6060 width=169) (actual time=19.377..19.379 rows=21 loops=1)
         Sort Key: (CASE WHEN ((d.date_precision = 'day'::text) AND (d.date_from = d.date_to) AND (d.date_from >= '1900-01-01'::date) AND (d.date_from <= '2026-12-31'::date)) THEN d.date_from ELSE NULL::date END) DESC NULLS LAST, d.id
         Sort Method: top-N heapsort  Memory: 29kB
         Buffers: shared hit=21704
-        ->  Nested Loop Left Join  (cost=1.28..41272.30 rows=6060 width=169) (actual time=0.072..43.069 rows=5391 loops=1)
+        ->  Nested Loop Left Join  (cost=1.28..41272.30 rows=6060 width=169) (actual time=0.051..18.066 rows=5391 loops=1)
               Buffers: shared hit=21704
-              ->  Nested Loop  (cost=0.98..40604.36 rows=6060 width=65) (actual time=0.049..30.759 rows=5391 loops=1)
+              ->  Nested Loop  (cost=0.98..40604.36 rows=6060 width=65) (actual time=0.036..12.983 rows=5391 loops=1)
                     Buffers: shared hit=21602
-                    ->  GroupAggregate  (cost=0.56..359.06 rows=6060 width=16) (actual time=0.034..6.564 rows=5391 loops=1)
+                    ->  GroupAggregate  (cost=0.56..359.06 rows=6060 width=16) (actual time=0.025..2.592 rows=5391 loops=1)
                           Group Key: mention_value.document_id
                           Buffers: shared hit=38
-                          ->  Index Only Scan using mention_value_value on mention_value  (cost=0.56..267.81 rows=6129 width=8) (actual time=0.028..2.050 rows=5391 loops=1)
+                          ->  Index Only Scan using mention_value_value on mention_value  (cost=0.56..267.81 rows=6129 width=8) (actual time=0.020..0.768 rows=5391 loops=1)
                                 Index Cond: (value_id = 'val:2acded6aacba7e90'::text)
                                 Heap Fetches: 0
                                 Buffers: shared hit=38
-                    ->  Index Scan using document_pkey on document d  (cost=0.43..6.63 rows=1 width=57) (actual time=0.003..0.003 rows=1 loops=5391)
+                    ->  Index Scan using document_pkey on document d  (cost=0.43..6.63 rows=1 width=57) (actual time=0.001..0.001 rows=1 loops=5391)
                           Index Cond: (id = mention_value.document_id)
                           Buffers: shared hit=21564
-              ->  Memoize  (cost=0.29..0.31 rows=1 width=46) (actual time=0.001..0.001 rows=1 loops=5391)
+              ->  Memoize  (cost=0.29..0.31 rows=1 width=46) (actual time=0.000..0.000 rows=1 loops=5391)
                     Cache Key: d.document_type
                     Cache Mode: logical
                     Hits: 5356  Misses: 35  Evictions: 0  Overflows: 0  Memory Usage: 6kB
                     Buffers: shared hit=102
-                    ->  Index Scan using doc_type_map_pkey on doc_type_map t  (cost=0.28..0.30 rows=1 width=46) (actual time=0.013..0.013 rows=1 loops=35)
+                    ->  Index Scan using doc_type_map_pkey on doc_type_map t  (cost=0.28..0.30 rows=1 width=46) (actual time=0.006..0.006 rows=1 loops=35)
                           Index Cond: (original = d.document_type)
                           Buffers: shared hit=102
 Planning:
   Buffers: shared hit=6
-Planning Time: 0.600 ms
-Execution Time: 46.211 ms
+Planning Time: 0.387 ms
+Execution Time: 19.435 ms

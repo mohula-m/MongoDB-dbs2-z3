@@ -1,46 +1,46 @@
 ---------- sql/v2_value.sql
-Index Scan using value_pkey on value  (cost=0.42..8.44 rows=1 width=46) (actual time=0.043..0.045 rows=1 loops=1)
+Index Scan using value_pkey on value  (cost=0.42..8.44 rows=1 width=46) (actual time=0.045..0.048 rows=1 loops=1)
   Index Cond: (value_id = 'val:1b2ba7f06d9b7316'::text)
   Buffers: shared hit=4
-Planning Time: 0.072 ms
-Execution Time: 0.065 ms
+Planning Time: 0.064 ms
+Execution Time: 0.061 ms
 ---------- sql/v2.sql
-Limit  (cost=230304.16..230304.21 rows=21 width=169) (actual time=3141.326..3141.335 rows=21 loops=1)
-  Buffers: shared hit=78587 read=99799
-  ->  Sort  (cost=230304.16..230765.99 rows=184731 width=169) (actual time=3116.884..3116.892 rows=21 loops=1)
+Limit  (cost=230304.16..230304.21 rows=21 width=169) (actual time=1562.607..1562.620 rows=21 loops=1)
+  Buffers: shared hit=78901 read=99485
+  ->  Sort  (cost=230304.16..230765.99 rows=184731 width=169) (actual time=1552.520..1552.530 rows=21 loops=1)
         Sort Key: (CASE WHEN ((d.date_precision = 'day'::text) AND (d.date_from = d.date_to) AND (d.date_from >= '1900-01-01'::date) AND (d.date_from <= '2026-12-31'::date)) THEN d.date_from ELSE NULL::date END) DESC NULLS LAST, d.id
         Sort Method: top-N heapsort  Memory: 30kB
-        Buffers: shared hit=78587 read=99799
-        ->  Hash Left Join  (cost=21129.49..225323.52 rows=184731 width=169) (actual time=473.534..2942.787 rows=311773 loops=1)
+        Buffers: shared hit=78901 read=99485
+        ->  Hash Left Join  (cost=21129.49..225323.52 rows=184731 width=169) (actual time=220.397..1475.075 rows=311773 loops=1)
               Hash Cond: (d.document_type = t.original)
-              Buffers: shared hit=78587 read=99799
-              ->  Hash Join  (cost=20931.44..215403.80 rows=184731 width=65) (actual time=467.525..2453.318 rows=311773 loops=1)
+              Buffers: shared hit=78901 read=99485
+              ->  Hash Join  (cost=20931.44..215403.80 rows=184731 width=65) (actual time=218.560..1253.246 rows=311773 loops=1)
                     Hash Cond: (d.id = h.document_id)
-                    Buffers: shared hit=78528 read=99799
-                    ->  Seq Scan on document d  (cost=0.00..190723.05 rows=1428305 width=57) (actual time=0.032..965.092 rows=1424673 loops=1)
-                          Buffers: shared hit=76641 read=99799
-                    ->  Hash  (cost=18622.30..18622.30 rows=184731 width=16) (actual time=466.775..466.778 rows=311773 loops=1)
+                    Buffers: shared hit=78842 read=99485
+                    ->  Seq Scan on document d  (cost=0.00..190723.05 rows=1428305 width=57) (actual time=0.018..435.639 rows=1424673 loops=1)
+                          Buffers: shared hit=76955 read=99485
+                    ->  Hash  (cost=18622.30..18622.30 rows=184731 width=16) (actual time=218.309..218.312 rows=311773 loops=1)
                           Buckets: 524288 (originally 262144)  Batches: 1 (originally 1)  Memory Usage: 18711kB
                           Buffers: shared hit=1887
-                          ->  Subquery Scan on h  (cost=0.56..18622.30 rows=184731 width=16) (actual time=0.429..303.728 rows=311773 loops=1)
+                          ->  Subquery Scan on h  (cost=0.56..18622.30 rows=184731 width=16) (actual time=0.053..140.639 rows=311773 loops=1)
                                 Buffers: shared hit=1887
-                                ->  GroupAggregate  (cost=0.56..16774.99 rows=184731 width=16) (actual time=0.424..257.569 rows=311773 loops=1)
+                                ->  GroupAggregate  (cost=0.56..16774.99 rows=184731 width=16) (actual time=0.051..115.952 rows=311773 loops=1)
                                       Group Key: mention_value.document_id
                                       Buffers: shared hit=1887
-                                      ->  Index Only Scan using mention_value_value on mention_value  (cost=0.56..13334.09 rows=318718 width=8) (actual time=0.249..91.538 rows=314168 loops=1)
+                                      ->  Index Only Scan using mention_value_value on mention_value  (cost=0.56..13334.09 rows=318718 width=8) (actual time=0.037..37.278 rows=314168 loops=1)
                                             Index Cond: (value_id = 'val:1b2ba7f06d9b7316'::text)
                                             Heap Fetches: 0
                                             Buffers: shared hit=1887
-              ->  Hash  (cost=120.80..120.80 rows=6180 width=46) (actual time=5.884..5.884 rows=6180 loops=1)
+              ->  Hash  (cost=120.80..120.80 rows=6180 width=46) (actual time=1.779..1.780 rows=6180 loops=1)
                     Buckets: 8192  Batches: 1  Memory Usage: 536kB
                     Buffers: shared hit=59
-                    ->  Seq Scan on doc_type_map t  (cost=0.00..120.80 rows=6180 width=46) (actual time=0.023..2.707 rows=6180 loops=1)
+                    ->  Seq Scan on doc_type_map t  (cost=0.00..120.80 rows=6180 width=46) (actual time=0.016..0.693 rows=6180 loops=1)
                           Buffers: shared hit=59
 Planning:
   Buffers: shared hit=6
-Planning Time: 0.554 ms
+Planning Time: 0.603 ms
 JIT:
   Functions: 24
   Options: Inlining false, Optimization false, Expressions true, Deforming true
-  Timing: Generation 1.652 ms, Inlining 0.000 ms, Optimization 0.721 ms, Emission 23.941 ms, Total 26.314 ms
-Execution Time: 3143.234 ms
+  Timing: Generation 1.423 ms, Inlining 0.000 ms, Optimization 0.540 ms, Emission 9.609 ms, Total 11.571 ms
+Execution Time: 1564.347 ms

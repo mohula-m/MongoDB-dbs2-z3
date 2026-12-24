@@ -119,14 +119,14 @@
   "executionStats": {
    "executionSuccess": true,
    "nReturned": 1,
-   "executionTimeMillis": 47,
+   "executionTimeMillis": 29,
    "totalKeysExamined": 10000,
    "totalDocsExamined": 1,
    "executionStages": {
     "isCached": false,
     "stage": "LIMIT",
     "nReturned": 1,
-    "executionTimeMillisEstimate": 10,
+    "executionTimeMillisEstimate": 9,
     "works": 10001,
     "advanced": 1,
     "needTime": 9999,
@@ -138,7 +138,7 @@
     "inputStage": {
      "stage": "FETCH",
      "nReturned": 1,
-     "executionTimeMillisEstimate": 0,
+     "executionTimeMillisEstimate": 9,
      "works": 10000,
      "advanced": 1,
      "needTime": 9999,
@@ -151,7 +151,7 @@
      "inputStage": {
       "stage": "SKIP",
       "nReturned": 1,
-      "executionTimeMillisEstimate": 0,
+      "executionTimeMillisEstimate": 9,
       "works": 10000,
       "advanced": 1,
       "needTime": 9999,
@@ -163,7 +163,7 @@
       "inputStage": {
        "stage": "IXSCAN",
        "nReturned": 10000,
-       "executionTimeMillisEstimate": 0,
+       "executionTimeMillisEstimate": 9,
        "works": 10000,
        "advanced": 10000,
        "needTime": 0,

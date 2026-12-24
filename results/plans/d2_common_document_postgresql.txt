@@ -1,56 +1,56 @@
 ---------- sql/d2_card.sql
-Nested Loop  (cost=1.14..25.25 rows=1 width=196) (actual time=0.041..0.044 rows=1 loops=1)
+Nested Loop  (cost=1.14..25.25 rows=1 width=196) (actual time=0.028..0.029 rows=1 loops=1)
   Buffers: shared hit=11
-  ->  Nested Loop Left Join  (cost=0.71..16.75 rows=1 width=94) (actual time=0.031..0.032 rows=1 loops=1)
+  ->  Nested Loop Left Join  (cost=0.71..16.75 rows=1 width=94) (actual time=0.020..0.021 rows=1 loops=1)
         Buffers: shared hit=7
-        ->  Index Scan using document_pkey on document d_1  (cost=0.43..8.45 rows=1 width=71) (actual time=0.016..0.017 rows=1 loops=1)
+        ->  Index Scan using document_pkey on document d_1  (cost=0.43..8.45 rows=1 width=71) (actual time=0.011..0.011 rows=1 loops=1)
               Index Cond: (id = '427'::bigint)
               Buffers: shared hit=4
-        ->  Index Scan using doc_type_map_pkey on doc_type_map t  (cost=0.28..8.30 rows=1 width=46) (actual time=0.012..0.012 rows=1 loops=1)
+        ->  Index Scan using doc_type_map_pkey on doc_type_map t  (cost=0.28..8.30 rows=1 width=46) (actual time=0.008..0.008 rows=1 loops=1)
               Index Cond: (original = d_1.document_type)
               Buffers: shared hit=3
-  ->  Index Scan using document_pkey on document d  (cost=0.43..8.45 rows=1 width=718) (actual time=0.003..0.004 rows=1 loops=1)
+  ->  Index Scan using document_pkey on document d  (cost=0.43..8.45 rows=1 width=718) (actual time=0.002..0.003 rows=1 loops=1)
         Index Cond: (id = '427'::bigint)
         Buffers: shared hit=4
 Planning:
   Buffers: shared hit=6
-Planning Time: 0.485 ms
-Execution Time: 0.087 ms
+Planning Time: 0.313 ms
+Execution Time: 0.055 ms
 ---------- sql/d2_values.sql
-Nested Loop  (cost=9.88..102.43 rows=11 width=86) (actual time=0.076..0.106 rows=3 loops=1)
+Nested Loop  (cost=9.88..102.43 rows=11 width=86) (actual time=0.044..0.063 rows=3 loops=1)
   Buffers: shared hit=17
-  ->  Limit  (cost=9.46..9.48 rows=11 width=61) (actual time=0.049..0.051 rows=3 loops=1)
+  ->  Limit  (cost=9.46..9.48 rows=11 width=61) (actual time=0.028..0.029 rows=3 loops=1)
         Buffers: shared hit=5
-        ->  Sort  (cost=9.46..9.50 rows=17 width=61) (actual time=0.048..0.049 rows=3 loops=1)
+        ->  Sort  (cost=9.46..9.50 rows=17 width=61) (actual time=0.027..0.028 rows=3 loops=1)
               Sort Key: (count(*)) DESC, mention_value.value_id COLLATE "C"
               Sort Method: quicksort  Memory: 25kB
               Buffers: shared hit=5
-              ->  GroupAggregate  (cost=0.56..9.11 rows=17 width=61) (actual time=0.037..0.039 rows=3 loops=1)
+              ->  GroupAggregate  (cost=0.56..9.11 rows=17 width=61) (actual time=0.020..0.022 rows=3 loops=1)
                     Group Key: mention_value.value_id
                     Buffers: shared hit=5
-                    ->  Index Only Scan using mention_value_document on mention_value  (cost=0.56..8.86 rows=17 width=21) (actual time=0.031..0.033 rows=3 loops=1)
+                    ->  Index Only Scan using mention_value_document on mention_value  (cost=0.56..8.86 rows=17 width=21) (actual time=0.016..0.017 rows=3 loops=1)
                           Index Cond: (document_id = '427'::bigint)
                           Heap Fetches: 0
                           Buffers: shared hit=5
-  ->  Index Scan using value_pkey on value v  (cost=0.42..8.44 rows=1 width=46) (actual time=0.017..0.017 rows=1 loops=3)
+  ->  Index Scan using value_pkey on value v  (cost=0.42..8.44 rows=1 width=46) (actual time=0.010..0.010 rows=1 loops=3)
         Index Cond: (value_id = mention_value.value_id)
         Buffers: shared hit=12
-Planning Time: 0.256 ms
-Execution Time: 0.155 ms
+Planning Time: 0.148 ms
+Execution Time: 0.086 ms
 ---------- sql/d2_events.sql
-Limit  (cost=12.64..12.65 rows=1 width=80) (actual time=0.016..0.017 rows=0 loops=1)
+Limit  (cost=12.64..12.65 rows=1 width=80) (actual time=0.009..0.009 rows=0 loops=1)
   Buffers: shared hit=2
-  ->  Sort  (cost=12.64..12.65 rows=1 width=80) (actual time=0.015..0.016 rows=0 loops=1)
+  ->  Sort  (cost=12.64..12.65 rows=1 width=80) (actual time=0.008..0.009 rows=0 loops=1)
         Sort Key: e.id
         Sort Method: quicksort  Memory: 25kB
         Buffers: shared hit=2
-        ->  Nested Loop  (cost=4.59..12.63 rows=1 width=80) (actual time=0.011..0.012 rows=0 loops=1)
+        ->  Nested Loop  (cost=4.59..12.63 rows=1 width=80) (actual time=0.006..0.006 rows=0 loops=1)
               Buffers: shared hit=2
-              ->  HashAggregate  (cost=4.31..4.32 rows=1 width=8) (actual time=0.011..0.011 rows=0 loops=1)
+              ->  HashAggregate  (cost=4.31..4.32 rows=1 width=8) (actual time=0.006..0.006 rows=0 loops=1)
                     Group Key: event_source.event_id
                     Batches: 1  Memory Usage: 24kB
                     Buffers: shared hit=2
-                    ->  Index Only Scan using event_source_document on event_source  (cost=0.29..4.30 rows=1 width=8) (actual time=0.009..0.009 rows=0 loops=1)
+                    ->  Index Only Scan using event_source_document on event_source  (cost=0.29..4.30 rows=1 width=8) (actual time=0.005..0.005 rows=0 loops=1)
                           Index Cond: (document_id = '427'::bigint)
                           Heap Fetches: 0
                           Buffers: shared hit=2
@@ -58,5 +58,5 @@ Limit  (cost=12.64..12.65 rows=1 width=80) (actual time=0.016..0.017 rows=0 loop
                     Index Cond: (id = event_source.event_id)
 Planning:
   Buffers: shared hit=12
-Planning Time: 0.396 ms
-Execution Time: 0.049 ms
+Planning Time: 0.199 ms
+Execution Time: 0.028 ms

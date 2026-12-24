@@ -185,7 +185,7 @@
   "executionStats": {
    "executionSuccess": true,
    "nReturned": 21,
-   "executionTimeMillis": 1,
+   "executionTimeMillis": 0,
    "totalKeysExamined": 21,
    "totalDocsExamined": 21,
    "executionStages": {

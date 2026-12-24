@@ -27,7 +27,7 @@
   "executionStats": {
    "executionSuccess": true,
    "nReturned": 1,
-   "executionTimeMillis": 1,
+   "executionTimeMillis": 0,
    "totalKeysExamined": 1,
    "totalDocsExamined": 1,
    "executionStages": {
@@ -133,7 +133,7 @@
   "executionStats": {
    "executionSuccess": true,
    "nReturned": 0,
-   "executionTimeMillis": 1,
+   "executionTimeMillis": 0,
    "totalKeysExamined": 0,
    "totalDocsExamined": 0,
    "executionStages": {
