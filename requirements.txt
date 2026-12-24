@@ -1,7 +1,5 @@
-# Python 3.14.7
-# Install: venv\Scripts\python.exe -m pip install -r requirements.txt
-pymongo==4.20.2           # MongoDB driver (import, operations, benchmark)
-psycopg[binary]==3.3.6    # PostgreSQL Z1: migration source, SQL checks, benchmark
-python-dotenv==1.2.3      # reads .env
-pytest==9.1.1             # tests/
-pyarrow==25.0.1           # reads the communication_records Parquet file (scripts/add_communication_records.py)
+# Python 3.14
+pymongo==4.20.2           # MongoDB
+psycopg[binary]==3.3.6    # PostgreSQL
+python-dotenv==1.2.3      # reads the file .env
+pyarrow==25.0.1           # reads the parquet file with phone records (step 1)
