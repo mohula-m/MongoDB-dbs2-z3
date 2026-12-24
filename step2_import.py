@@ -67,7 +67,7 @@ def copy_row(row):
 
 # ------------------------------------------------------------ documents and their values
 
-def make_card(row):
+def card_from_postgres(row):
     """The card of a document. D1, D2 and V2 show the same card."""
     if row["date_status"] == "unparsed":
         day, status = None, "unparseable"
@@ -120,7 +120,7 @@ def import_documents(pg, db):
                        GROUP BY document_id) m ON m.document_id = d.id"""):
         doc_id = make_id("doc", row["id"])
         text = row["full_text"]
-        card = make_card(row)
+        card = card_from_postgres(row)
         values = count_values(row["types"] or [], row["texts"] or [])
 
         documents.append({
