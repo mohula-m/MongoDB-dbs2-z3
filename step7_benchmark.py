@@ -111,13 +111,15 @@ def make_cases(db, pg, ids):
                          ("D2 document with most events", ids["doc_most_events"])]:
         cases.append((name, d2, {"doc_id": doc_id}, d2_sql, {"doc_id": doc_id}))
 
+    # two SQL queries for the first page of V2, each of them is good for other values
     for name, value_id in [("V2 common value", ids["value_common"]),
                            ("V2 value mostly without dates", ids["value_undated"]),
                            ("V2 most frequent value", ids["value_most_docs"])]:
-        cases.append((name, v2, {"value_id": value_id}, v2_sql, {"value_id": value_id}))
+        value = {"value_id": value_id}
+        cases.append((name, v2, value, v2_sql, value))
+        cases.append((f"{name}, simple SQL", v2, value, v2_simple_sql, value))
 
     most = {"value_id": ids["value_most_docs"]}
-    cases.append(("V2 most frequent value, simple SQL", v2, most, v2_simple_sql, most))
     for skip in [10000, 200000]:
         place = {**most, "skip": skip}
         cases.append((f"finding the place after {skip}", position_mongo, place, position_sql, place))
