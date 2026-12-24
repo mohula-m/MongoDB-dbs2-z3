@@ -13,7 +13,7 @@ with one goal: the code must be short and easy to read.
 - [x] step 1: prepare PostgreSQL
 - [x] step 2: import into MongoDB
 - [x] operations D1 to F2
-- [ ] step 3: check that the import is complete
+- [x] step 3: check that the import is complete
 - [ ] step 4: choose the test IDs
 - [ ] step 5: compare all operations with SQL
 - [ ] step 6: tests with invented data and recovery after a fix
