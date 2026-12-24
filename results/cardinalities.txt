@@ -1,0 +1,14 @@
+               what                | maximum  
+-----------------------------------+----------
+ bytes in the text of one document | 13315770
+ bytes in one chunk                |  1023600
+ chunks of one document            |     2499
+ mentions in one document          |     4352
+ different values in one document  |     4200
+ documents of one value            |   311773
+ participants of one event         |       35
+ sources of one event              |       29
+ events of one document            |      352
+ transactions of one document      |      254
+(10 rows)
+
