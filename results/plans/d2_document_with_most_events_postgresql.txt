@@ -1,0 +1,53 @@
+---------- sql/d2_card.sql
+Nested Loop  (cost=1.14..25.25 rows=1 width=196) (actual time=0.081..0.083 rows=1 loops=1)
+  Buffers: shared hit=16
+  ->  Nested Loop Left Join  (cost=0.71..16.75 rows=1 width=94) (actual time=0.022..0.023 rows=1 loops=1)
+        Buffers: shared hit=4
+        ->  Index Scan using document_pkey on document d_1  (cost=0.43..8.45 rows=1 width=71) (actual time=0.019..0.019 rows=1 loops=1)
+              Index Cond: (id = '932816'::bigint)
+              Buffers: shared hit=4
+        ->  Index Scan using doc_type_map_pkey on doc_type_map t  (cost=0.28..8.30 rows=1 width=46) (actual time=0.001..0.001 rows=0 loops=1)
+              Index Cond: (original = d_1.document_type)
+  ->  Index Scan using document_pkey on document d  (cost=0.43..8.45 rows=1 width=718) (actual time=0.002..0.003 rows=1 loops=1)
+        Index Cond: (id = '932816'::bigint)
+        Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=6
+Planning Time: 0.529 ms
+Execution Time: 0.118 ms
+---------- sql/d2_values.sql
+Nested Loop  (cost=9.88..102.43 rows=11 width=86) (actual time=0.036..0.038 rows=0 loops=1)
+  Buffers: shared hit=4
+  ->  Limit  (cost=9.46..9.48 rows=11 width=61) (actual time=0.036..0.037 rows=0 loops=1)
+        Buffers: shared hit=4
+        ->  Sort  (cost=9.46..9.50 rows=17 width=61) (actual time=0.035..0.036 rows=0 loops=1)
+              Sort Key: (count(*)) DESC, mention_value.value_id COLLATE "C"
+              Sort Method: quicksort  Memory: 25kB
+              Buffers: shared hit=4
+              ->  GroupAggregate  (cost=0.56..9.11 rows=17 width=61) (actual time=0.028..0.028 rows=0 loops=1)
+                    Group Key: mention_value.value_id
+                    Buffers: shared hit=4
+                    ->  Index Only Scan using mention_value_document on mention_value  (cost=0.56..8.86 rows=17 width=21) (actual time=0.027..0.027 rows=0 loops=1)
+                          Index Cond: (document_id = '932816'::bigint)
+                          Heap Fetches: 0
+                          Buffers: shared hit=4
+  ->  Index Scan using value_pkey on value v  (cost=0.42..8.44 rows=1 width=46) (never executed)
+        Index Cond: (value_id = mention_value.value_id)
+Planning Time: 0.262 ms
+Execution Time: 0.069 ms
+---------- sql/d2_events.sql
+Limit  (cost=0.57..13.58 rows=21 width=80) (actual time=0.255..0.274 rows=21 loops=1)
+  Buffers: shared hit=22
+  ->  Merge Semi Join  (cost=0.57..218.68 rows=352 width=80) (actual time=0.254..0.271 rows=21 loops=1)
+        Merge Cond: (e.id = event_source.event_id)
+        Buffers: shared hit=22
+        ->  Index Scan using event_pkey on event e  (cost=0.28..192.85 rows=3038 width=48) (actual time=0.014..0.179 rows=683 loops=1)
+              Buffers: shared hit=19
+        ->  Index Only Scan using event_source_document on event_source  (cost=0.29..10.45 rows=352 width=8) (actual time=0.020..0.021 rows=21 loops=1)
+              Index Cond: (document_id = '932816'::bigint)
+              Heap Fetches: 0
+              Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=12
+Planning Time: 0.490 ms
+Execution Time: 0.308 ms

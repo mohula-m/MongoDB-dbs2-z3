@@ -1,0 +1,2013 @@
+[
+ {
+  "explainVersion": "1",
+  "queryPlanner": {
+   "namespace": "z3.values",
+   "parsedQuery": {
+    "_id": {
+     "$eq": "val:1b2ba7f06d9b7316"
+    }
+   },
+   "indexFilterSet": false,
+   "planCacheShapeHash": "AD5017B4",
+   "planCacheKey": "6FCD119C",
+   "optimizationTimeMillis": 0,
+   "maxIndexedOrSolutionsReached": false,
+   "maxIndexedAndSolutionsReached": false,
+   "maxScansToExplodeReached": false,
+   "prunedSimilarIndexes": false,
+   "winningPlan": {
+    "isCached": false,
+    "stage": "EXPRESS_IXSCAN",
+    "keyPattern": "{ _id: 1 }",
+    "indexName": "_id_"
+   },
+   "rejectedPlans": []
+  },
+  "executionStats": {
+   "executionSuccess": true,
+   "nReturned": 1,
+   "executionTimeMillis": 0,
+   "totalKeysExamined": 1,
+   "totalDocsExamined": 1,
+   "executionStages": {
+    "isCached": false,
+    "stage": "EXPRESS_IXSCAN",
+    "keyPattern": "{ _id: 1 }",
+    "indexName": "_id_",
+    "keysExamined": 1,
+    "docsExamined": 1,
+    "nReturned": 1
+   }
+  },
+  "command": {
+   "find": "values",
+   "filter": {
+    "_id": "val:1b2ba7f06d9b7316"
+   },
+   "projection": {
+    "type": 1,
+    "text": 1
+   },
+   "limit": 1,
+   "singleBatch": true,
+   "$db": "z3"
+  },
+  "serverInfo": {
+   "host": "6d53d9217a3a",
+   "port": 27017,
+   "version": "8.0.4",
+   "gitVersion": "bc35ab4305d9920d9d0491c1c9ef9b72383d31f9"
+  },
+  "serverParameters": {
+   "internalQueryFacetBufferSizeBytes": 104857600,
+   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+   "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+   "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+   "internalQueryMaxAddToSetBytes": 104857600,
+   "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+   "internalQueryFrameworkControl": "trySbeRestricted",
+   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+ },
+ {
+  "explainVersion": "1",
+  "queryPlanner": {
+   "namespace": "z3.import_info",
+   "parsedQuery": {
+    "_id": {
+     "$eq": "import"
+    }
+   },
+   "indexFilterSet": false,
+   "planCacheShapeHash": "9B5DE45B",
+   "planCacheKey": "B4738D99",
+   "optimizationTimeMillis": 0,
+   "maxIndexedOrSolutionsReached": false,
+   "maxIndexedAndSolutionsReached": false,
+   "maxScansToExplodeReached": false,
+   "prunedSimilarIndexes": false,
+   "winningPlan": {
+    "isCached": false,
+    "stage": "EXPRESS_IXSCAN",
+    "keyPattern": "{ _id: 1 }",
+    "indexName": "_id_"
+   },
+   "rejectedPlans": []
+  },
+  "executionStats": {
+   "executionSuccess": true,
+   "nReturned": 1,
+   "executionTimeMillis": 0,
+   "totalKeysExamined": 1,
+   "totalDocsExamined": 1,
+   "executionStages": {
+    "isCached": false,
+    "stage": "EXPRESS_IXSCAN",
+    "keyPattern": "{ _id: 1 }",
+    "indexName": "_id_",
+    "keysExamined": 1,
+    "docsExamined": 1,
+    "nReturned": 1
+   }
+  },
+  "command": {
+   "find": "import_info",
+   "filter": {
+    "_id": "import"
+   },
+   "limit": 1,
+   "singleBatch": true,
+   "$db": "z3"
+  },
+  "serverInfo": {
+   "host": "6d53d9217a3a",
+   "port": 27017,
+   "version": "8.0.4",
+   "gitVersion": "bc35ab4305d9920d9d0491c1c9ef9b72383d31f9"
+  },
+  "serverParameters": {
+   "internalQueryFacetBufferSizeBytes": 104857600,
+   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+   "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+   "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+   "internalQueryMaxAddToSetBytes": 104857600,
+   "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+   "internalQueryFrameworkControl": "trySbeRestricted",
+   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+ },
+ {
+  "explainVersion": "1",
+  "queryPlanner": {
+   "namespace": "z3.value_docs",
+   "parsedQuery": {
+    "$and": [
+     {
+      "$or": [
+       {
+        "$and": [
+         {
+          "date": {
+           "$eq": {
+            "$date": "2011-10-25T00:00:00Z"
+           }
+          }
+         },
+         {
+          "doc_id": {
+           "$gt": "doc:00000000000000255942"
+          }
+         }
+        ]
+       },
+       {
+        "date": {
+         "$eq": null
+        }
+       },
+       {
+        "date": {
+         "$lt": {
+          "$date": "2011-10-25T00:00:00Z"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "value_id": {
+       "$eq": "val:1b2ba7f06d9b7316"
+      }
+     }
+    ]
+   },
+   "indexFilterSet": false,
+   "planCacheShapeHash": "4EE5E9FB",
+   "planCacheKey": "25BBF106",
+   "optimizationTimeMillis": 0,
+   "maxIndexedOrSolutionsReached": false,
+   "maxIndexedAndSolutionsReached": false,
+   "maxScansToExplodeReached": false,
+   "prunedSimilarIndexes": false,
+   "winningPlan": {
+    "isCached": true,
+    "stage": "LIMIT",
+    "limitAmount": 21,
+    "inputStage": {
+     "stage": "FETCH",
+     "inputStage": {
+      "stage": "SORT_MERGE",
+      "sortPattern": {
+       "date": -1,
+       "doc_id": 1
+      },
+      "inputStages": [
+       {
+        "stage": "FETCH",
+        "filter": {
+         "date": {
+          "$eq": null
+         }
+        },
+        "inputStage": {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "value_id": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "date": [
+           "[null, null]"
+          ],
+          "doc_id": [
+           "[MinKey, MaxKey]"
+          ]
+         }
+        }
+       },
+       {
+        "stage": "IXSCAN",
+        "keyPattern": {
+         "value_id": 1,
+         "date": -1,
+         "doc_id": 1
+        },
+        "indexName": "v2",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "value_id": [],
+         "date": [],
+         "doc_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "value_id": [
+          "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+         ],
+         "date": [
+          "(new Date(1319500800000), new Date(-9223372036854775808)]"
+         ],
+         "doc_id": [
+          "[MinKey, MaxKey]"
+         ]
+        }
+       },
+       {
+        "stage": "IXSCAN",
+        "keyPattern": {
+         "value_id": 1,
+         "date": -1,
+         "doc_id": 1
+        },
+        "indexName": "v2",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "value_id": [],
+         "date": [],
+         "doc_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "value_id": [
+          "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+         ],
+         "date": [
+          "[new Date(1319500800000), new Date(1319500800000)]"
+         ],
+         "doc_id": [
+          "(\"doc:00000000000000255942\", {})"
+         ]
+        }
+       }
+      ]
+     }
+    }
+   },
+   "rejectedPlans": [
+    {
+     "isCached": false,
+     "stage": "FETCH",
+     "inputStage": {
+      "stage": "SORT",
+      "sortPattern": {
+       "date": -1,
+       "doc_id": 1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 21,
+      "type": "default",
+      "inputStage": {
+       "stage": "OR",
+       "inputStages": [
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": {
+            "$date": "2011-10-25T00:00:00Z"
+           }
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "doc_id": 1,
+           "type": 1,
+           "mentions": -1,
+           "value_id": 1
+          },
+          "indexName": "v1_type",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "doc_id": [],
+           "type": [],
+           "mentions": [],
+           "value_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "doc_id": [
+            "(\"doc:00000000000000255942\", {})"
+           ],
+           "type": [
+            "[MinKey, MaxKey]"
+           ],
+           "mentions": [
+            "[MaxKey, MinKey]"
+           ],
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ]
+          }
+         }
+        },
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": null
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "value_id": 1,
+           "dataset": 1,
+           "date": -1,
+           "doc_id": 1
+          },
+          "indexName": "v2_dataset",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "value_id": [],
+           "dataset": [],
+           "date": [],
+           "doc_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ],
+           "dataset": [
+            "[MinKey, MaxKey]"
+           ],
+           "date": [
+            "[null, null]"
+           ],
+           "doc_id": [
+            "[MinKey, MaxKey]"
+           ]
+          }
+         }
+        },
+        {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "value_id": 1,
+          "dataset": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2_dataset",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "dataset": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "dataset": [
+           "[MinKey, MaxKey]"
+          ],
+          "date": [
+           "(new Date(1319500800000), new Date(-9223372036854775808)]"
+          ],
+          "doc_id": [
+           "[MinKey, MaxKey]"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "isCached": false,
+     "stage": "FETCH",
+     "inputStage": {
+      "stage": "SORT",
+      "sortPattern": {
+       "date": -1,
+       "doc_id": 1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 21,
+      "type": "default",
+      "inputStage": {
+       "stage": "OR",
+       "inputStages": [
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": {
+            "$date": "2011-10-25T00:00:00Z"
+           }
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "doc_id": 1,
+           "mentions": -1,
+           "value_id": 1
+          },
+          "indexName": "v1",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "doc_id": [],
+           "mentions": [],
+           "value_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "doc_id": [
+            "(\"doc:00000000000000255942\", {})"
+           ],
+           "mentions": [
+            "[MaxKey, MinKey]"
+           ],
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ]
+          }
+         }
+        },
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": null
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "value_id": 1,
+           "date": -1,
+           "doc_id": 1
+          },
+          "indexName": "v2",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "value_id": [],
+           "date": [],
+           "doc_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ],
+           "date": [
+            "[null, null]"
+           ],
+           "doc_id": [
+            "[MinKey, MaxKey]"
+           ]
+          }
+         }
+        },
+        {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "value_id": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "date": [
+           "(new Date(1319500800000), new Date(-9223372036854775808)]"
+          ],
+          "doc_id": [
+           "[MinKey, MaxKey]"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "isCached": false,
+     "stage": "FETCH",
+     "inputStage": {
+      "stage": "SORT",
+      "sortPattern": {
+       "date": -1,
+       "doc_id": 1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 21,
+      "type": "default",
+      "inputStage": {
+       "stage": "OR",
+       "inputStages": [
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": null
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "value_id": 1,
+           "date": -1,
+           "doc_id": 1
+          },
+          "indexName": "v2",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "value_id": [],
+           "date": [],
+           "doc_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ],
+           "date": [
+            "[null, null]"
+           ],
+           "doc_id": [
+            "[MinKey, MaxKey]"
+           ]
+          }
+         }
+        },
+        {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "value_id": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "date": [
+           "(new Date(1319500800000), new Date(-9223372036854775808)]"
+          ],
+          "doc_id": [
+           "[MinKey, MaxKey]"
+          ]
+         }
+        },
+        {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "value_id": 1,
+          "dataset": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2_dataset",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "dataset": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "dataset": [
+           "[MinKey, MaxKey]"
+          ],
+          "date": [
+           "[new Date(1319500800000), new Date(1319500800000)]"
+          ],
+          "doc_id": [
+           "(\"doc:00000000000000255942\", {})"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "isCached": false,
+     "stage": "FETCH",
+     "inputStage": {
+      "stage": "SORT",
+      "sortPattern": {
+       "date": -1,
+       "doc_id": 1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 21,
+      "type": "default",
+      "inputStage": {
+       "stage": "OR",
+       "inputStages": [
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": {
+            "$date": "2011-10-25T00:00:00Z"
+           }
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "doc_id": 1,
+           "mentions": -1,
+           "value_id": 1
+          },
+          "indexName": "v1",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "doc_id": [],
+           "mentions": [],
+           "value_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "doc_id": [
+            "(\"doc:00000000000000255942\", {})"
+           ],
+           "mentions": [
+            "[MaxKey, MinKey]"
+           ],
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ]
+          }
+         }
+        },
+        {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "value_id": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "date": [
+           "(new Date(1319500800000), new Date(-9223372036854775808)]"
+          ],
+          "doc_id": [
+           "[MinKey, MaxKey]"
+          ]
+         }
+        },
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": null
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "value_id": 1,
+           "dataset": 1,
+           "date": -1,
+           "doc_id": 1
+          },
+          "indexName": "v2_dataset",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "value_id": [],
+           "dataset": [],
+           "date": [],
+           "doc_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ],
+           "dataset": [
+            "[MinKey, MaxKey]"
+           ],
+           "date": [
+            "[null, null]"
+           ],
+           "doc_id": [
+            "[MinKey, MaxKey]"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "isCached": false,
+     "stage": "FETCH",
+     "inputStage": {
+      "stage": "SORT",
+      "sortPattern": {
+       "date": -1,
+       "doc_id": 1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 21,
+      "type": "default",
+      "inputStage": {
+       "stage": "OR",
+       "inputStages": [
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": {
+            "$date": "2011-10-25T00:00:00Z"
+           }
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "doc_id": 1,
+           "type": 1,
+           "mentions": -1,
+           "value_id": 1
+          },
+          "indexName": "v1_type",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "doc_id": [],
+           "type": [],
+           "mentions": [],
+           "value_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "doc_id": [
+            "(\"doc:00000000000000255942\", {})"
+           ],
+           "type": [
+            "[MinKey, MaxKey]"
+           ],
+           "mentions": [
+            "[MaxKey, MinKey]"
+           ],
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ]
+          }
+         }
+        },
+        {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "value_id": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "date": [
+           "(new Date(1319500800000), new Date(-9223372036854775808)]"
+          ],
+          "doc_id": [
+           "[MinKey, MaxKey]"
+          ]
+         }
+        },
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": null
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "value_id": 1,
+           "dataset": 1,
+           "date": -1,
+           "doc_id": 1
+          },
+          "indexName": "v2_dataset",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "value_id": [],
+           "dataset": [],
+           "date": [],
+           "doc_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ],
+           "dataset": [
+            "[MinKey, MaxKey]"
+           ],
+           "date": [
+            "[null, null]"
+           ],
+           "doc_id": [
+            "[MinKey, MaxKey]"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "isCached": false,
+     "stage": "FETCH",
+     "inputStage": {
+      "stage": "SORT",
+      "sortPattern": {
+       "date": -1,
+       "doc_id": 1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 21,
+      "type": "default",
+      "inputStage": {
+       "stage": "OR",
+       "inputStages": [
+        {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "value_id": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "date": [
+           "(new Date(1319500800000), new Date(-9223372036854775808)]"
+          ],
+          "doc_id": [
+           "[MinKey, MaxKey]"
+          ]
+         }
+        },
+        {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "value_id": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "date": [
+           "[new Date(1319500800000), new Date(1319500800000)]"
+          ],
+          "doc_id": [
+           "(\"doc:00000000000000255942\", {})"
+          ]
+         }
+        },
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": null
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "value_id": 1,
+           "dataset": 1,
+           "date": -1,
+           "doc_id": 1
+          },
+          "indexName": "v2_dataset",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "value_id": [],
+           "dataset": [],
+           "date": [],
+           "doc_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ],
+           "dataset": [
+            "[MinKey, MaxKey]"
+           ],
+           "date": [
+            "[null, null]"
+           ],
+           "doc_id": [
+            "[MinKey, MaxKey]"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "isCached": false,
+     "stage": "FETCH",
+     "inputStage": {
+      "stage": "SORT",
+      "sortPattern": {
+       "date": -1,
+       "doc_id": 1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 21,
+      "type": "default",
+      "inputStage": {
+       "stage": "OR",
+       "inputStages": [
+        {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "value_id": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "date": [
+           "(new Date(1319500800000), new Date(-9223372036854775808)]"
+          ],
+          "doc_id": [
+           "[MinKey, MaxKey]"
+          ]
+         }
+        },
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": null
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "value_id": 1,
+           "dataset": 1,
+           "date": -1,
+           "doc_id": 1
+          },
+          "indexName": "v2_dataset",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "value_id": [],
+           "dataset": [],
+           "date": [],
+           "doc_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ],
+           "dataset": [
+            "[MinKey, MaxKey]"
+           ],
+           "date": [
+            "[null, null]"
+           ],
+           "doc_id": [
+            "[MinKey, MaxKey]"
+           ]
+          }
+         }
+        },
+        {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "value_id": 1,
+          "dataset": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2_dataset",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "dataset": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "dataset": [
+           "[MinKey, MaxKey]"
+          ],
+          "date": [
+           "[new Date(1319500800000), new Date(1319500800000)]"
+          ],
+          "doc_id": [
+           "(\"doc:00000000000000255942\", {})"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "isCached": false,
+     "stage": "FETCH",
+     "inputStage": {
+      "stage": "SORT",
+      "sortPattern": {
+       "date": -1,
+       "doc_id": 1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 21,
+      "type": "default",
+      "inputStage": {
+       "stage": "OR",
+       "inputStages": [
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": {
+            "$date": "2011-10-25T00:00:00Z"
+           }
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "doc_id": 1,
+           "mentions": -1,
+           "value_id": 1
+          },
+          "indexName": "v1",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "doc_id": [],
+           "mentions": [],
+           "value_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "doc_id": [
+            "(\"doc:00000000000000255942\", {})"
+           ],
+           "mentions": [
+            "[MaxKey, MinKey]"
+           ],
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ]
+          }
+         }
+        },
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": null
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "value_id": 1,
+           "date": -1,
+           "doc_id": 1
+          },
+          "indexName": "v2",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "value_id": [],
+           "date": [],
+           "doc_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ],
+           "date": [
+            "[null, null]"
+           ],
+           "doc_id": [
+            "[MinKey, MaxKey]"
+           ]
+          }
+         }
+        },
+        {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "value_id": 1,
+          "dataset": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2_dataset",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "dataset": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "dataset": [
+           "[MinKey, MaxKey]"
+          ],
+          "date": [
+           "(new Date(1319500800000), new Date(-9223372036854775808)]"
+          ],
+          "doc_id": [
+           "[MinKey, MaxKey]"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "isCached": false,
+     "stage": "FETCH",
+     "inputStage": {
+      "stage": "SORT",
+      "sortPattern": {
+       "date": -1,
+       "doc_id": 1
+      },
+      "memLimit": 104857600,
+      "limitAmount": 21,
+      "type": "default",
+      "inputStage": {
+       "stage": "OR",
+       "inputStages": [
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": {
+            "$date": "2011-10-25T00:00:00Z"
+           }
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "doc_id": 1,
+           "type": 1,
+           "mentions": -1,
+           "value_id": 1
+          },
+          "indexName": "v1_type",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "doc_id": [],
+           "type": [],
+           "mentions": [],
+           "value_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "doc_id": [
+            "(\"doc:00000000000000255942\", {})"
+           ],
+           "type": [
+            "[MinKey, MaxKey]"
+           ],
+           "mentions": [
+            "[MaxKey, MinKey]"
+           ],
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ]
+          }
+         }
+        },
+        {
+         "stage": "FETCH",
+         "filter": {
+          "date": {
+           "$eq": null
+          }
+         },
+         "inputStage": {
+          "stage": "IXSCAN",
+          "keyPattern": {
+           "value_id": 1,
+           "date": -1,
+           "doc_id": 1
+          },
+          "indexName": "v2",
+          "isMultiKey": false,
+          "multiKeyPaths": {
+           "value_id": [],
+           "date": [],
+           "doc_id": []
+          },
+          "isUnique": false,
+          "isSparse": false,
+          "isPartial": false,
+          "indexVersion": 2,
+          "direction": "forward",
+          "indexBounds": {
+           "value_id": [
+            "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+           ],
+           "date": [
+            "[null, null]"
+           ],
+           "doc_id": [
+            "[MinKey, MaxKey]"
+           ]
+          }
+         }
+        },
+        {
+         "stage": "IXSCAN",
+         "keyPattern": {
+          "value_id": 1,
+          "dataset": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2_dataset",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "dataset": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "dataset": [
+           "[MinKey, MaxKey]"
+          ],
+          "date": [
+           "(new Date(1319500800000), new Date(-9223372036854775808)]"
+          ],
+          "doc_id": [
+           "[MinKey, MaxKey]"
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "isCached": false,
+     "stage": "LIMIT",
+     "limitAmount": 21,
+     "inputStage": {
+      "stage": "FETCH",
+      "filter": {
+       "$or": [
+        {
+         "$and": [
+          {
+           "date": {
+            "$eq": {
+             "$date": "2011-10-25T00:00:00Z"
+            }
+           }
+          },
+          {
+           "doc_id": {
+            "$gt": "doc:00000000000000255942"
+           }
+          }
+         ]
+        },
+        {
+         "date": {
+          "$eq": null
+         }
+        },
+        {
+         "date": {
+          "$lt": {
+           "$date": "2011-10-25T00:00:00Z"
+          }
+         }
+        }
+       ]
+      },
+      "inputStage": {
+       "stage": "IXSCAN",
+       "keyPattern": {
+        "value_id": 1,
+        "date": -1,
+        "doc_id": 1
+       },
+       "indexName": "v2",
+       "isMultiKey": false,
+       "multiKeyPaths": {
+        "value_id": [],
+        "date": [],
+        "doc_id": []
+       },
+       "isUnique": false,
+       "isSparse": false,
+       "isPartial": false,
+       "indexVersion": 2,
+       "direction": "forward",
+       "indexBounds": {
+        "value_id": [
+         "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+        ],
+        "date": [
+         "[MaxKey, MinKey]"
+        ],
+        "doc_id": [
+         "[MinKey, MaxKey]"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "isCached": false,
+     "stage": "SORT",
+     "sortPattern": {
+      "date": -1,
+      "doc_id": 1
+     },
+     "memLimit": 104857600,
+     "limitAmount": 21,
+     "type": "simple",
+     "inputStage": {
+      "stage": "FETCH",
+      "filter": {
+       "$or": [
+        {
+         "$and": [
+          {
+           "date": {
+            "$eq": {
+             "$date": "2011-10-25T00:00:00Z"
+            }
+           }
+          },
+          {
+           "doc_id": {
+            "$gt": "doc:00000000000000255942"
+           }
+          }
+         ]
+        },
+        {
+         "date": {
+          "$eq": null
+         }
+        },
+        {
+         "date": {
+          "$lt": {
+           "$date": "2011-10-25T00:00:00Z"
+          }
+         }
+        }
+       ]
+      },
+      "inputStage": {
+       "stage": "IXSCAN",
+       "keyPattern": {
+        "value_id": 1,
+        "dataset": 1,
+        "date": -1,
+        "doc_id": 1
+       },
+       "indexName": "v2_dataset",
+       "isMultiKey": false,
+       "multiKeyPaths": {
+        "value_id": [],
+        "dataset": [],
+        "date": [],
+        "doc_id": []
+       },
+       "isUnique": false,
+       "isSparse": false,
+       "isPartial": false,
+       "indexVersion": 2,
+       "direction": "forward",
+       "indexBounds": {
+        "value_id": [
+         "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+        ],
+        "dataset": [
+         "[MinKey, MaxKey]"
+        ],
+        "date": [
+         "[MaxKey, MinKey]"
+        ],
+        "doc_id": [
+         "[MinKey, MaxKey]"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  "executionStats": {
+   "executionSuccess": true,
+   "nReturned": 21,
+   "executionTimeMillis": 25,
+   "totalKeysExamined": 23,
+   "totalDocsExamined": 22,
+   "executionStages": {
+    "isCached": true,
+    "stage": "LIMIT",
+    "nReturned": 21,
+    "executionTimeMillisEstimate": 0,
+    "works": 45,
+    "advanced": 21,
+    "needTime": 23,
+    "needYield": 0,
+    "saveState": 0,
+    "restoreState": 0,
+    "isEOF": 1,
+    "limitAmount": 21,
+    "inputStage": {
+     "stage": "FETCH",
+     "nReturned": 21,
+     "executionTimeMillisEstimate": 0,
+     "works": 44,
+     "advanced": 21,
+     "needTime": 23,
+     "needYield": 0,
+     "saveState": 0,
+     "restoreState": 0,
+     "isEOF": 0,
+     "docsExamined": 21,
+     "alreadyHasObj": 0,
+     "inputStage": {
+      "stage": "SORT_MERGE",
+      "nReturned": 21,
+      "executionTimeMillisEstimate": 0,
+      "works": 44,
+      "advanced": 21,
+      "needTime": 23,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 0,
+      "sortPattern": {
+       "date": -1,
+       "doc_id": 1
+      },
+      "dupsTested": 23,
+      "dupsDropped": 0,
+      "inputStages": [
+       {
+        "stage": "FETCH",
+        "filter": {
+         "date": {
+          "$eq": null
+         }
+        },
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 0,
+        "docsExamined": 1,
+        "alreadyHasObj": 0,
+        "inputStage": {
+         "stage": "IXSCAN",
+         "nReturned": 1,
+         "executionTimeMillisEstimate": 0,
+         "works": 1,
+         "advanced": 1,
+         "needTime": 0,
+         "needYield": 0,
+         "saveState": 0,
+         "restoreState": 0,
+         "isEOF": 0,
+         "keyPattern": {
+          "value_id": 1,
+          "date": -1,
+          "doc_id": 1
+         },
+         "indexName": "v2",
+         "isMultiKey": false,
+         "multiKeyPaths": {
+          "value_id": [],
+          "date": [],
+          "doc_id": []
+         },
+         "isUnique": false,
+         "isSparse": false,
+         "isPartial": false,
+         "indexVersion": 2,
+         "direction": "forward",
+         "indexBounds": {
+          "value_id": [
+           "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+          ],
+          "date": [
+           "[null, null]"
+          ],
+          "doc_id": [
+           "[MinKey, MaxKey]"
+          ]
+         },
+         "keysExamined": 1,
+         "seeks": 1,
+         "dupsTested": 0,
+         "dupsDropped": 0
+        }
+       },
+       {
+        "stage": "IXSCAN",
+        "nReturned": 1,
+        "executionTimeMillisEstimate": 0,
+        "works": 1,
+        "advanced": 1,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 0,
+        "keyPattern": {
+         "value_id": 1,
+         "date": -1,
+         "doc_id": 1
+        },
+        "indexName": "v2",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "value_id": [],
+         "date": [],
+         "doc_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "value_id": [
+          "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+         ],
+         "date": [
+          "(new Date(1319500800000), new Date(-9223372036854775808)]"
+         ],
+         "doc_id": [
+          "[MinKey, MaxKey]"
+         ]
+        },
+        "keysExamined": 1,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0
+       },
+       {
+        "stage": "IXSCAN",
+        "nReturned": 21,
+        "executionTimeMillisEstimate": 0,
+        "works": 21,
+        "advanced": 21,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 0,
+        "keyPattern": {
+         "value_id": 1,
+         "date": -1,
+         "doc_id": 1
+        },
+        "indexName": "v2",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "value_id": [],
+         "date": [],
+         "doc_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "value_id": [
+          "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+         ],
+         "date": [
+          "[new Date(1319500800000), new Date(1319500800000)]"
+         ],
+         "doc_id": [
+          "(\"doc:00000000000000255942\", {})"
+         ]
+        },
+        "keysExamined": 21,
+        "seeks": 1,
+        "dupsTested": 0,
+        "dupsDropped": 0
+       }
+      ]
+     }
+    }
+   }
+  },
+  "queryShapeHash": "69D9E020936E7119B74D6E92EFF426CD075AD71687E04CCBB986A9F2AE4B5D36",
+  "command": {
+   "find": "value_docs",
+   "filter": {
+    "$and": [
+     {
+      "value_id": "val:1b2ba7f06d9b7316"
+     },
+     {
+      "$or": [
+       {
+        "date": {
+         "$lt": {
+          "$date": "2011-10-25T00:00:00Z"
+         }
+        }
+       },
+       {
+        "date": {
+         "$date": "2011-10-25T00:00:00Z"
+        },
+        "doc_id": {
+         "$gt": "doc:00000000000000255942"
+        }
+       },
+       {
+        "date": null
+       }
+      ]
+     }
+    ]
+   },
+   "sort": {
+    "date": -1,
+    "doc_id": 1
+   },
+   "limit": 21,
+   "$db": "z3"
+  },
+  "serverInfo": {
+   "host": "6d53d9217a3a",
+   "port": 27017,
+   "version": "8.0.4",
+   "gitVersion": "bc35ab4305d9920d9d0491c1c9ef9b72383d31f9"
+  },
+  "serverParameters": {
+   "internalQueryFacetBufferSizeBytes": 104857600,
+   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+   "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+   "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+   "internalQueryMaxAddToSetBytes": 104857600,
+   "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+   "internalQueryFrameworkControl": "trySbeRestricted",
+   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+ },
+ {
+  "explainVersion": "1",
+  "queryPlanner": {
+   "namespace": "z3.import_info",
+   "parsedQuery": {
+    "_id": {
+     "$eq": "import"
+    }
+   },
+   "indexFilterSet": false,
+   "planCacheShapeHash": "9B5DE45B",
+   "planCacheKey": "B4738D99",
+   "optimizationTimeMillis": 0,
+   "maxIndexedOrSolutionsReached": false,
+   "maxIndexedAndSolutionsReached": false,
+   "maxScansToExplodeReached": false,
+   "prunedSimilarIndexes": false,
+   "winningPlan": {
+    "isCached": false,
+    "stage": "EXPRESS_IXSCAN",
+    "keyPattern": "{ _id: 1 }",
+    "indexName": "_id_"
+   },
+   "rejectedPlans": []
+  },
+  "executionStats": {
+   "executionSuccess": true,
+   "nReturned": 1,
+   "executionTimeMillis": 0,
+   "totalKeysExamined": 1,
+   "totalDocsExamined": 1,
+   "executionStages": {
+    "isCached": false,
+    "stage": "EXPRESS_IXSCAN",
+    "keyPattern": "{ _id: 1 }",
+    "indexName": "_id_",
+    "keysExamined": 1,
+    "docsExamined": 1,
+    "nReturned": 1
+   }
+  },
+  "command": {
+   "find": "import_info",
+   "filter": {
+    "_id": "import"
+   },
+   "limit": 1,
+   "singleBatch": true,
+   "$db": "z3"
+  },
+  "serverInfo": {
+   "host": "6d53d9217a3a",
+   "port": 27017,
+   "version": "8.0.4",
+   "gitVersion": "bc35ab4305d9920d9d0491c1c9ef9b72383d31f9"
+  },
+  "serverParameters": {
+   "internalQueryFacetBufferSizeBytes": 104857600,
+   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+   "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+   "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+   "internalQueryMaxAddToSetBytes": 104857600,
+   "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+   "internalQueryFrameworkControl": "trySbeRestricted",
+   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+ }
+]

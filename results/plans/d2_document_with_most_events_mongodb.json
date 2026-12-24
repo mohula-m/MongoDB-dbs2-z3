@@ -1,0 +1,334 @@
+[
+ {
+  "explainVersion": "1",
+  "queryPlanner": {
+   "namespace": "z3.documents",
+   "parsedQuery": {
+    "_id": {
+     "$eq": "doc:00000000000000932816"
+    }
+   },
+   "indexFilterSet": false,
+   "planCacheShapeHash": "9B5DE45B",
+   "planCacheKey": "6BBD13E4",
+   "optimizationTimeMillis": 0,
+   "maxIndexedOrSolutionsReached": false,
+   "maxIndexedAndSolutionsReached": false,
+   "maxScansToExplodeReached": false,
+   "prunedSimilarIndexes": false,
+   "winningPlan": {
+    "isCached": false,
+    "stage": "EXPRESS_IXSCAN",
+    "keyPattern": "{ _id: 1 }",
+    "indexName": "_id_"
+   },
+   "rejectedPlans": []
+  },
+  "executionStats": {
+   "executionSuccess": true,
+   "nReturned": 1,
+   "executionTimeMillis": 0,
+   "totalKeysExamined": 1,
+   "totalDocsExamined": 1,
+   "executionStages": {
+    "isCached": false,
+    "stage": "EXPRESS_IXSCAN",
+    "keyPattern": "{ _id: 1 }",
+    "indexName": "_id_",
+    "keysExamined": 1,
+    "docsExamined": 1,
+    "nReturned": 1
+   }
+  },
+  "command": {
+   "find": "documents",
+   "filter": {
+    "_id": "doc:00000000000000932816"
+   },
+   "limit": 1,
+   "singleBatch": true,
+   "$db": "z3"
+  },
+  "serverInfo": {
+   "host": "6d53d9217a3a",
+   "port": 27017,
+   "version": "8.0.4",
+   "gitVersion": "bc35ab4305d9920d9d0491c1c9ef9b72383d31f9"
+  },
+  "serverParameters": {
+   "internalQueryFacetBufferSizeBytes": 104857600,
+   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+   "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+   "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+   "internalQueryMaxAddToSetBytes": 104857600,
+   "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+   "internalQueryFrameworkControl": "trySbeRestricted",
+   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+ },
+ {
+  "explainVersion": "1",
+  "queryPlanner": {
+   "namespace": "z3.events",
+   "parsedQuery": {
+    "sources.doc_id": {
+     "$eq": "doc:00000000000000932816"
+    }
+   },
+   "indexFilterSet": false,
+   "planCacheShapeHash": "9BD1C8DE",
+   "planCacheKey": "1418A690",
+   "optimizationTimeMillis": 0,
+   "maxIndexedOrSolutionsReached": false,
+   "maxIndexedAndSolutionsReached": false,
+   "maxScansToExplodeReached": false,
+   "prunedSimilarIndexes": false,
+   "winningPlan": {
+    "isCached": false,
+    "stage": "LIMIT",
+    "limitAmount": 21,
+    "inputStage": {
+     "stage": "PROJECTION_SIMPLE",
+     "transformBy": {
+      "headline": 1
+     },
+     "inputStage": {
+      "stage": "FETCH",
+      "inputStage": {
+       "stage": "IXSCAN",
+       "keyPattern": {
+        "sources.doc_id": 1,
+        "_id": 1
+       },
+       "indexName": "d2_events",
+       "isMultiKey": true,
+       "multiKeyPaths": {
+        "sources.doc_id": [
+         "sources"
+        ],
+        "_id": []
+       },
+       "isUnique": false,
+       "isSparse": false,
+       "isPartial": false,
+       "indexVersion": 2,
+       "direction": "forward",
+       "indexBounds": {
+        "sources.doc_id": [
+         "[\"doc:00000000000000932816\", \"doc:00000000000000932816\"]"
+        ],
+        "_id": [
+         "[MinKey, MaxKey]"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "rejectedPlans": []
+  },
+  "executionStats": {
+   "executionSuccess": true,
+   "nReturned": 21,
+   "executionTimeMillis": 0,
+   "totalKeysExamined": 21,
+   "totalDocsExamined": 21,
+   "executionStages": {
+    "isCached": false,
+    "stage": "LIMIT",
+    "nReturned": 21,
+    "executionTimeMillisEstimate": 0,
+    "works": 22,
+    "advanced": 21,
+    "needTime": 0,
+    "needYield": 0,
+    "saveState": 0,
+    "restoreState": 0,
+    "isEOF": 1,
+    "limitAmount": 21,
+    "inputStage": {
+     "stage": "PROJECTION_SIMPLE",
+     "nReturned": 21,
+     "executionTimeMillisEstimate": 0,
+     "works": 21,
+     "advanced": 21,
+     "needTime": 0,
+     "needYield": 0,
+     "saveState": 0,
+     "restoreState": 0,
+     "isEOF": 0,
+     "transformBy": {
+      "headline": 1
+     },
+     "inputStage": {
+      "stage": "FETCH",
+      "nReturned": 21,
+      "executionTimeMillisEstimate": 0,
+      "works": 21,
+      "advanced": 21,
+      "needTime": 0,
+      "needYield": 0,
+      "saveState": 0,
+      "restoreState": 0,
+      "isEOF": 0,
+      "docsExamined": 21,
+      "alreadyHasObj": 0,
+      "inputStage": {
+       "stage": "IXSCAN",
+       "nReturned": 21,
+       "executionTimeMillisEstimate": 0,
+       "works": 21,
+       "advanced": 21,
+       "needTime": 0,
+       "needYield": 0,
+       "saveState": 0,
+       "restoreState": 0,
+       "isEOF": 0,
+       "keyPattern": {
+        "sources.doc_id": 1,
+        "_id": 1
+       },
+       "indexName": "d2_events",
+       "isMultiKey": true,
+       "multiKeyPaths": {
+        "sources.doc_id": [
+         "sources"
+        ],
+        "_id": []
+       },
+       "isUnique": false,
+       "isSparse": false,
+       "isPartial": false,
+       "indexVersion": 2,
+       "direction": "forward",
+       "indexBounds": {
+        "sources.doc_id": [
+         "[\"doc:00000000000000932816\", \"doc:00000000000000932816\"]"
+        ],
+        "_id": [
+         "[MinKey, MaxKey]"
+        ]
+       },
+       "keysExamined": 21,
+       "seeks": 1,
+       "dupsTested": 21,
+       "dupsDropped": 0
+      }
+     }
+    }
+   }
+  },
+  "queryShapeHash": "71D223698F4A0E13F1036D4794324B77E319BB04F0F88473B25E92CC0D225AB7",
+  "command": {
+   "find": "events",
+   "filter": {
+    "$and": [
+     {
+      "sources.doc_id": "doc:00000000000000932816"
+     },
+     {}
+    ]
+   },
+   "sort": {
+    "_id": 1
+   },
+   "projection": {
+    "headline": 1
+   },
+   "limit": 21,
+   "$db": "z3"
+  },
+  "serverInfo": {
+   "host": "6d53d9217a3a",
+   "port": 27017,
+   "version": "8.0.4",
+   "gitVersion": "bc35ab4305d9920d9d0491c1c9ef9b72383d31f9"
+  },
+  "serverParameters": {
+   "internalQueryFacetBufferSizeBytes": 104857600,
+   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+   "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+   "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+   "internalQueryMaxAddToSetBytes": 104857600,
+   "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+   "internalQueryFrameworkControl": "trySbeRestricted",
+   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+ },
+ {
+  "explainVersion": "1",
+  "queryPlanner": {
+   "namespace": "z3.import_info",
+   "parsedQuery": {
+    "_id": {
+     "$eq": "import"
+    }
+   },
+   "indexFilterSet": false,
+   "planCacheShapeHash": "9B5DE45B",
+   "planCacheKey": "B4738D99",
+   "optimizationTimeMillis": 0,
+   "maxIndexedOrSolutionsReached": false,
+   "maxIndexedAndSolutionsReached": false,
+   "maxScansToExplodeReached": false,
+   "prunedSimilarIndexes": false,
+   "winningPlan": {
+    "isCached": false,
+    "stage": "EXPRESS_IXSCAN",
+    "keyPattern": "{ _id: 1 }",
+    "indexName": "_id_"
+   },
+   "rejectedPlans": []
+  },
+  "executionStats": {
+   "executionSuccess": true,
+   "nReturned": 1,
+   "executionTimeMillis": 0,
+   "totalKeysExamined": 1,
+   "totalDocsExamined": 1,
+   "executionStages": {
+    "isCached": false,
+    "stage": "EXPRESS_IXSCAN",
+    "keyPattern": "{ _id: 1 }",
+    "indexName": "_id_",
+    "keysExamined": 1,
+    "docsExamined": 1,
+    "nReturned": 1
+   }
+  },
+  "command": {
+   "find": "import_info",
+   "filter": {
+    "_id": "import"
+   },
+   "limit": 1,
+   "singleBatch": true,
+   "$db": "z3"
+  },
+  "serverInfo": {
+   "host": "6d53d9217a3a",
+   "port": 27017,
+   "version": "8.0.4",
+   "gitVersion": "bc35ab4305d9920d9d0491c1c9ef9b72383d31f9"
+  },
+  "serverParameters": {
+   "internalQueryFacetBufferSizeBytes": 104857600,
+   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+   "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+   "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+   "internalQueryMaxAddToSetBytes": 104857600,
+   "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+   "internalQueryFrameworkControl": "trySbeRestricted",
+   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+ }
+]

@@ -1,0 +1,246 @@
+[
+ {
+  "explainVersion": "1",
+  "queryPlanner": {
+   "namespace": "z3.value_docs",
+   "parsedQuery": {
+    "value_id": {
+     "$eq": "val:1b2ba7f06d9b7316"
+    }
+   },
+   "indexFilterSet": false,
+   "planCacheShapeHash": "70D28253",
+   "planCacheKey": "821248FF",
+   "optimizationTimeMillis": 0,
+   "maxIndexedOrSolutionsReached": false,
+   "maxIndexedAndSolutionsReached": false,
+   "maxScansToExplodeReached": false,
+   "prunedSimilarIndexes": false,
+   "winningPlan": {
+    "isCached": false,
+    "stage": "LIMIT",
+    "limitAmount": 1,
+    "inputStage": {
+     "stage": "FETCH",
+     "inputStage": {
+      "stage": "SKIP",
+      "skipAmount": 9999,
+      "inputStage": {
+       "stage": "IXSCAN",
+       "keyPattern": {
+        "value_id": 1,
+        "date": -1,
+        "doc_id": 1
+       },
+       "indexName": "v2",
+       "isMultiKey": false,
+       "multiKeyPaths": {
+        "value_id": [],
+        "date": [],
+        "doc_id": []
+       },
+       "isUnique": false,
+       "isSparse": false,
+       "isPartial": false,
+       "indexVersion": 2,
+       "direction": "forward",
+       "indexBounds": {
+        "value_id": [
+         "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+        ],
+        "date": [
+         "[MaxKey, MinKey]"
+        ],
+        "doc_id": [
+         "[MinKey, MaxKey]"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "rejectedPlans": [
+    {
+     "isCached": false,
+     "stage": "FETCH",
+     "inputStage": {
+      "stage": "SKIP",
+      "skipAmount": 9999,
+      "inputStage": {
+       "stage": "SORT",
+       "sortPattern": {
+        "date": -1,
+        "doc_id": 1
+       },
+       "memLimit": 104857600,
+       "limitAmount": 10000,
+       "type": "default",
+       "inputStage": {
+        "stage": "IXSCAN",
+        "keyPattern": {
+         "value_id": 1,
+         "dataset": 1,
+         "date": -1,
+         "doc_id": 1
+        },
+        "indexName": "v2_dataset",
+        "isMultiKey": false,
+        "multiKeyPaths": {
+         "value_id": [],
+         "dataset": [],
+         "date": [],
+         "doc_id": []
+        },
+        "isUnique": false,
+        "isSparse": false,
+        "isPartial": false,
+        "indexVersion": 2,
+        "direction": "forward",
+        "indexBounds": {
+         "value_id": [
+          "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+         ],
+         "dataset": [
+          "[MinKey, MaxKey]"
+         ],
+         "date": [
+          "[MaxKey, MinKey]"
+         ],
+         "doc_id": [
+          "[MinKey, MaxKey]"
+         ]
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "executionStats": {
+   "executionSuccess": true,
+   "nReturned": 1,
+   "executionTimeMillis": 47,
+   "totalKeysExamined": 10000,
+   "totalDocsExamined": 1,
+   "executionStages": {
+    "isCached": false,
+    "stage": "LIMIT",
+    "nReturned": 1,
+    "executionTimeMillisEstimate": 10,
+    "works": 10001,
+    "advanced": 1,
+    "needTime": 9999,
+    "needYield": 0,
+    "saveState": 1,
+    "restoreState": 1,
+    "isEOF": 1,
+    "limitAmount": 1,
+    "inputStage": {
+     "stage": "FETCH",
+     "nReturned": 1,
+     "executionTimeMillisEstimate": 0,
+     "works": 10000,
+     "advanced": 1,
+     "needTime": 9999,
+     "needYield": 0,
+     "saveState": 1,
+     "restoreState": 1,
+     "isEOF": 0,
+     "docsExamined": 1,
+     "alreadyHasObj": 0,
+     "inputStage": {
+      "stage": "SKIP",
+      "nReturned": 1,
+      "executionTimeMillisEstimate": 0,
+      "works": 10000,
+      "advanced": 1,
+      "needTime": 9999,
+      "needYield": 0,
+      "saveState": 1,
+      "restoreState": 1,
+      "isEOF": 0,
+      "skipAmount": 9999,
+      "inputStage": {
+       "stage": "IXSCAN",
+       "nReturned": 10000,
+       "executionTimeMillisEstimate": 0,
+       "works": 10000,
+       "advanced": 10000,
+       "needTime": 0,
+       "needYield": 0,
+       "saveState": 1,
+       "restoreState": 1,
+       "isEOF": 0,
+       "keyPattern": {
+        "value_id": 1,
+        "date": -1,
+        "doc_id": 1
+       },
+       "indexName": "v2",
+       "isMultiKey": false,
+       "multiKeyPaths": {
+        "value_id": [],
+        "date": [],
+        "doc_id": []
+       },
+       "isUnique": false,
+       "isSparse": false,
+       "isPartial": false,
+       "indexVersion": 2,
+       "direction": "forward",
+       "indexBounds": {
+        "value_id": [
+         "[\"val:1b2ba7f06d9b7316\", \"val:1b2ba7f06d9b7316\"]"
+        ],
+        "date": [
+         "[MaxKey, MinKey]"
+        ],
+        "doc_id": [
+         "[MinKey, MaxKey]"
+        ]
+       },
+       "keysExamined": 10000,
+       "seeks": 1,
+       "dupsTested": 0,
+       "dupsDropped": 0
+      }
+     }
+    }
+   }
+  },
+  "queryShapeHash": "49F5D055878943FD8F00E1B93D29F851E9BDBE2E0D2449852939B304FC74F26B",
+  "command": {
+   "find": "value_docs",
+   "filter": {
+    "value_id": "val:1b2ba7f06d9b7316"
+   },
+   "sort": {
+    "date": -1,
+    "doc_id": 1
+   },
+   "skip": 9999,
+   "limit": 1,
+   "singleBatch": true,
+   "$db": "z3"
+  },
+  "serverInfo": {
+   "host": "6d53d9217a3a",
+   "port": 27017,
+   "version": "8.0.4",
+   "gitVersion": "bc35ab4305d9920d9d0491c1c9ef9b72383d31f9"
+  },
+  "serverParameters": {
+   "internalQueryFacetBufferSizeBytes": 104857600,
+   "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+   "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+   "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+   "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+   "internalQueryProhibitBlockingMergeOnMongoS": 0,
+   "internalQueryMaxAddToSetBytes": 104857600,
+   "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+   "internalQueryFrameworkControl": "trySbeRestricted",
+   "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+ }
+]

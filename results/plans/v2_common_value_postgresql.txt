@@ -1,0 +1,79 @@
+---------- sql/v2_value.sql
+Index Scan using value_pkey on value  (cost=0.42..8.44 rows=1 width=46) (actual time=0.040..0.042 rows=1 loops=1)
+  Index Cond: (value_id = 'val:030874a4e5e919e9'::text)
+  Buffers: shared hit=4
+Planning Time: 0.081 ms
+Execution Time: 0.060 ms
+---------- sql/v2_page.sql
+Sort  (cost=3764.05..3764.10 rows=21 width=169) (actual time=1.025..1.030 rows=21 loops=1)
+  Sort Key: (CASE WHEN ((d.date_precision = 'day'::text) AND (d.date_from = d.date_to) AND (d.date_from >= '1900-01-01'::date) AND (d.date_from <= '2026-12-31'::date)) THEN d.date_from ELSE NULL::date END) DESC NULLS LAST, d.id
+  Sort Method: quicksort  Memory: 28kB
+  Buffers: shared hit=610
+  ->  Nested Loop Left Join  (cost=3398.74..3763.59 rows=21 width=169) (actual time=0.627..1.010 rows=21 loops=1)
+        Buffers: shared hit=610
+        ->  Nested Loop  (cost=3398.45..3575.84 rows=21 width=57) (actual time=0.576..0.649 rows=21 loops=1)
+              Buffers: shared hit=462
+              ->  Limit  (cost=3398.03..3398.29 rows=21 width=12) (actual time=0.573..0.585 rows=21 loops=1)
+                    Buffers: shared hit=378
+                    ->  Merge Append  (cost=3398.03..3398.55 rows=42 width=12) (actual time=0.571..0.582 rows=21 loops=1)
+                          Sort Key: (CASE WHEN ((d_1.date_precision = 'day'::text) AND (d_1.date_from = d_1.date_to) AND (d_1.date_from >= '1900-01-01'::date) AND (d_1.date_from <= '2026-12-31'::date)) THEN d_1.date_from ELSE NULL::date END) DESC NULLS LAST, d_1.id
+                          Buffers: shared hit=378
+                          ->  Limit  (cost=1700.91..1700.96 rows=21 width=12) (actual time=0.364..0.369 rows=21 loops=1)
+                                Buffers: shared hit=189
+                                ->  Sort  (cost=1700.91..1701.17 rows=104 width=12) (actual time=0.363..0.366 rows=21 loops=1)
+                                      Sort Key: (CASE WHEN ((d_1.date_precision = 'day'::text) AND (d_1.date_from = d_1.date_to) AND (d_1.date_from >= '1900-01-01'::date) AND (d_1.date_from <= '2026-12-31'::date)) THEN d_1.date_from ELSE NULL::date END) DESC NULLS LAST, d_1.id
+                                      Sort Method: quicksort  Memory: 26kB
+                                      Buffers: shared hit=189
+                                      ->  Nested Loop  (cost=16.98..1698.10 rows=104 width=12) (actual time=0.074..0.346 rows=38 loops=1)
+                                            Buffers: shared hit=189
+                                            ->  HashAggregate  (cost=16.56..18.56 rows=200 width=8) (actual time=0.052..0.064 rows=46 loops=1)
+                                                  Group Key: m.document_id
+                                                  Batches: 1  Memory Usage: 40kB
+                                                  Buffers: shared hit=5
+                                                  ->  Index Only Scan using mention_value_value on mention_value m  (cost=0.56..16.06 rows=200 width=8) (actual time=0.030..0.036 rows=46 loops=1)
+                                                        Index Cond: (value_id = 'val:030874a4e5e919e9'::text)
+                                                        Heap Fetches: 0
+                                                        Buffers: shared hit=5
+                                            ->  Index Scan using document_pkey on document d_1  (cost=0.43..8.39 rows=1 width=28) (actual time=0.006..0.006 rows=1 loops=46)
+                                                  Index Cond: (id = m.document_id)
+                                                  Filter: ((CASE WHEN ((date_precision = 'day'::text) AND (date_from = date_to) AND (date_from >= '1900-01-01'::date) AND (date_from <= '2026-12-31'::date)) THEN date_from ELSE NULL::date END <= '9999-12-31'::date) AND ((CASE WHEN ((date_precision = 'day'::text) AND (date_from = date_to) AND (date_from >= '1900-01-01'::date) AND (date_from <= '2026-12-31'::date)) THEN date_from ELSE NULL::date END < '9999-12-31'::date) OR (id > '0'::bigint)))
+                                                  Rows Removed by Filter: 0
+                                                  Buffers: shared hit=184
+                          ->  Limit  (cost=1697.11..1697.16 rows=21 width=12) (actual time=0.206..0.207 rows=1 loops=1)
+                                Buffers: shared hit=189
+                                ->  Sort  (cost=1697.11..1697.35 rows=96 width=12) (actual time=0.205..0.206 rows=1 loops=1)
+                                      Sort Key: (CASE WHEN ((d_2.date_precision = 'day'::text) AND (d_2.date_from = d_2.date_to) AND (d_2.date_from >= '1900-01-01'::date) AND (d_2.date_from <= '2026-12-31'::date)) THEN d_2.date_from ELSE NULL::date END) DESC NULLS LAST, d_2.id
+                                      Sort Method: quicksort  Memory: 25kB
+                                      Buffers: shared hit=189
+                                      ->  Nested Loop  (cost=16.98..1694.52 rows=96 width=12) (actual time=0.054..0.197 rows=8 loops=1)
+                                            Buffers: shared hit=189
+                                            ->  HashAggregate  (cost=16.56..18.56 rows=200 width=8) (actual time=0.040..0.050 rows=46 loops=1)
+                                                  Group Key: m_1.document_id
+                                                  Batches: 1  Memory Usage: 40kB
+                                                  Buffers: shared hit=5
+                                                  ->  Index Only Scan using mention_value_value on mention_value m_1  (cost=0.56..16.06 rows=200 width=8) (actual time=0.022..0.026 rows=46 loops=1)
+                                                        Index Cond: (value_id = 'val:030874a4e5e919e9'::text)
+                                                        Heap Fetches: 0
+                                                        Buffers: shared hit=5
+                                            ->  Index Scan using document_pkey on document d_2  (cost=0.43..8.38 rows=1 width=28) (actual time=0.003..0.003 rows=0 loops=46)
+                                                  Index Cond: (id = m_1.document_id)
+                                                  Filter: (CASE WHEN ((date_precision = 'day'::text) AND (date_from = date_to) AND (date_from >= '1900-01-01'::date) AND (date_from <= '2026-12-31'::date)) THEN date_from ELSE NULL::date END IS NULL)
+                                                  Rows Removed by Filter: 1
+                                                  Buffers: shared hit=184
+              ->  Index Scan using document_pkey on document d  (cost=0.43..8.45 rows=1 width=57) (actual time=0.002..0.002 rows=1 loops=21)
+                    Index Cond: (id = d_1.id)
+                    Buffers: shared hit=84
+        ->  Index Scan using doc_type_map_pkey on doc_type_map t  (cost=0.28..0.30 rows=1 width=46) (actual time=0.007..0.007 rows=1 loops=21)
+              Index Cond: (original = d.document_type)
+              Buffers: shared hit=63
+        SubPlan 1
+          ->  Aggregate  (cost=8.58..8.59 rows=1 width=8) (actual time=0.007..0.007 rows=1 loops=21)
+                Buffers: shared hit=85
+                ->  Index Only Scan using mention_value_value on mention_value m_2  (cost=0.56..8.58 rows=1 width=0) (actual time=0.006..0.006 rows=1 loops=21)
+                      Index Cond: ((value_id = 'val:030874a4e5e919e9'::text) AND (document_id = d.id))
+                      Heap Fetches: 0
+                      Buffers: shared hit=85
+Planning:
+  Buffers: shared hit=54
+Planning Time: 1.385 ms
+Execution Time: 1.336 ms

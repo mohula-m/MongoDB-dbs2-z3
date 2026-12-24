@@ -1,0 +1,61 @@
+---------- sql/v2_value.sql
+Index Scan using value_pkey on value  (cost=0.42..8.44 rows=1 width=46) (actual time=0.060..0.062 rows=1 loops=1)
+  Index Cond: (value_id = 'val:1b2ba7f06d9b7316'::text)
+  Buffers: shared hit=4
+Planning Time: 0.150 ms
+Execution Time: 0.094 ms
+---------- sql/v2_page.sql
+Sort  (cost=752.05..752.11 rows=21 width=169) (actual time=2.508..2.518 rows=21 loops=1)
+  Sort Key: (CASE WHEN ((d.date_precision = 'day'::text) AND (d.date_from = d.date_to) AND (d.date_from >= '1900-01-01'::date) AND (d.date_from <= '2026-12-31'::date)) THEN d.date_from ELSE NULL::date END) DESC NULLS LAST, d.id
+  Sort Method: quicksort  Memory: 27kB
+  Buffers: shared hit=2362
+  ->  Nested Loop Left Join  (cost=2.69..751.59 rows=21 width=169) (actual time=1.690..2.477 rows=21 loops=1)
+        Buffers: shared hit=2362
+        ->  Nested Loop  (cost=2.41..563.85 rows=21 width=57) (actual time=1.501..1.964 rows=21 loops=1)
+              Buffers: shared hit=2214
+              ->  Limit  (cost=1.98..386.29 rows=21 width=12) (actual time=1.322..1.653 rows=21 loops=1)
+                    Buffers: shared hit=2130
+                    ->  Merge Append  (cost=1.98..770.60 rows=42 width=12) (actual time=1.319..1.645 rows=21 loops=1)
+                          Sort Key: (CASE WHEN ((d_1.date_precision = 'day'::text) AND (d_1.date_from = d_1.date_to) AND (d_1.date_from >= '1900-01-01'::date) AND (d_1.date_from <= '2026-12-31'::date)) THEN d_1.date_from ELSE NULL::date END) DESC NULLS LAST, d_1.id
+                          Buffers: shared hit=2130
+                          ->  Limit  (cost=0.98..562.07 rows=21 width=12) (actual time=0.214..0.528 rows=21 loops=1)
+                                Buffers: shared hit=203
+                                ->  Nested Loop Semi Join  (cost=0.98..557749.15 rows=20875 width=12) (actual time=0.214..0.525 rows=21 loops=1)
+                                      Buffers: shared hit=203
+                                      ->  Index Scan using document_day on document d_1  (cost=0.43..388246.01 rows=117783 width=28) (actual time=0.183..0.289 rows=27 loops=1)
+                                            Index Cond: (CASE WHEN ((date_precision = 'day'::text) AND (date_from = date_to) AND (date_from >= '1900-01-01'::date) AND (date_from <= '2026-12-31'::date)) THEN date_from ELSE NULL::date END <= '2011-10-25'::date)
+                                            Filter: ((CASE WHEN ((date_precision = 'day'::text) AND (date_from = date_to) AND (date_from >= '1900-01-01'::date) AND (date_from <= '2026-12-31'::date)) THEN date_from ELSE NULL::date END < '2011-10-25'::date) OR (id > '255942'::bigint))
+                                            Rows Removed by Filter: 73
+                                            Buffers: shared hit=94
+                                      ->  Index Only Scan using mention_value_document on mention_value m  (cost=0.56..1.45 rows=1 width=8) (actual time=0.008..0.008 rows=1 loops=27)
+                                            Index Cond: ((document_id = d_1.id) AND (value_id = 'val:1b2ba7f06d9b7316'::text))
+                                            Heap Fetches: 0
+                                            Buffers: shared hit=109
+                          ->  Limit  (cost=0.98..208.10 rows=21 width=12) (actual time=1.102..1.104 rows=1 loops=1)
+                                Buffers: shared hit=1927
+                                ->  Nested Loop Semi Join  (cost=0.98..1194460.49 rows=121110 width=12) (actual time=1.100..1.101 rows=1 loops=1)
+                                      Buffers: shared hit=1927
+                                      ->  Index Scan using document_day on document d_2  (cost=0.43..696683.10 rows=683349 width=28) (actual time=0.013..0.316 rows=466 loops=1)
+                                            Index Cond: (CASE WHEN ((date_precision = 'day'::text) AND (date_from = date_to) AND (date_from >= '1900-01-01'::date) AND (date_from <= '2026-12-31'::date)) THEN date_from ELSE NULL::date END IS NULL)
+                                            Buffers: shared hit=62
+                                      ->  Index Only Scan using mention_value_document on mention_value m_1  (cost=0.56..0.73 rows=1 width=8) (actual time=0.001..0.001 rows=0 loops=466)
+                                            Index Cond: ((document_id = d_2.id) AND (value_id = 'val:1b2ba7f06d9b7316'::text))
+                                            Heap Fetches: 0
+                                            Buffers: shared hit=1865
+              ->  Index Scan using document_pkey on document d  (cost=0.43..8.45 rows=1 width=57) (actual time=0.013..0.013 rows=1 loops=21)
+                    Index Cond: (id = d_1.id)
+                    Buffers: shared hit=84
+        ->  Index Scan using doc_type_map_pkey on doc_type_map t  (cost=0.28..0.30 rows=1 width=46) (actual time=0.006..0.006 rows=1 loops=21)
+              Index Cond: (original = d.document_type)
+              Buffers: shared hit=63
+        SubPlan 1
+          ->  Aggregate  (cost=8.58..8.59 rows=1 width=8) (actual time=0.012..0.012 rows=1 loops=21)
+                Buffers: shared hit=85
+                ->  Index Only Scan using mention_value_value on mention_value m_2  (cost=0.56..8.58 rows=1 width=0) (actual time=0.009..0.009 rows=1 loops=21)
+                      Index Cond: ((value_id = 'val:1b2ba7f06d9b7316'::text) AND (document_id = d.id))
+                      Heap Fetches: 0
+                      Buffers: shared hit=85
+Planning:
+  Buffers: shared hit=42
+Planning Time: 3.173 ms
+Execution Time: 2.661 ms

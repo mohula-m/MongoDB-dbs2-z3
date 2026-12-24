@@ -1,0 +1,287 @@
+case,system,run (0 = first),successful,ms,commands,bytes
+D2 common document,MongoDB,0,True,20.15,2,732
+D2 common document,PostgreSQL,0,True,24.22,3,732
+D2 document with most values,MongoDB,0,True,9.04,3,2125
+D2 document with most values,PostgreSQL,0,True,20.57,3,1998
+D2 document with most events,MongoDB,0,True,10.21,3,3179
+D2 document with most events,PostgreSQL,0,True,8.16,3,3043
+V2 common value,MongoDB,0,True,25.51,3,4751
+V2 common value,PostgreSQL,0,True,21.17,2,4625
+"V2 common value, simple SQL",MongoDB,0,True,6.91,3,4751
+"V2 common value, simple SQL",PostgreSQL,0,True,5.52,2,4625
+V2 value mostly without dates,MongoDB,0,True,17.43,3,4530
+V2 value mostly without dates,PostgreSQL,0,True,10792.17,2,4404
+"V2 value mostly without dates, simple SQL",MongoDB,0,True,8.99,3,4530
+"V2 value mostly without dates, simple SQL",PostgreSQL,0,True,162.67,2,4404
+V2 most frequent value,MongoDB,0,True,21.49,3,4578
+V2 most frequent value,PostgreSQL,0,True,7.89,2,4452
+"V2 most frequent value, simple SQL",MongoDB,0,True,9.33,3,4578
+"V2 most frequent value, simple SQL",PostgreSQL,0,True,2284.45,2,4452
+finding the place after 10000,MongoDB,0,True,48.84,1,60
+finding the place after 10000,PostgreSQL,0,True,1519.38,1,60
+"V2 most frequent value, after 10000",MongoDB,0,True,46.05,4,4373
+"V2 most frequent value, after 10000",PostgreSQL,0,True,17.69,2,4247
+finding the place after 200000,MongoDB,0,True,735.75,1,60
+finding the place after 200000,PostgreSQL,0,True,2828.23,1,60
+"V2 most frequent value, after 200000",MongoDB,0,True,23.54,4,4355
+"V2 most frequent value, after 200000",PostgreSQL,0,True,14.96,2,4229
+"V2 common value, simple SQL",PostgreSQL,1,True,5.48,2,4625
+"V2 common value, simple SQL",MongoDB,7,True,9.03,3,4751
+finding the place after 200000,MongoDB,7,True,728.47,1,60
+finding the place after 10000,MongoDB,10,True,37.52,1,60
+V2 common value,PostgreSQL,3,True,6.8,2,4625
+"V2 most frequent value, after 10000",PostgreSQL,2,True,8.11,2,4247
+finding the place after 200000,MongoDB,8,True,609.32,1,60
+"V2 common value, simple SQL",PostgreSQL,10,True,5.05,2,4625
+"V2 most frequent value, simple SQL",MongoDB,7,True,5.55,3,4578
+D2 document with most events,PostgreSQL,6,True,6.93,3,3043
+"V2 most frequent value, simple SQL",MongoDB,8,True,7.28,3,4578
+"V2 most frequent value, simple SQL",MongoDB,2,True,4.51,3,4578
+V2 common value,PostgreSQL,1,True,4.8,2,4625
+"V2 value mostly without dates, simple SQL",PostgreSQL,9,True,21.15,2,4404
+V2 most frequent value,MongoDB,9,True,5.26,3,4578
+D2 document with most events,MongoDB,10,True,4.96,3,3179
+V2 most frequent value,MongoDB,6,True,4.58,3,4578
+finding the place after 200000,MongoDB,4,True,552.3,1,60
+finding the place after 200000,PostgreSQL,10,True,1933.46,1,60
+"V2 most frequent value, after 200000",PostgreSQL,5,True,7.74,2,4229
+D2 document with most events,MongoDB,7,True,9.59,3,3179
+"V2 common value, simple SQL",PostgreSQL,8,True,4.83,2,4625
+"V2 value mostly without dates, simple SQL",PostgreSQL,7,True,28.18,2,4404
+"V2 most frequent value, simple SQL",PostgreSQL,8,True,1734.39,2,4452
+D2 document with most events,MongoDB,9,True,7.28,3,3179
+D2 document with most values,MongoDB,2,True,8.25,3,2125
+"V2 most frequent value, after 10000",MongoDB,2,True,10.09,4,4373
+D2 document with most events,MongoDB,5,True,7.44,3,3179
+D2 common document,PostgreSQL,5,True,9.03,3,732
+D2 document with most values,PostgreSQL,6,True,21.67,3,1998
+D2 document with most events,MongoDB,3,True,7.37,3,3179
+D2 document with most values,MongoDB,8,True,8.25,3,2125
+D2 common document,PostgreSQL,4,True,6.16,3,732
+D2 document with most events,PostgreSQL,10,True,6.77,3,3043
+V2 value mostly without dates,PostgreSQL,4,True,1883.79,2,4404
+"V2 most frequent value, after 200000",MongoDB,9,True,7.88,4,4355
+"V2 most frequent value, after 10000",PostgreSQL,4,True,6.18,2,4247
+finding the place after 10000,MongoDB,7,True,33.92,1,60
+"V2 value mostly without dates, simple SQL",MongoDB,2,True,12.4,3,4530
+D2 common document,MongoDB,8,True,4.19,2,732
+D2 document with most events,MongoDB,4,True,4.83,3,3179
+"V2 most frequent value, after 10000",PostgreSQL,10,True,5.64,2,4247
+"V2 common value, simple SQL",MongoDB,3,True,5.48,3,4751
+V2 common value,MongoDB,8,True,5.59,3,4751
+D2 document with most values,PostgreSQL,1,True,7.61,3,1998
+D2 document with most values,PostgreSQL,3,True,7.17,3,1998
+"V2 most frequent value, after 200000",PostgreSQL,6,True,4.96,2,4229
+V2 most frequent value,PostgreSQL,9,True,4.9,2,4452
+D2 document with most events,PostgreSQL,1,True,4.08,3,3043
+D2 document with most events,MongoDB,2,True,5.26,3,3179
+finding the place after 200000,PostgreSQL,2,True,1746.61,1,60
+D2 common document,MongoDB,4,True,5.62,2,732
+D2 common document,MongoDB,5,True,3.28,2,732
+"V2 most frequent value, simple SQL",MongoDB,3,True,6.11,3,4578
+finding the place after 200000,MongoDB,5,True,789.57,1,60
+"V2 common value, simple SQL",MongoDB,5,True,9.87,3,4751
+V2 common value,PostgreSQL,8,True,7.74,2,4625
+V2 value mostly without dates,MongoDB,7,True,7.74,3,4530
+finding the place after 200000,PostgreSQL,9,True,2891.19,1,60
+finding the place after 10000,PostgreSQL,4,True,2760.0,1,60
+D2 common document,MongoDB,10,True,5.66,2,732
+"V2 most frequent value, after 10000",MongoDB,8,True,12.01,4,4373
+V2 value mostly without dates,MongoDB,6,True,7.82,3,4530
+finding the place after 200000,PostgreSQL,6,True,2955.4,1,60
+V2 common value,PostgreSQL,2,True,7.22,2,4625
+D2 document with most values,PostgreSQL,10,True,16.99,3,1998
+V2 common value,PostgreSQL,7,True,7.77,2,4625
+finding the place after 200000,PostgreSQL,5,True,3909.37,1,60
+finding the place after 200000,MongoDB,3,True,1495.15,1,60
+finding the place after 10000,PostgreSQL,6,True,3288.64,1,60
+D2 document with most values,PostgreSQL,8,True,13.71,3,1998
+V2 most frequent value,PostgreSQL,7,True,10.1,2,4452
+D2 common document,PostgreSQL,7,True,11.68,3,732
+"V2 most frequent value, after 200000",PostgreSQL,10,True,9.31,2,4229
+finding the place after 200000,PostgreSQL,4,True,3470.23,1,60
+"V2 most frequent value, after 10000",PostgreSQL,1,True,13.72,2,4247
+D2 common document,PostgreSQL,8,True,10.91,3,732
+V2 common value,MongoDB,3,True,14.26,3,4751
+"V2 most frequent value, after 10000",MongoDB,6,True,15.25,4,4373
+"V2 most frequent value, after 10000",PostgreSQL,7,True,11.91,2,4247
+D2 document with most events,MongoDB,1,True,10.6,3,3179
+"V2 common value, simple SQL",PostgreSQL,9,True,8.89,2,4625
+"V2 most frequent value, after 10000",PostgreSQL,3,True,9.66,2,4247
+D2 document with most events,MongoDB,6,True,9.92,3,3179
+V2 most frequent value,PostgreSQL,2,True,9.48,2,4452
+"V2 common value, simple SQL",MongoDB,6,True,10.51,3,4751
+"V2 most frequent value, after 10000",MongoDB,3,True,13.6,4,4373
+V2 value mostly without dates,MongoDB,5,True,12.03,3,4530
+D2 common document,MongoDB,6,True,6.83,2,732
+"V2 most frequent value, after 200000",MongoDB,5,True,13.4,4,4355
+D2 common document,PostgreSQL,6,True,7.16,3,732
+"V2 most frequent value, simple SQL",MongoDB,1,True,10.37,3,4578
+finding the place after 200000,PostgreSQL,1,True,2207.49,1,60
+"V2 most frequent value, after 200000",MongoDB,10,True,10.32,4,4355
+D2 common document,PostgreSQL,1,True,7.68,3,732
+V2 common value,MongoDB,10,True,8.06,3,4751
+finding the place after 10000,MongoDB,5,True,61.59,1,60
+"V2 most frequent value, after 200000",MongoDB,4,True,17.27,4,4355
+finding the place after 200000,PostgreSQL,7,True,2731.93,1,60
+D2 common document,PostgreSQL,2,True,8.62,3,732
+D2 common document,MongoDB,2,True,7.94,2,732
+"V2 value mostly without dates, simple SQL",MongoDB,7,True,15.73,3,4530
+D2 common document,PostgreSQL,9,True,8.95,3,732
+"V2 most frequent value, after 200000",PostgreSQL,7,True,9.07,2,4229
+"V2 common value, simple SQL",PostgreSQL,6,True,7.46,2,4625
+D2 document with most values,MongoDB,5,True,11.12,3,2125
+"V2 value mostly without dates, simple SQL",PostgreSQL,6,True,50.5,2,4404
+D2 document with most events,MongoDB,8,True,8.35,3,3179
+V2 common value,MongoDB,4,True,8.16,3,4751
+D2 document with most values,PostgreSQL,5,True,12.67,3,1998
+"V2 common value, simple SQL",MongoDB,4,True,9.51,3,4751
+V2 most frequent value,PostgreSQL,3,True,7.84,2,4452
+finding the place after 200000,PostgreSQL,8,True,2540.46,1,60
+finding the place after 10000,PostgreSQL,5,True,2203.03,1,60
+"V2 most frequent value, simple SQL",PostgreSQL,9,True,1777.96,2,4452
+D2 document with most events,PostgreSQL,5,True,7.21,3,3043
+finding the place after 10000,PostgreSQL,2,True,1731.86,1,60
+"V2 most frequent value, simple SQL",PostgreSQL,2,True,1979.82,2,4452
+"V2 most frequent value, simple SQL",PostgreSQL,1,True,1611.27,2,4452
+V2 common value,MongoDB,6,True,10.0,3,4751
+V2 value mostly without dates,MongoDB,1,True,9.11,3,4530
+"V2 most frequent value, after 10000",PostgreSQL,9,True,9.69,2,4247
+"V2 common value, simple SQL",MongoDB,9,True,10.87,3,4751
+D2 document with most events,PostgreSQL,7,True,8.79,3,3043
+"V2 most frequent value, simple SQL",MongoDB,10,True,12.0,3,4578
+V2 value mostly without dates,MongoDB,4,True,10.08,3,4530
+"V2 most frequent value, simple SQL",PostgreSQL,5,True,2782.73,2,4452
+finding the place after 10000,MongoDB,9,True,89.48,1,60
+"V2 common value, simple SQL",MongoDB,2,True,13.99,3,4751
+"V2 most frequent value, after 10000",PostgreSQL,8,True,10.35,2,4247
+V2 most frequent value,PostgreSQL,6,True,13.36,2,4452
+V2 value mostly without dates,PostgreSQL,2,True,3531.83,2,4404
+"V2 most frequent value, after 200000",MongoDB,6,True,13.26,4,4355
+"V2 value mostly without dates, simple SQL",PostgreSQL,1,True,44.7,2,4404
+V2 value mostly without dates,PostgreSQL,10,True,3420.33,2,4404
+"V2 value mostly without dates, simple SQL",MongoDB,5,True,9.57,3,4530
+"V2 most frequent value, simple SQL",PostgreSQL,10,True,2600.33,2,4452
+"V2 most frequent value, simple SQL",PostgreSQL,3,True,2616.29,2,4452
+"V2 common value, simple SQL",PostgreSQL,3,True,7.23,2,4625
+finding the place after 10000,MongoDB,3,True,71.98,1,60
+"V2 most frequent value, simple SQL",MongoDB,9,True,12.75,3,4578
+"V2 most frequent value, after 10000",MongoDB,5,True,16.6,4,4373
+D2 document with most values,PostgreSQL,9,True,12.36,3,1998
+D2 common document,MongoDB,9,True,6.33,2,732
+finding the place after 200000,MongoDB,9,True,1217.73,1,60
+V2 common value,MongoDB,9,True,12.3,3,4751
+V2 common value,PostgreSQL,6,True,8.94,2,4625
+D2 document with most events,PostgreSQL,2,True,10.03,3,3043
+V2 value mostly without dates,PostgreSQL,1,True,3261.84,2,4404
+V2 most frequent value,PostgreSQL,5,True,9.97,2,4452
+"V2 most frequent value, simple SQL",PostgreSQL,7,True,2693.15,2,4452
+"V2 value mostly without dates, simple SQL",MongoDB,9,True,8.11,3,4530
+"V2 most frequent value, after 200000",MongoDB,8,True,10.27,4,4355
+V2 common value,PostgreSQL,9,True,6.6,2,4625
+"V2 most frequent value, after 200000",MongoDB,7,True,11.35,4,4355
+V2 most frequent value,MongoDB,4,True,7.6,3,4578
+finding the place after 200000,MongoDB,1,True,1085.47,1,60
+"V2 value mostly without dates, simple SQL",PostgreSQL,10,True,41.23,2,4404
+"V2 most frequent value, simple SQL",MongoDB,5,True,10.54,3,4578
+V2 value mostly without dates,PostgreSQL,7,True,2177.04,2,4404
+D2 document with most values,PostgreSQL,2,True,6.61,3,1998
+D2 document with most events,PostgreSQL,9,True,3.41,3,3043
+"V2 value mostly without dates, simple SQL",MongoDB,4,True,4.92,3,4530
+"V2 most frequent value, after 10000",MongoDB,4,True,4.96,4,4373
+"V2 value mostly without dates, simple SQL",MongoDB,1,True,3.84,3,4530
+V2 value mostly without dates,MongoDB,10,True,4.69,3,4530
+"V2 most frequent value, after 200000",PostgreSQL,3,True,5.32,2,4229
+D2 document with most values,MongoDB,7,True,4.84,3,2125
+"V2 value mostly without dates, simple SQL",PostgreSQL,4,True,19.75,2,4404
+D2 common document,PostgreSQL,3,True,4.81,3,732
+D2 document with most values,PostgreSQL,4,True,7.77,3,1998
+D2 document with most events,PostgreSQL,8,True,5.55,3,3043
+finding the place after 10000,PostgreSQL,10,True,1781.23,1,60
+"V2 most frequent value, after 200000",MongoDB,1,True,9.44,4,4355
+"V2 value mostly without dates, simple SQL",PostgreSQL,3,True,23.81,2,4404
+"V2 most frequent value, after 10000",PostgreSQL,5,True,8.61,2,4247
+"V2 value mostly without dates, simple SQL",MongoDB,3,True,8.5,3,4530
+V2 most frequent value,MongoDB,5,True,7.2,3,4578
+"V2 most frequent value, after 200000",PostgreSQL,1,True,6.52,2,4229
+V2 common value,MongoDB,7,True,8.86,3,4751
+"V2 value mostly without dates, simple SQL",PostgreSQL,5,True,24.26,2,4404
+finding the place after 200000,MongoDB,2,True,1010.79,1,60
+finding the place after 200000,MongoDB,6,True,1157.79,1,60
+"V2 most frequent value, after 200000",PostgreSQL,4,True,8.92,2,4229
+"V2 value mostly without dates, simple SQL",MongoDB,10,True,11.21,3,4530
+"V2 most frequent value, after 200000",MongoDB,2,True,13.41,4,4355
+D2 document with most values,MongoDB,10,True,8.62,3,2125
+"V2 value mostly without dates, simple SQL",MongoDB,8,True,9.03,3,4530
+V2 most frequent value,MongoDB,2,True,9.64,3,4578
+V2 most frequent value,MongoDB,10,True,9.57,3,4578
+V2 value mostly without dates,MongoDB,3,True,12.33,3,4530
+D2 document with most values,MongoDB,4,True,9.86,3,2125
+V2 value mostly without dates,MongoDB,9,True,10.36,3,4530
+V2 value mostly without dates,PostgreSQL,9,True,3280.07,2,4404
+"V2 common value, simple SQL",PostgreSQL,4,True,9.03,2,4625
+"V2 common value, simple SQL",PostgreSQL,5,True,5.76,2,4625
+finding the place after 10000,MongoDB,2,True,60.66,1,60
+D2 common document,MongoDB,7,True,5.18,2,732
+V2 common value,PostgreSQL,10,True,7.03,2,4625
+V2 most frequent value,MongoDB,8,True,8.88,3,4578
+finding the place after 10000,MongoDB,4,True,63.29,1,60
+finding the place after 10000,MongoDB,1,True,57.47,1,60
+"V2 most frequent value, simple SQL",MongoDB,6,True,9.95,3,4578
+D2 document with most values,PostgreSQL,7,True,11.09,3,1998
+V2 value mostly without dates,PostgreSQL,8,True,3272.23,2,4404
+finding the place after 200000,PostgreSQL,3,True,3503.55,1,60
+V2 common value,PostgreSQL,5,True,7.47,2,4625
+"V2 value mostly without dates, simple SQL",PostgreSQL,8,True,39.97,2,4404
+"V2 most frequent value, after 200000",PostgreSQL,2,True,7.18,2,4229
+D2 document with most values,MongoDB,3,True,7.32,3,2125
+"V2 common value, simple SQL",MongoDB,8,True,7.53,3,4751
+finding the place after 10000,MongoDB,6,True,56.06,1,60
+D2 common document,PostgreSQL,10,True,6.85,3,732
+"V2 most frequent value, after 200000",PostgreSQL,9,True,7.14,2,4229
+"V2 value mostly without dates, simple SQL",PostgreSQL,2,True,37.51,2,4404
+finding the place after 10000,PostgreSQL,1,True,2739.09,1,60
+"V2 common value, simple SQL",PostgreSQL,7,True,5.9,2,4625
+"V2 most frequent value, after 10000",MongoDB,7,True,9.75,4,4373
+"V2 common value, simple SQL",PostgreSQL,2,True,5.17,2,4625
+"V2 common value, simple SQL",MongoDB,10,True,8.0,3,4751
+V2 common value,MongoDB,5,True,6.87,3,4751
+V2 value mostly without dates,MongoDB,2,True,7.91,3,4530
+D2 document with most events,PostgreSQL,4,True,6.82,3,3043
+"V2 common value, simple SQL",MongoDB,1,True,8.07,3,4751
+"V2 most frequent value, simple SQL",PostgreSQL,4,True,2454.28,2,4452
+"V2 most frequent value, after 200000",MongoDB,3,True,11.63,4,4355
+"V2 most frequent value, simple SQL",PostgreSQL,6,True,1908.88,2,4452
+"V2 most frequent value, after 10000",MongoDB,9,True,8.35,4,4373
+D2 common document,MongoDB,3,True,3.66,2,732
+V2 value mostly without dates,PostgreSQL,6,True,1611.64,2,4404
+D2 document with most values,MongoDB,6,True,7.06,3,2125
+"V2 most frequent value, after 10000",MongoDB,10,True,8.21,4,4373
+V2 common value,PostgreSQL,4,True,5.43,2,4625
+D2 document with most values,MongoDB,9,True,7.05,3,2125
+D2 document with most values,MongoDB,1,True,8.25,3,2125
+V2 most frequent value,PostgreSQL,8,True,8.27,2,4452
+D2 common document,MongoDB,1,True,4.95,2,732
+V2 common value,MongoDB,2,True,8.68,3,4751
+V2 value mostly without dates,PostgreSQL,3,True,2699.88,2,4404
+V2 most frequent value,PostgreSQL,1,True,9.11,2,4452
+finding the place after 10000,PostgreSQL,8,True,1913.3,1,60
+finding the place after 10000,PostgreSQL,3,True,2357.03,1,60
+"V2 value mostly without dates, simple SQL",MongoDB,6,True,8.7,3,4530
+finding the place after 10000,PostgreSQL,7,True,2943.13,1,60
+finding the place after 10000,PostgreSQL,9,True,1810.96,1,60
+finding the place after 10000,MongoDB,8,True,60.78,1,60
+"V2 most frequent value, after 10000",PostgreSQL,6,True,9.46,2,4247
+V2 most frequent value,MongoDB,1,True,6.99,3,4578
+V2 most frequent value,MongoDB,7,True,7.95,3,4578
+"V2 most frequent value, after 10000",MongoDB,1,True,10.35,4,4373
+V2 value mostly without dates,MongoDB,8,True,9.82,3,4530
+V2 most frequent value,MongoDB,3,True,8.14,3,4578
+V2 most frequent value,PostgreSQL,10,True,7.99,2,4452
+V2 most frequent value,PostgreSQL,4,True,9.03,2,4452
+finding the place after 200000,MongoDB,10,True,921.17,1,60
+V2 value mostly without dates,PostgreSQL,5,True,3123.57,2,4404
+D2 document with most events,PostgreSQL,3,True,7.59,3,3043
+"V2 most frequent value, after 200000",PostgreSQL,8,True,9.43,2,4229
+"V2 most frequent value, simple SQL",MongoDB,4,True,8.8,3,4578
+V2 common value,MongoDB,1,True,6.59,3,4751
