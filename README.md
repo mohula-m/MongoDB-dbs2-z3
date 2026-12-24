@@ -91,6 +91,12 @@ venv\Scripts\python.exe step6_synthetic_tests.py        # 10 seconds
 venv\Scripts\python.exe step7_benchmark.py              # 2 minutes, nothing else should run
 ```
 
+Steps 4 and 7 write their files into `results` themselves. The other steps only print their result, I saved it like this:
+
+```powershell
+venv\Scripts\python.exe step3_check_import.py | Out-File results\step3_check_import.txt -Encoding utf8
+```
+
 Every step can be repeated. Step 2 can also import only one part, for example after a fix in the source:
 
 ```powershell
