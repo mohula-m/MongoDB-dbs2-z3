@@ -111,7 +111,7 @@ def make_cases(db, pg, ids):
                          ("D2 document with most events", ids["doc_most_events"])]:
         cases.append((name, d2, {"doc_id": doc_id}, d2_sql, {"doc_id": doc_id}))
 
-    # two SQL queries for the first page of V2, each of them is good for other values
+    # the first page of V2 has two SQL versions, because none of them is good for all values
     for name, value_id in [("V2 common value", ids["value_common"]),
                            ("V2 value mostly without dates", ids["value_undated"]),
                            ("V2 most frequent value", ids["value_most_docs"])]:
