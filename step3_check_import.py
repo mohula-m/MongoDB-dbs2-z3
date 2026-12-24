@@ -117,15 +117,17 @@ def check_problems(db, pg):
 
 
 def print_sizes(db, pg):
-    print("\n5) size in MB")
-    print(f"{'collection':24}{'documents':>12}{'data':>10}{'on disk':>10}{'indexes':>10}")
-    total = [0, 0, 0]
+    print("\n5) size in MB, and seconds that MongoDB needed to write it (inserts and indexes, since its last start)")
+    print(f"{'collection':24}{'documents':>12}{'data':>10}{'on disk':>10}{'indexes':>10}{'seconds':>10}")
+    total = [0, 0, 0, 0]
     for name in sorted(db.list_collection_names()):
         stats = db.command("collStats", name)
-        sizes = [stats["size"] / 1e6, stats["storageSize"] / 1e6, stats["totalIndexSize"] / 1e6]
-        total = [total[i] + sizes[i] for i in range(3)]
-        print(f"{name:24}{stats['count']:>12}{sizes[0]:>10.1f}{sizes[1]:>10.1f}{sizes[2]:>10.1f}")
-    print(f"{'MongoDB together':36}{total[0]:>10.1f}{total[1]:>10.1f}{total[2]:>10.1f}")
+        times = db[name].aggregate([{"$collStats": {"latencyStats": {}}}]).next()["latencyStats"]
+        row = [stats["size"] / 1e6, stats["storageSize"] / 1e6, stats["totalIndexSize"] / 1e6,
+               (times["writes"]["latency"] + times["commands"]["latency"]) / 1e6]
+        total = [total[i] + row[i] for i in range(4)]
+        print(f"{name:24}{stats['count']:>12}{row[0]:>10.1f}{row[1]:>10.1f}{row[2]:>10.1f}{row[3]:>10.1f}")
+    print(f"{'MongoDB together':36}{total[0]:>10.1f}{total[1]:>10.1f}{total[2]:>10.1f}{total[3]:>10.1f}")
     for schema, note in [("z1", "tables from Z1"), ("z3", "helper tables for SQL")]:
         size = pg.execute("""SELECT sum(pg_table_size(c.oid)) / 1e6 AS tables, sum(pg_indexes_size(c.oid)) / 1e6 AS indexes
                              FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
