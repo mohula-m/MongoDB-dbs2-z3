@@ -10,7 +10,7 @@ The limit of one MongoDB document is 16 MiB = 16 777 216 bytes.
 | What | Maximum | What it means for the model |
 |---|---:|---|
 | bytes in the text of one document | 13 315 770 | the text fits into one MongoDB document, but it must not be read in lists |
-| documents of one value | 311 773 | this list can never be an array inside one document (it would have about 100 MB) |
+| documents of one value | 311 773 | this list can never be an array inside one document (it would have 62 MB) |
 | different values in one document | 4 200 | D2 can show only the first 10, the rest needs pages |
 | chunks of one document | 2 499 (one has up to 1 MB) | chunks need their own collection |
 | participants of one event | 35 | small list, it can be inside the event |
@@ -187,12 +187,12 @@ V2 must show the documents of one value from the newest, and one value can have 
 
 | Alternative | Why not |
 |---|---|
-| list of documents inside the value | about 100 MB for the most frequent value, the limit is 16 MiB |
-| pairs without the copy of the card, and `$lookup` into `documents` | the date is in another collection, so no index has the right order. Every page would join and sort up to 311 773 documents |
+| list of documents inside the value | 62 MB for the most frequent value, the limit is 16 MiB. Only with ID, date and number of mentions it is still 24 MB |
+| pairs without the copy of the card, and `$lookup` into `documents` | the date is in another collection, so no index has the right order. Every page must join and sort all documents of the value. I tried it: 8 ms for a value with 46 documents, but about 50 seconds for the most frequent value |
 | all values inside `documents` with an index on `values.value_id` | possible, and the card would be there only once. But a document would have up to 4 200 values (about 0.5 MB) and D1, D2 and V2 would read them from the disk even when they need only the card. Pages of V1 would be cut out of a long array |
 
-Price: 4.2 million copies of the card, 245 MB on the disk and 666 MB of indexes. When a document is fixed,
-its copies must be made again (chapter 6).
+Price: 4.2 million copies of the card, 245 MB on the disk and 665 MB of indexes. When a document is fixed,
+its copies must be made again (chapter 6). With the copy every page of V2 needs about 6 ms (`docs/benchmark.md`).
 
 ### Decision 2: the full text is in its own collection
 
@@ -205,9 +205,9 @@ over 16 MiB came, MongoDB would refuse it and the import would stop with an erro
 
 D2 is the most called operation. With the 10 values inside, it needs one query less.
 The alternative is to read them from `value_docs` on every call (index `v1`, 11 rows). That is also fast,
-but it is one more command for 30 % of calls. The rest of the values (63 332 documents have more than 10)
-is read by V1 from `value_docs`. Both come from the same function of the import, so V1 continues exactly
-where D2 ended.
+but it is one more command for 30 % of calls. The price is 363 MB of data (before compression). The rest
+of the values (63 332 documents have more than 10) is read by V1 from `value_docs`. Both come from the same
+function of the import, so V1 continues exactly where D2 ended.
 
 ### Decision 4: participants and sources are inside the event
 
@@ -222,7 +222,8 @@ D2 finds the events of a document by an index on `sources.doc_id`.
 |---|---|---|
 | rows to read | up to 311 773 pairs | at most 49 770 transactions |
 | calls | 8 % | 2 % |
-| decision | stored in `values` | not stored |
+| time if it is computed when it is called | up to 2 seconds (12 seconds when the data are not in the memory) | 0.12 second for all transactions |
+| decision | stored in `values`, 4 ms | not stored |
 | after a fix in the source | must be computed again | nothing to do, it is always right |
 
 ## 5. Compromises between operations
@@ -261,7 +262,7 @@ source. It never adds to old numbers, so it can be repeated.
 | Copies that are wrong now | one document in `transactions` |
 | Summaries | none, F2 is computed when it is called |
 | Indexes | none of them contains the amount |
-| Recovery | fix the row in PostgreSQL, then `python step2_import.py transactions` (2 seconds) |
+| Recovery | fix the row in PostgreSQL, then `python step2_import.py transactions` (about 3 seconds) |
 
 **Practical proof:** `step6_synthetic_tests.py` does both cases in a small test database. It adds 12.34 to one
 amount and imports two times: the sum in F2 changes by exactly 12.34, the number of transactions stays the
