@@ -1,0 +1,58 @@
+NOTICE:  database "z3_test" does not exist, skipping
+values: 38  document types: 3
+documents: 1 s
+chunks: 1 s
+mentions: 0 s
+events: 1 s
+transactions: 0 s
+OK    all rules together 
+OK    nothing left 
+OK    D1 order: newest first, the same day by ID, without a date last (8 rows)
+OK    D1 the type is normalized (2 rows)
+OK    D1 the first day of the period belongs to it (2 rows)
+OK    D1 the last day of the period does not (0 rows)
+OK    date states (8 rows)
+OK    D2 501 characters: there is more text (2 rows)
+OK    D2 events (2 rows)
+OK    D2 500 characters: no more text (False)
+OK    D3 the chunk without an index is last (12 rows)
+OK    V1 the same name written in 4 ways is one value (3 rows)
+OK    D2 and then V1: 35 values, nothing is missing or twice (35 rows)
+OK    D2 and then V1: number of values (35)
+OK    V2 documents of alice (4 rows)
+OK    V3 counts (2 rows)
+OK    V3 groups (3 rows)
+OK    K1 the last day of a long event (2 rows)
+OK    K1 the day after (1 rows)
+OK    K1 the day before (0 rows)
+OK    K1 undated (1 rows)
+OK    K1 invalid (2 rows)
+OK    K2 21 participants on two pages (21 rows)
+OK    K2 25 sources on two pages (25 rows)
+OK    K2 sources without a document stay visible (25 rows)
+OK    F1 order (8 rows)
+OK    F2 groups (5 rows)
+OK    refused: the same pair value + document twice (11000)
+OK    refused: a pair with an _id that does not match (121)
+OK    refused: the same file_key twice (11000)
+OK    refused: a date with the status missing (121)
+OK    refused: 11 values in the preview (121)
+OK    refused: an amount that is a float (121)
+OK    refused: a document ID with the status not_found (121)
+transactions: 0 s
+OK    fix of an amount, first import: sum 0.00 + 12.34, still 4 transactions (8 rows)
+transactions: 0 s
+OK    fix of an amount, second import: sum 0.00 + 12.34, still 4 transactions (8 rows)
+OK    fix of an amount: F1 (1 rows)
+documents: 1 s
+OK    fix of a document, first import: D2 (2 rows)
+OK    fix of a document, first import: V2 (2 rows)
+OK    fix of a document, first import: V3 counts (2 rows)
+OK    fix of a document, first import: V3 groups (3 rows)
+documents: 1 s
+OK    fix of a document, second import: D2 (2 rows)
+OK    fix of a document, second import: V2 (2 rows)
+OK    fix of a document, second import: V3 counts (2 rows)
+OK    fix of a document, second import: V3 groups (3 rows)
+OK    a cursor from before the import is refused 
+RESULT: everything is OK
