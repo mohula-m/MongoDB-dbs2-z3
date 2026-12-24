@@ -97,7 +97,7 @@ The limit of one MongoDB document is 16 MiB = 16 777 216 bytes.
 }
 ```
 
-`transactions`, `texts` and `chunks`:
+`transactions`, `texts`, `chunks`, `mentions` and `import_info`:
 
 ```js
 { _id: "txn:00000000000000000005", dataset: "DataSet1", date: ISODate("2005-03-10"), date_status: "usable",
@@ -108,6 +108,13 @@ The limit of one MongoDB document is 16 MiB = 16 777 216 bytes.
 
 { _id: "chunk:00000000000000000033", doc_id: "doc:00000000000000000012", chunk_index: 0, index_missing: false,
   content: "Dear Bob, ...", char_start: 0, char_end: 1200, token_count: 290 }
+
+{ _id: "mention:00000000000000000044", source_doc_id: "doc:00000000000000000012",
+  doc_id: "doc:00000000000000000012", doc_status: "resolved",      // null and "not_found" without a document
+  type_raw: "person", text_raw: "Alice  SMITH", value_id: "val:3f2a9c1b7d5e8f04" }
+
+{ _id: "import", import_id: "2026-12-24 03:12:35.123456", source_revision: "133ef9f0...", schema_version: "2.0",
+  unicode_version: "16.0.0", parts: { documents: "done in 700 s", chunks: "running" } }
 ```
 
 ### IDs
@@ -117,6 +124,37 @@ The limit of one MongoDB document is 16 MiB = 16 777 216 bytes.
 - A value has no ID in the source. I make it from its type and text: `val:` + the first 16 characters of
   SHA-256. The same value in 16 documents has the same ID, because it is made from the same type and text.
   Step 1 stops with an error if two different values had the same ID (it did not happen).
+
+### Normalization of texts
+
+Values and types of documents are changed in this order: remove the character U+0000, Unicode NFKC, one space instead
+of any whitespace (none at the ends), Unicode casefold. `Alice` + tab + `SMITH` → `alice smith`, `Straße` → `strasse`.
+An empty result is not a value. Python 3.14 has Unicode version 16.0.0, the version is saved in `import_info`.
+The original texts stay in `mentions` (`text_raw`) and in the card (`doc_type_raw`).
+
+### Dates
+
+The texts with dates were already parsed in assignment 1 (function `parse_document_date`). SQL and MongoDB use
+the same result, nothing is parsed again. The rules were:
+
+1. The day of the week and the time are removed: `Fri 3/15/2005 9:59 PM` → `3/15/2005`.
+2. Known formats: `2005-03-15`, `2005/03/15`, `3/15/2005`, `3/15/05`, `March 15, 2005`, `Mar 15 2005`,
+   `15 March 2005`, only a month `June 2017`, only a year `2019`. Numbers are read in the US order (month/day).
+3. Two dates with `to` or `-` between them are a range.
+4. Another format, or a year outside of 1900–2030, is not parsed.
+
+The import makes one day and a status from it. The original text always stays in `date_raw`.
+
+| Result of the parsing | `date_status` | `date` | Documents |
+|---|---|---|---:|
+| one exact day from 1900-01-01 to 2026-12-31 | `usable` | the day | 748 194 |
+| no text | `missing` | null | 637 074 |
+| only a month, only a year, or a range | `imprecise` | null, the day is not guessed | 27 286 |
+| not parsed | `unparseable` | null | 12 111 |
+| one exact day after 2026-12-31 | `out_of_window` | null | 8 |
+
+Dates of transactions and events are always `YYYY-MM-DD` in the source. The date of a transaction is its own date,
+not the date of its document. Two phone records have a date without a year (`03-15`), they are `unparseable`.
 
 ## 3. How every operation finds its data
 
@@ -246,7 +284,7 @@ MongoDB has no foreign keys, so links between collections are checked by `step3_
 
 ## 8. What changed against the first design
 
-The first design is in the Git history (commit `ac2ad9b`, file `docs/checkpoint.md`). The main idea stayed:
+The first design from November is in [checkpoint.md](checkpoint.md). The main idea stayed:
 `value_docs` with a copy of the card. I changed what was too complicated:
 
 | First version | Now | Why |
