@@ -1,0 +1,154 @@
+OK    D1 dataset and type (1060 rows)
+OK    D1 only undated documents (328 rows)
+OK    D1 one day, all dates are equal (52 rows)
+OK    D1 empty result (0 rows)
+OK    D1 without filters, first 50 pages (1000 rows)
+OK    D2 doc_most_values: card and preview 
+OK    D2 doc_most_values: first 10 values (10 rows)
+OK    D2 doc_most_values: are there more values (True)
+OK    D2 doc_most_values: events (0 rows)
+OK    D2 doc_no_values: card and preview 
+OK    D2 doc_no_values: first 10 values (0 rows)
+OK    D2 doc_no_values: are there more values (False)
+OK    D2 doc_no_values: events (0 rows)
+OK    D2 doc_10_values: card and preview 
+OK    D2 doc_10_values: first 10 values (10 rows)
+OK    D2 doc_10_values: are there more values (False)
+OK    D2 doc_10_values: events (0 rows)
+OK    D2 doc_11_values: card and preview 
+OK    D2 doc_11_values: first 10 values (10 rows)
+OK    D2 doc_11_values: are there more values (True)
+OK    D2 doc_11_values: events (0 rows)
+OK    D2 doc_equal_mentions: card and preview 
+OK    D2 doc_equal_mentions: first 10 values (10 rows)
+OK    D2 doc_equal_mentions: are there more values (True)
+OK    D2 doc_equal_mentions: events (0 rows)
+OK    D2 doc_common: card and preview 
+OK    D2 doc_common: first 10 values (3 rows)
+OK    D2 doc_common: are there more values (False)
+OK    D2 doc_common: events (0 rows)
+OK    D2 doc_most_chunks: card and preview 
+OK    D2 doc_most_chunks: first 10 values (0 rows)
+OK    D2 doc_most_chunks: are there more values (False)
+OK    D2 doc_most_chunks: events (0 rows)
+OK    D2 doc_no_chunks: card and preview 
+OK    D2 doc_no_chunks: first 10 values (0 rows)
+OK    D2 doc_no_chunks: are there more values (False)
+OK    D2 doc_no_chunks: events (0 rows)
+OK    D2 doc_11_chunks: card and preview 
+OK    D2 doc_11_chunks: first 10 values (0 rows)
+OK    D2 doc_11_chunks: are there more values (False)
+OK    D2 doc_11_chunks: events (0 rows)
+OK    D2 doc_most_events: card and preview 
+OK    D2 doc_most_events: first 10 values (0 rows)
+OK    D2 doc_most_events: are there more values (False)
+OK    D2 doc_most_events: events (352 rows)
+OK    D2 doc_most_transactions: card and preview 
+OK    D2 doc_most_transactions: first 10 values (10 rows)
+OK    D2 doc_most_transactions: are there more values (True)
+OK    D2 doc_most_transactions: events (0 rows)
+OK    D2 doc_longest_text: card and preview 
+OK    D2 doc_longest_text: first 10 values (0 rows)
+OK    D2 doc_longest_text: are there more values (False)
+OK    D2 doc_longest_text: events (0 rows)
+OK    D2 doc_empty_text: card and preview 
+OK    D2 doc_empty_text: first 10 values (0 rows)
+OK    D2 doc_empty_text: are there more values (False)
+OK    D2 doc_empty_text: events (0 rows)
+OK    D2 doc_500_characters: card and preview 
+OK    D2 doc_500_characters: first 10 values (4 rows)
+OK    D2 doc_500_characters: are there more values (False)
+OK    D2 doc_500_characters: events (0 rows)
+OK    D2 doc_date_missing: card and preview 
+OK    D2 doc_date_missing: first 10 values (0 rows)
+OK    D2 doc_date_missing: are there more values (False)
+OK    D2 doc_date_missing: events (0 rows)
+OK    D2 doc_date_imprecise: card and preview 
+OK    D2 doc_date_imprecise: first 10 values (0 rows)
+OK    D2 doc_date_imprecise: are there more values (False)
+OK    D2 doc_date_imprecise: events (0 rows)
+OK    D2 doc_date_unparseable: card and preview 
+OK    D2 doc_date_unparseable: first 10 values (2 rows)
+OK    D2 doc_date_unparseable: are there more values (False)
+OK    D2 doc_date_unparseable: events (0 rows)
+OK    D2 doc_date_out_of_window: card and preview 
+OK    D2 doc_date_out_of_window: first 10 values (0 rows)
+OK    D2 doc_date_out_of_window: are there more values (False)
+OK    D2 doc_date_out_of_window: events (0 rows)
+OK    D2 unknown document 
+OK    full text of doc_longest_text 
+OK    full text of doc_empty_text 
+OK    D3 doc_most_chunks (2499 rows)
+OK    D3 doc_11_chunks (11 rows)
+OK    D3 doc_no_chunks (0 rows)
+OK    D3 unknown document 
+OK    V1 doc_most_values (4200 rows)
+OK    V1 doc_most_values: continues after D2 (4200 rows)
+OK    V1 doc_11_values (11 rows)
+OK    V1 doc_11_values: continues after D2 (11 rows)
+OK    V1 doc_10_values (10 rows)
+OK    V1 doc_10_values: continues after D2 (10 rows)
+OK    V1 doc_equal_mentions (34 rows)
+OK    V1 doc_equal_mentions: continues after D2 (34 rows)
+OK    V1 doc_no_values (0 rows)
+OK    V1 doc_no_values: continues after D2 (0 rows)
+OK    V1 only persons (2492 rows)
+OK    V1 unknown document 
+OK    V2 value with 1 document (1 rows)
+OK    V2 value with 50 documents, the last page is not full (50 rows)
+OK    V2 the most frequent value, all pages (311773 rows)
+OK    V2 the most frequent value, undated documents (21540 rows)
+OK    V2 the most frequent value, one dataset and year with 157 documents (157 rows)
+OK    V2 empty result (0 rows)
+OK    V2 type and text of the value 
+OK    V2 unknown value 
+OK    V3 value_most_docs: 410 groups 
+OK    V3 value_common: 27 groups 
+OK    V3 value_1_doc: 1 groups 
+OK    V3 unknown value 
+OK    K1 31 days with most events (110 rows)
+OK    K1 one-day event: its day (1 rows)
+OK    K1 one-day event: the next day (0 rows)
+OK    K1 long event: the day before (0 rows)
+OK    K1 long event: its first day (1 rows)
+OK    K1 long event: its last day (1 rows)
+OK    K1 long event: the day after (7 rows)
+OK    K1 empty result (0 rows)
+OK    K1 one type of events (66 rows)
+OK    K1 undated (26 rows)
+OK    K1 invalid_interval (0 rows)
+OK    K2 event_most_participants 
+OK    K2 event_most_participants: participants (35 rows)
+OK    K2 event_most_participants: sources (1 rows)
+OK    K2 event_most_sources 
+OK    K2 event_most_sources: participants (1 rows)
+OK    K2 event_most_sources: sources (29 rows)
+OK    K2 event_unresolved_source 
+OK    K2 event_unresolved_source: participants (1 rows)
+OK    K2 event_unresolved_source: sources (2 rows)
+OK    K2 unknown event 
+OK    F1 without filters (49770 rows)
+OK    F2 without filters (2239 rows)
+OK    F1 undated (269 rows)
+OK    F2 undated (15 rows)
+OK    F1 one year (2268 rows)
+OK    F2 one year (84 rows)
+OK    F1 dataset, currency and category (997 rows)
+OK    F2 dataset, currency and category (84 rows)
+OK    F1 empty result (0 rows)
+OK    F2 empty result (0 rows)
+OK    F1 transactions of one document (254 rows)
+OK    F1 unknown document 
+OK    wrong input: ID that is not complete 
+OK    wrong input: ID of an event instead of a document 
+OK    wrong input: unknown type of values 
+OK    wrong input: empty period 
+OK    wrong input: period without the end 
+OK    wrong input: a month instead of a day 
+OK    wrong input: period and undated_only 
+OK    wrong input: 32 days in K1 
+OK    wrong input: unknown mode in K1 
+OK    wrong input: text that is not a cursor 
+OK    wrong input: cursor of another operation 
+OK    wrong input: cursor with other filters 
+RESULT: everything is OK
