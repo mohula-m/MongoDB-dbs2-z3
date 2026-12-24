@@ -2,6 +2,8 @@
 
 A validator is a condition like in find(). The server refuses a document that does not match it.
 """
+from pymongo import IndexModel
+
 from app.common import VALUE_TYPES
 
 SCHEMA_VERSION = "2.0"
@@ -79,30 +81,31 @@ VALIDATORS = {
 # The page is then one continuous part of the index and nothing has to be sorted.
 # 1 = ascending, -1 = descending (null is last).
 INDEXES = {
-    "documents": {
-        "d1": [("date", -1), ("_id", 1)],
-        "d1_dataset": [("dataset", 1), ("date", -1), ("_id", 1)],
-        "d1_type": [("doc_type", 1), ("date", -1), ("_id", 1)],
-        "d1_dataset_type": [("dataset", 1), ("doc_type", 1), ("date", -1), ("_id", 1)],
-    },
-    "chunks": {
-        "d3": [("doc_id", 1), ("index_missing", 1), ("chunk_index", 1), ("_id", 1)],
-    },
-    "value_docs": {
-        "v1": [("doc_id", 1), ("mentions", -1), ("value_id", 1)],
-        "v1_type": [("doc_id", 1), ("type", 1), ("mentions", -1), ("value_id", 1)],
-        "v2": [("value_id", 1), ("date", -1), ("doc_id", 1)],
-        "v2_dataset": [("value_id", 1), ("dataset", 1), ("date", -1), ("doc_id", 1)],
-    },
-    "events": {
-        "d2_events": [("sources.doc_id", 1), ("_id", 1)],     # finds an event by any of its documents
-        "k1_range": [("interval_state", 1), ("start", 1), ("_id", 1)],
-        "k1_other": [("interval_state", 1), ("_id", 1)],
-    },
-    "transactions": {
-        "f1": [("date", -1), ("_id", 1)],
-        "f1_document": [("doc_id", 1), ("date", -1), ("_id", 1)],
-    },
+    "documents": [
+        IndexModel("file_key", unique=True),                     # one document for one source file
+        IndexModel([("date", -1), ("_id", 1)], name="d1"),
+        IndexModel([("dataset", 1), ("date", -1), ("_id", 1)], name="d1_dataset"),
+        IndexModel([("doc_type", 1), ("date", -1), ("_id", 1)], name="d1_type"),
+        IndexModel([("dataset", 1), ("doc_type", 1), ("date", -1), ("_id", 1)], name="d1_dataset_type"),
+    ],
+    "chunks": [
+        IndexModel([("doc_id", 1), ("index_missing", 1), ("chunk_index", 1), ("_id", 1)], name="d3"),
+    ],
+    "value_docs": [
+        IndexModel([("doc_id", 1), ("mentions", -1), ("value_id", 1)], name="v1"),
+        IndexModel([("doc_id", 1), ("type", 1), ("mentions", -1), ("value_id", 1)], name="v1_type"),
+        IndexModel([("value_id", 1), ("date", -1), ("doc_id", 1)], name="v2"),
+        IndexModel([("value_id", 1), ("dataset", 1), ("date", -1), ("doc_id", 1)], name="v2_dataset"),
+    ],
+    "events": [
+        IndexModel([("sources.doc_id", 1), ("_id", 1)], name="d2_events"),     # finds an event by any of its documents
+        IndexModel([("interval_state", 1), ("start", 1), ("_id", 1)], name="k1_range"),
+        IndexModel([("interval_state", 1), ("_id", 1)], name="k1_other"),
+    ],
+    "transactions": [
+        IndexModel([("date", -1), ("_id", 1)], name="f1"),
+        IndexModel([("doc_id", 1), ("date", -1), ("_id", 1)], name="f1_document"),
+    ],
 }
 
 
@@ -113,8 +116,6 @@ def new_collection(db, name):
 
 
 def create_indexes(db, name):
-    """Called when the data are already in the collection, that is faster."""
-    for index_name, fields in INDEXES.get(name, {}).items():
-        db[name].create_index(fields, name=index_name)
-    if name == "documents":
-        db.documents.create_index("file_key", unique=True)    # one document for one source file
+    """Called when the data are already in the collection. MongoDB reads it once and makes all indexes together."""
+    if name in INDEXES:
+        db[name].create_indexes(INDEXES[name])
