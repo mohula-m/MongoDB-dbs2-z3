@@ -193,7 +193,7 @@ venv\Scripts\python.exe run.py f1 --doc doc:00000000000001519411
 ```
 
 ```powershell
-venv\Scripts\python.exe run.py f1 --currency USD --category telecom --from 2010-01-01 --to 2011-01-01
+venv\Scripts\python.exe run.py f1 --currency USD --category telecom --from 2005-01-01 --to 2006-01-01
 ```
 
 ```js
