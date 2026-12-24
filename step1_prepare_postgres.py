@@ -3,7 +3,7 @@
 1. adds the 14th layer (communication_records), it was not a part of Z1
 2. creates the helper schema z3 for the SQL checks: normalized values and three views
 
-Run:  python step1_prepare_postgres.py        (about 2 minutes, can be repeated)
+Run:  python step1_prepare_postgres.py        (about 3 minutes, can be repeated)
 """
 import urllib.request
 from datetime import date
