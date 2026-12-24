@@ -120,32 +120,33 @@ because its cursor is encoded). Every single run is in `results/benchmark_runs.c
 
 | Case | MongoDB | PostgreSQL | Commands | Answer |
 |---|---:|---:|---:|---:|
-| D2 common document | 20.1 / **5.4** / 7.9 | 24.2 / **8.2** / 11.7 | 2 / 3 | 0.7 kB |
-| D2 document with most values | 9.0 / **8.2** / 11.1 | 20.6 / **11.7** / 21.7 | 3 / 3 | 2.0 kB |
-| D2 document with most events | 10.2 / **7.4** / 10.6 | 8.2 / **6.9** / 10.0 | 3 / 3 | 3.0 kB |
-| V2 common value | 25.5 / **8.4** / 14.3 | 21.2 / **7.1** / 8.9 | 3 / 2 | 4.6 kB |
-| V2 common value, simple SQL | 6.9 / **9.3** / 14.0 | 5.5 / **5.8** / 9.0 | 3 / 2 | 4.6 kB |
-| V2 value mostly without dates | 17.4 / **9.5** / 12.3 | 10 792 / **3 193** / 3 532 | 3 / 2 | 4.4 kB |
-| V2 value mostly without dates, simple SQL | 9.0 / **8.9** / 15.7 | 163 / **32.8** / 50.5 | 3 / 2 | 4.4 kB |
-| V2 most frequent value | 21.5 / **7.8** / 9.6 | 7.9 / **9.1** / 13.4 | 3 / 2 | 4.5 kB |
-| V2 most frequent value, simple SQL | 9.3 / **9.4** / 12.8 | 2 284 / **2 217** / 2 783 | 3 / 2 | 4.5 kB |
-| finding the place after 10000 | 48.8 / **60.7** / 89.5 | 1 519 / **2 280** / 3 289 | 1 / 1 | 0.1 kB |
-| V2 most frequent value, after 10000 | 46.0 / **10.2** / 16.6 | 17.7 / **9.6** / 13.7 | 4 / 2 | 4.2 kB |
-| finding the place after 200000 | 736 / **966** / 1 495 | 2 828 / **2 812** / 3 909 | 1 / 1 | 0.1 kB |
-| V2 most frequent value, after 200000 | 23.5 / **11.5** / 17.3 | 15.0 / **7.5** / 9.4 | 4 / 2 | 4.2 kB |
+| D2 common document | 7.2 / **3.2** / 3.6 | 18.4 / **4.5** / 5.8 | 2 / 3 | 0.7 kB |
+| D2 document with most values | 5.3 / **4.9** / 6.7 | 14.1 / **7.1** / 9.2 | 3 / 3 | 2.0 kB |
+| D2 document with most events | 6.2 / **4.7** / 7.0 | 6.6 / **4.5** / 8.8 | 3 / 3 | 3.0 kB |
+| V2 common value | 10.4 / **4.9** / 7.5 | 7.4 / **4.7** / 6.8 | 3 / 2 | 4.6 kB |
+| V2 common value, simple SQL | 7.2 / **5.2** / 10.2 | 4.5 / **3.7** / 4.9 | 3 / 2 | 4.6 kB |
+| V2 value mostly without dates | 8.9 / **4.7** / 6.6 | 2 594 / **1 313** / 1 566 | 3 / 2 | 4.4 kB |
+| V2 value mostly without dates, simple SQL | 6.2 / **5.7** / 7.0 | 30.1 / **21.5** / 27.3 | 3 / 2 | 4.4 kB |
+| V2 most frequent value | 12.3 / **5.0** / 6.6 | 7.5 / **5.0** / 7.0 | 3 / 2 | 4.5 kB |
+| V2 most frequent value, simple SQL | 8.5 / **5.0** / 6.5 | 1 295 / **1 273** / 2 344 | 3 / 2 | 4.5 kB |
+| finding the place after 10000 | 31.6 / **26.6** / 38.3 | 1 198 / **1 287** / 2 272 | 1 / 1 | 0.1 kB |
+| V2 most frequent value, after 10000 | 19.1 / **6.1** / 8.5 | 6.6 / **5.7** / 9.8 | 4 / 2 | 4.2 kB |
+| finding the place after 200000 | 540 / **555** / 646 | 1 648 / **1 582** / 1 888 | 1 / 1 | 0.1 kB |
+| V2 most frequent value, after 200000 | 9.2 / **6.7** / 9.4 | 6.1 / **5.5** / 10.9 | 4 / 2 | 4.2 kB |
 
 How to read it:
 
 - In a row with "simple SQL" MongoDB runs exactly the same query as in the row above. The two medians of the same
-  query differ by up to 1.6 ms, so **a difference of 2 or 3 ms means nothing**.
+  query differ by up to 1.0 ms, and between two quiet runs of the whole benchmark by up to 2.4 ms.
+  So **a difference of 2 or 3 ms means nothing**.
 - When there is a next page, MongoDB sends one command more: the cursor contains the number of the import, which is read
   from `import_info`. A page after a cursor reads it once more, to check that the cursor is not old.
 - "Finding the place" is not a part of the operation, a user has the cursor from the previous page. This query already
   ran once when the cursors were prepared, so its first run was not really the first one.
-- Other programs were running on the notebook during this measurement. I ran the whole benchmark several times: on a quiet
-  notebook both systems were up to two times faster, but the conclusions were the same. Once Windows even moved a part
-  of the memory of Docker to the disk and a few single requests needed 10 to 30 seconds. So the exact numbers are not
-  important, the differences of 100 times and more are.
+- I ran the whole benchmark several times. When other programs were running, the medians were up to 5 times higher.
+  When these programs used almost all the memory, Windows moved a part of the memory of Docker to the disk and a few
+  single requests needed 10 to 30 seconds. The conclusions were the same every time. This table is from the last run,
+  when the notebook was quiet.
 
 ## 5. What the plans say
 
@@ -156,7 +157,7 @@ of read index keys, read documents and returned documents is the same. Nothing i
 
 **D2, PostgreSQL.** The card is read by the primary key. For the values it reads all mentions of the document
 from an index (4 200 rows for the largest document), makes 4 200 groups and keeps the first 11.
-It is more work than in MongoDB, but it takes only about 2 ms.
+It is more work than in MongoDB, but it takes less than 3 ms.
 
 **V2, MongoDB.** Every page has the same plan: the index `v2` finds the place and reads 21 keys and 21 documents.
 Nothing is sorted. On the next pages the three parts of the condition are three places in the same index
@@ -169,8 +170,8 @@ statistics say how many documents have a date and how many documents have the va
 are connected.
 
 **V2, PostgreSQL, simple SQL.** It reads all documents of the value and sorts them. For 46 documents it is nothing,
-for 5 391 it is 33 ms. For 311 773 it reads the whole table of documents (1 424 673 rows) and needs
-2.2 s.
+for 5 391 it is 21 ms. For 311 773 it reads the whole table of documents (1 424 673 rows) and needs
+1.3 s.
 
 So PostgreSQL has a fast query for every value, but it is not the same query. MongoDB has one query for all values,
 because the date is stored next to the value, in one index.
@@ -235,14 +236,16 @@ the import and run it again. The same with another order, for example by the num
 one more big index in MongoDB. Changes are easier in PostgreSQL.
 
 **3. Which one is faster and why?**
-In common cases nobody is faster. D2 and V2 need 5 to 12 ms in both systems, and differences of 2 or 3 ms are not stable.
+In common cases nobody is faster. D2 and V2 need 3 to 7 ms in both systems, and differences of 2 or 3 ms are not stable.
 
-- *D2, document with 4 200 values:* MongoDB 8.2 ms, PostgreSQL 11.7 ms. MongoDB has the first 10 values stored,
-  PostgreSQL must count all 4 200. The difference is small, because the index gives them very quickly.
+- *D2, document with 4 200 values:* MongoDB 4.9 ms, PostgreSQL 7.1 ms. MongoDB has the first 10 values stored,
+  PostgreSQL must count all 4 200. The difference is small, because the index gives them very quickly,
+  but it was there in every run.
 - *V2, most frequent value:* the same on the first page and also after 200 000 documents. The size of the history is
-  not important, because both systems find the place in an index and read about 21 documents.
-- *V2, value mostly without dates:* MongoDB 9.5 ms, PostgreSQL 3.2 s from the newest document, but only 33 ms
-  with the simple SQL. For the most frequent value it is the other way round: 9.1 ms and 2.2 s.
+  not important, because both systems find the place in an index and stop after one page. MongoDB reads 21 or 22
+  documents, PostgreSQL 500 to 700, because it has to look for the documents that contain the value.
+- *V2, value mostly without dates:* MongoDB 4.7 ms, PostgreSQL 1.3 s from the newest document, but only 21 ms
+  with the simple SQL. For the most frequent value it is the other way round: 5.0 ms and 1.3 s.
 
 So PostgreSQL has a fast query for every value, but not the same one, and the program would have to choose. MongoDB has
 one simple query that is good for all values. This stable time is the real advantage, not a faster database.
@@ -294,17 +297,17 @@ any preparation), the reason for MongoDB would be only V2.
 
 | Case | Expected | Measured: MongoDB and PostgreSQL | |
 |---|---|---|---|
-| D2 common document | both a few ms | 5.4 and 8.2 ms | yes |
-| D2 document with 4 200 values | PostgreSQL a bit slower | 8.2 and 11.7 ms | yes, a small difference |
-| D2 document with 352 events | the same | 7.4 and 6.9 ms | yes |
-| V2 common value | the same | 8.4 and 7.1 ms | yes |
-| V2 most frequent value | both a few ms | 7.8 and 9.1 ms | yes |
-| V2 after 10 000 and after 200 000 | the same as the first page | 10.2 and 9.6 ms; 11.5 and 7.5 ms | yes |
-| V2 value mostly without dates | MongoDB much faster | MongoDB 9.5 ms, PostgreSQL 3.2 s | yes, but only against this query |
-| V2 most frequent value, simple SQL | MongoDB much faster | MongoDB 9.4 ms, PostgreSQL 2.2 s | yes |
+| D2 common document | both a few ms | 3.2 and 4.5 ms | yes |
+| D2 document with 4 200 values | PostgreSQL a bit slower | 4.9 and 7.1 ms | yes, a small difference |
+| D2 document with 352 events | the same | 4.7 and 4.5 ms | yes |
+| V2 common value | the same | 4.9 and 4.7 ms | yes |
+| V2 most frequent value | both a few ms | 5.0 and 5.0 ms | yes |
+| V2 after 10 000 and after 200 000 | the same as the first page | 6.1 and 5.7 ms; 6.7 and 5.5 ms | yes |
+| V2 value mostly without dates | MongoDB much faster | MongoDB 4.7 ms, PostgreSQL 1.3 s | yes, but only against this query |
+| V2 most frequent value, simple SQL | MongoDB much faster | MongoDB 5.0 ms, PostgreSQL 1.3 s | yes |
 
 One thing was not in the hypothesis. After the first measurement I asked if PostgreSQL really has no good query for
-the value mostly without dates. It has: the simple SQL needs only 33 ms. So I added the simple SQL also for the other
+the value mostly without dates. It has: the simple SQL needs only 21 ms. So I added the simple SQL also for the other
 two values and measured everything again. Without this row the result would be unfair to PostgreSQL.
 
 I also saw that MongoDB was a little slower for the document with 352 events. It sent whole events with participants
