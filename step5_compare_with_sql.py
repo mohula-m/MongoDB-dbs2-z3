@@ -5,6 +5,7 @@ Both lists must be the same: the same items in the same order, nothing is missin
 
 Run:  python step5_compare_with_sql.py          all operations
       python step5_compare_with_sql.py v2 v3    only some of them
+      names: d1 d2 d3 v1 v2 v3 k1 k2, f (F1 and F2 together), input (wrong inputs)
 """
 import json
 import sys
