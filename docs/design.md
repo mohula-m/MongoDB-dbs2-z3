@@ -192,7 +192,7 @@ V2 must show the documents of one value from the newest, and one value can have 
 | all values inside `documents` with an index on `values.value_id` | possible, and the card would be there only once. But a document would have up to 4 200 values (about 0.5 MB) and D1, D2 and V2 would read them from the disk even when they need only the card. Pages of V1 would be cut out of a long array |
 
 Price: 4.2 million copies of the card, 245 MB on the disk and 665 MB of indexes. When a document is fixed,
-its copies must be made again (chapter 6). With the copy every page of V2 needs about 6 ms (`docs/benchmark.md`).
+its copies must be made again (chapter 6). With the copy every page of V2 needs only a few milliseconds (`docs/benchmark.md`).
 
 ### Decision 2: the full text is in its own collection
 
