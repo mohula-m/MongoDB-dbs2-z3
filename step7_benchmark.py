@@ -4,7 +4,7 @@
 2. ten more runs of every case, everything in random order
 3. plans of all commands, outside of the measured time
 
-Run:  python step7_benchmark.py          (about 3 minutes, nothing else should run)
+Run:  python step7_benchmark.py          (about 2 minutes, nothing else should run)
 Results:  results/benchmark_runs.csv     every single run
           results/benchmark.csv          median, maximum, number of commands, size of the answer
           results/plans/                 plans from both systems
