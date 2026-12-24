@@ -82,7 +82,7 @@ venv\Scripts\python.exe run.py d2 --doc doc:00000000000000932816 --events-cursor
 **Full text** is loaded separately from the collection `texts`:
 
 ```powershell
-venv\Scripts\python.exe run.py text --doc doc:00000000000000003032
+venv\Scripts\python.exe run.py text --doc doc:00000000000000001928
 ```
 
 From the detail you can also open the chunks (`d3 --doc …`) and the transactions (`f1 --doc …`).
