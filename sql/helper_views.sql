@@ -15,6 +15,11 @@ WHERE m.document_id IS NOT NULL;
 CREATE INDEX mention_value_document ON z3.mention_value (document_id, value_id);
 CREATE INDEX mention_value_value ON z3.mention_value (value_id, document_id);
 
+-- index in the order of D1 and V2: the usable day of the document, newest first, without a date last
+CREATE INDEX IF NOT EXISTS document_day ON z1.document (
+    (CASE WHEN date_precision = 'day' AND date_from = date_to
+           AND date_from BETWEEN '1900-01-01' AND '2026-12-31' THEN date_from END) DESC NULLS LAST, id);
+
 -- indexes on links between the tables of Z1
 CREATE INDEX IF NOT EXISTS event_source_document ON z1.event_source (document_id, event_id);
 CREATE INDEX IF NOT EXISTS event_source_event_id ON z1.event_source (event_id, id);

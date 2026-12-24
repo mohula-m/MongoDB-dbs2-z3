@@ -14,7 +14,7 @@ with one goal: the code must be short and easy to read.
 - [x] step 2: import into MongoDB
 - [x] operations D1 to F2
 - [x] step 3: check that the import is complete
-- [ ] step 4: choose the test IDs
+- [x] step 4: choose the test IDs
 - [ ] step 5: compare all operations with SQL
 - [ ] step 6: tests with invented data and recovery after a fix
 - [ ] step 7: benchmark D2 and V2
