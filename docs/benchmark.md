@@ -74,7 +74,7 @@ FROM (SELECT value_id, count(*) AS mentions
 JOIN z3.value v ON v.value_id = top.value_id
 ORDER BY top.mentions DESC, top.value_id;
 
-SELECT e.event_id, e.headline FROM z3.event_card e                     -- events with this document
+SELECT z3.make_id('event', e.id) AS event_id, e.headline FROM z1.event e      -- events with this document
 WHERE e.id IN (SELECT event_id FROM z1.event_source WHERE document_id = :id)
 ORDER BY e.id LIMIT 21;
 ```
