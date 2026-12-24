@@ -11,7 +11,7 @@ with one goal: the code must be short and easy to read.
 - [x] shared rules: IDs, normalization, dates, money, pages
 - [x] collections: rules and indexes
 - [x] step 1: prepare PostgreSQL
-- [ ] step 2: import into MongoDB
+- [x] step 2: import into MongoDB
 - [ ] operations D1 to F2
 - [ ] step 3: check that the import is complete
 - [ ] step 4: choose the test IDs

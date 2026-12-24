@@ -30,10 +30,10 @@ def connect_mongo(database=None):
     return client[database or os.environ["MONGO_DB"]]
 
 
-def connect_postgres():
+def connect_postgres(database=None):
     """The database of Z1. Every row is returned as a dictionary."""
     return psycopg.connect(host=os.environ["POSTGRES_HOST"], port=os.environ["POSTGRES_PORT"],
-                           dbname=os.environ["POSTGRES_DB"], user=os.environ["POSTGRES_USER"],
+                           dbname=database or os.environ["POSTGRES_DB"], user=os.environ["POSTGRES_USER"],
                            password=os.environ["POSTGRES_PASSWORD"], row_factory=dict_row)
 
 
