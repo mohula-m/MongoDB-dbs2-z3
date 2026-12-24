@@ -176,8 +176,8 @@ venv\Scripts\python.exe run.py k2 --event event:00000000000000008345
 ```
 
 ```powershell
-$event = venv\Scripts\python.exe run.py k2 --event event:00000000000000008345 | Out-String | ConvertFrom-Json
-venv\Scripts\python.exe run.py k2 --event event:00000000000000008345 --participants-cursor $event.participants.next_cursor
+$detail = venv\Scripts\python.exe run.py k2 --event event:00000000000000008345 | Out-String | ConvertFrom-Json
+venv\Scripts\python.exe run.py k2 --event event:00000000000000008345 --participants-cursor $detail.participants.next_cursor
 ```
 
 Both lists are arrays inside the event. MongoDB cuts them, the client gets at most 21 items of each:
