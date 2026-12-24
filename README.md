@@ -8,7 +8,7 @@ with one goal: the code must be short and easy to read.
 
 ## Plan
 
-- [ ] shared rules: IDs, normalization, dates, money, pages
+- [x] shared rules: IDs, normalization, dates, money, pages
 - [ ] collections: rules and indexes
 - [ ] step 1: prepare PostgreSQL
 - [ ] step 2: import into MongoDB
